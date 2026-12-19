@@ -71,3 +71,40 @@ Wait for each step's test scene to work before pasting the next.
 - Limb HP: arm = ~2 pistol hits or 1 close shotgun blast
 - Chunk threshold: ~6-10 SMG rounds on one spot before chunks fly
 - Death scatter reads funny, not gory
+
+## Localized bullet recoil (Colin, Dec 19, 2026)
+
+Recoil is per-part, not whole-body. Shot in the left shoulder -> left
+shoulder kicks backward while the zombie keeps walking/running at the player.
+This is a procedural animation layer on top of the walk cycle, independent of
+the breakdown coding — build it after Prompt 2, tune it separately.
+
+How it works:
+- Each part/joint has a recoil offset (rotation + slight position) that
+  springs back to zero over ~150-300ms. Walk animation keeps playing
+  underneath; recoil adds on top.
+- Hit direction matters: shot from the front pushes the part back; shot
+  from the side twists it. Use the bullet direction vector, not just "back".
+- Magnitude scales with weapon: pistol = small twitch, SMG = rapid small
+  kicks that make the part shudder, shotgun = whole upper body snaps back
+  and the zombie staggers (brief speed reduction).
+- Neighboring parts get a smaller share (shoulder hit also moves torso and
+  upper arm a bit) so it reads as flesh, not a robot joint.
+- Head hits snap the head back hardest — reads as a crit even before damage
+  numbers. Leg hits buckle that leg briefly, breaking stride.
+- Recoil never stops forward motion except shotgun stagger. The horror/comedy
+  is that they absorb it and keep coming.
+
+### Claude prompt: localized recoil layer
+
+> Add localized procedural recoil to the modular zombie. Every part has a
+> recoil offset applied on top of the walk/shamble animation. When a part
+> is hit, apply an impulse along the bullet direction: the struck joint
+> rotates/translates away from the shot and springs back over 150-300ms.
+> Adjacent parts receive 30% of the impulse. Magnitude by weapon: pistol
+> small, SMG rapid shudder, shotgun large snap plus brief stagger (speed
+> dip). Head hits recoil most, leg hits buckle stride briefly. Forward
+> movement continues during recoil except shotgun stagger. Expose tuning
+> values (impulse scale, spring time, neighbor share) at the top of the
+> module. Test scene: zombie walks toward camera, click parts to shoot
+> them, weapon toggle 1/2/3 for pistol/SMG/shotgun.
