@@ -160,3 +160,21 @@ merge into one carve circle sized by pellet count — one meaty hole, not confet
 > through. Cap chunk knockouts per enemy per second for performance; excess
 > hits fall back to decals + particles. Keep the cartoony recoil and squash
 > from the base system. Test scene: click = AR round, right-click = shotgun.
+
+### DECIDED damage layers (Colin, Dec 19, 2026)
+
+Three layers working together, exactly as Colin described:
+
+1. **Shotgun = boolean subtraction.** Pellets merge into one circular carve
+   through head/torso, sized by how many pellets land in the radius. Real
+   see-through hole, silhouette breaks. Low fire rate keeps CSG cost sane.
+2. **SMG/AR = decals.** Entry/exit dark circles + particle burst per round.
+   Cheap enough for full-auto across a horde, reads as punched through.
+3. **Accumulated damage = pre-fractured chunks reveal.** Each body region
+   tracks total damage taken (decal hits count). Past a threshold, chunks in
+   that region start knocking out — the body visibly comes apart where it's
+   been shot the most, even from small-arms fire. So SMG fire doesn't carve
+   instantly, but sustained fire on one spot eventually tears chunks out.
+
+Escalation reads clearly in play: peppered with decals → chunks start flying →
+shotgun deletes a circle → limbs detach → death scatter.
