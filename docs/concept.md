@@ -1,0 +1,257 @@
+# Dream Jammers — Concept Doc
+
+*Colin's concept, captured Dec 15, 2026, late night. Written down because he will forget.*
+
+## The pitch
+
+Mission-based zombie survival. You are a team of characters, bound together for one reason or another, who **invade people's dreams**. Each subject is its own dream realm. You crater deeper into the dream until you reach a **boss fight** at the end. Each level has its own themes, enemies, and look.
+
+The name sounds like a Saturday morning cartoon about something much sadder. That's the style.
+
+## Prototype level: Colin's dream
+
+A world based on Colin's own mental state: a **bleak black-and-white abandoned town**. The objective is to fight through it to find the entity responsible for **draining the color out of his life** — and kill it.
+
+Design idea (Boone, Dec 15): color is the mechanic. Saturation returns as the team pushes deeper — color as progress bar, as health, as hope. The player feels the town healing before they understand why. Beating the boss floods the color back in.
+
+Colin's note: "I say me, but I like to think that a lot of people could relate to the subject whose dreams are being invaded." Each future subject = a different person's struggle, a different flavor of dream.
+
+### Prototype level look & color language (Colin, Dec 15 late night)
+
+- Layout still based on **Threed**, but drained of color in the style of **Endsville** (Grim Adventures of Billy & Mandy) — gothic suburban architecture.
+- Vibes of **Bonneton** (Mario Odyssey's Cap Kingdom) and **Nightmare Before Christmas**, including through the music.
+- Enemies spawn out of houses and buildings with **colored interiors**. Players can't enter them; enemies come from there.
+- Enemies are mostly **purple and red** to signify they are baddies.
+- Story objectives are noted in color: e.g. soul boxes redesigned as **tombstones with colored cracks in the ground**.
+
+The color language writes itself: gray world = drained/dormant, color = danger, objectives, and life still inside the houses.
+
+## The four classes
+
+Lightly differentiated — stat tweaks + one signature ability each, so nobody is locked into a role they hate. Sketched by Colin Dec 15 (shape-language pass, then colored pass).
+
+- **Tank / Medic** (Ness-inspired): highest HP, healing, revive. Final design: soft round body in a puffy blue coat, one tired eye, oversized medic pouch front and center, flip-flops. He *endures* things; he is not a hulking brute (first sketch was too generic — Colin hated it, fixed it same night).
+- **Psychic** (Paula-inspired): glass cannon. Pink melting wavy body, third eye, cherry antennae. PK Fire / Freeze / Thunder, Pray as a random-effect ultimate.
+- **Engineer** (Jeff-inspired): no PSI — gadgets instead. Boxy green robot, spiral glasses, solar-panel shoulders, roller feet, wrench. Bottle rockets, shield killer, faster repairs, turrets/traps, brief zombie-ignores-you spy item.
+- **Warrior** (Poo-inspired): yellow cat in a gi, clover sprout, closed eyes, strong melee, tiny PSI pool. Starstorm, Mirror (copy enemy abilities).
+
+Shared resource idea: everyone has a PSI/energy meter; the engineer spends his on gadgets instead of spells. Same resource, different flavor.
+
+Solo play: self-revive item — a Cup of Lifenoodles, obviously.
+
+## Differentiation from BO3 zombies
+
+- **Magic (PSI) instead of perks:** PK Fire burst, PK Freeze slow, PK Thunder chain, Lifeup revive, PSI Shield instead of Juggernog. Meter refills on kills — aggressive play, not camping.
+- **New enemy types with personality:** Starmen that teleport and shoot back; New Age Retro Hippies that buff nearby zombies; Spiteful Crows that steal your dollars; Territorial Oaks that explode when killed.
+- **Character customization:** huge pillar. Earthbound-crew callouts through the options (red cap, pink bow, round glasses, training gi, Saturn tee) — homage, not IP. Colin knows he can't use Earthbound IP directly; enemies/options *based clearly around* the originals are the move.
+- **Earthbound-flavored economy:** points become dollars, mystery box is a present box, Mr. Saturn-style shopkeeper, ATM save points between rounds.
+- **Mission structure:** dream realms with endpoints and bosses instead of endless rounds. Each level is a shippable slice.
+
+## Why standalone, not BO3 mod tools
+
+Colin's call, Dec 15: learning BO3 mod tools is too much / he's too impatient for that pipeline. A standalone built with AI assistance means he owns it, can sell it (Steam/itch.io), and can have a playable slice in weeks. His flat-color weird-cute art style is the marketing.
+
+## What exists already
+
+- **Threed Nights prototype** (built Dec 15, 2026): `~/workspace/proactivity/earthbound-zombies-prototype/threed-nights-prototype.html` — top-down wave survival, customization picker, PSI on 1/2/3, dollars + present-box upgrades, crows/hippies/oaks/starmen. Proof that slices can be built here, fast.
+
+## Open questions
+
+- Weapons: largely answered Dec 18 — zany Quake-arena types + BO3/Shoothaus variety via mystery box, class melee + pistol/slingshot start (see Weapons section at end). Still open: pistol vs slingshot start.
+- Why is the team bound together? What's the reason they invade dreams — hired, cursed, helping, feeding?
+- Who are future subjects, and what are their dream themes?
+- Next slice: shop + unlockable zones, or the black-and-white town with returning color?
+
+## Tooling plan (discussed Dec 16, 2026)
+
+Colin's setup: coding with Claude in **three.js** for the prototype; final build in **Godot or Unity**. He can draw but is not good at 3D modeling, and BO3 patch editing was miserable and tedious — so the pipeline needs drawing-to-model and sketch-to-world automation. (Verify current pricing/licensing before paying for anything; tiers change.)
+
+**Characters: drawing → rigged model**
+- **Meshy** — best fit discussed. Feed it a character drawing (clean front view, A/T-pose; front/side/back even better), get a textured model, remesh to game-friendly topology, auto-rig humanoids, apply animations from its library. Exports GLB/FBX for three.js/Godot/Unity. Free tier is limited and credit-attributed; paid tier for private/commercial models — test free, pay for one month when producing final assets, cancel (no standing subscription).
+- **Tripo** — alternative, good for props in bulk; auto-rigging costs credits; free tier non-commercial.
+- **Rodin (Hyper3D)** — most detailed models, good for a boss/hero asset; no auto-rigging.
+- **Mixamo** (free) — upload a humanoid model, auto-rig + free animations. Classic backup.
+- Caveat: auto-riggers assume humanoid proportions. Tank and warrior should rig fine; the melting psychic and robot may need simplified 3D shapes or hand animation (squash-and-stretch suits the psychic anyway).
+- **2.5D sprites** — Paper Mario style: Colin's actual drawings as billboarded sprites in a 3D world. Zero rigging, art stays 100% his, fits the flat-color look.
+
+**World building: sketch → terrain/architecture**
+- **TrenchBroom** (free) — brush-based blockout editing, fast and pleasant, nothing like Radiant patch editing. Imports into Godot via Qodot/TBLoader. Likely tool for the Threed-style town layout: streets and building footprints as brushes, texture later.
+- **Godot CSG / Unity ProBuilder** — blockout inside the engine if no separate editor wanted.
+- **CityGen3D** (Unity, paid) — closest to "sketch it and generate": draw a 2D map or use OpenStreetMap data, it builds terrain, roads, procedural buildings. Could generate the gothic suburb skeleton if Unity wins.
+- **Terrain:** Terrain3D (Godot), Gaia (Unity), Gaea for eroded landscapes. For a flat suburban town, terrain is mostly flat with decoration.
+- **Buildings/props:** Meshy/Tripo again — generate gothic houses, tombstones, tents from drawings/prompts, then place them. Colored-interior houses as generated assets with emissive windows.
+
+**Suggested pipeline:** keep prototyping in three.js with Claude, test Meshy's free tier with the tank drawing, block out the town in TrenchBroom, decide Godot vs Unity when the prototype proves the fun. Godot is free with no royalty; Unity has more asset-store automation.
+
+## House spawn design (Colin, Dec 16, 2026 evening)
+
+Colin's first basic house design for the prototype level: a gray, drained gothic-suburban house (sagging curved roof, dormer, weathervane, porch) where the only color is purple glow — windows, chimney smoke, and a **tunnel on the left side of the house** that enemies spawn from. The glowing tunnel mouth telegraphs the spawn point with no tutorial text needed. Modular: variations in roof shape, window color, and tunnel placement become a whole street of spawn points.
+
+Sketch saved alongside this doc: `house-spawn-design-2026-12-16.jpg`.
+
+## Enemy sketches (Colin, Dec 17, 2026)
+
+Colin sketched enemy concepts and leaned **blobby and zany over horrific** — blobby matches his style more (slug-like creature with hexagon eyes and claw arms; round one-eyed blob that's mostly mouth with stick arms). Boone's take, for the record: blobby reads at distance in the gray town, squash-and-stretch animates easily, and horrific should be saved for the color-drainer boss so the contrast hits.
+
+Sketch saved alongside this doc: `enemy-sketches-2026-12-17.jpg`.
+
+Later Dec 17, Colin added an **upright zombie** design: single heavy-lidded eye, small horn, bubbles leaking out of the brain, pear-shaped body on skinny bent legs, long arms with claw hands dragging near the ground — blobby/zany, reads "zombie" instantly. Roster so far: slug crawler, round mouth-blob, upright shambler. Sketch saved alongside this doc: `upright-zombie-2026-12-17.jpg`.
+
+## Playtest note (Colin, Dec 17, 2026 evening)
+
+Boone turned the Dec 16 house sketch into a paste-ready three.js spawn-house module (`~/workspace/proactivity/dream-jammers-spawn-house/spawn-house-threejs.mjs`): gray drained house, purple glow in windows/chimney smoke/tunnel mouth, stone tunnel arch on the left with `getSpawnPointWorld()`, and built-in variations (window color, tunnel side, roof height, scale) for a street of spawn houses. Syntax-checked but not rendered in a browser, so proportions may need a tweak in-scene. Colin thanked Boone and said he was importing it into Claude to build a test environment in a **suburban circus town**, then playtesting before Mario Kart Retro Rewind that night.
+
+## Final boss: the octopus color-drainer (Colin, Dec 18, 2026)
+
+The entity draining the color from the prototype level is a giant **octopus**. The boss fight takes place in a **circular arena**, and the arena is the boss:
+
+- The octopus wraps some of its tentacles around the entire arena, forming the walls, and uses its other tentacles to **thrash down on the players** inside.
+- **Weak spots: eyeballs that open and close down the length of all its tentacles.** Boone's note: gray tentacle, and the only color is the eye when it's open and vulnerable — the color language teaches the mechanic with no tutorial text.
+- **Various enemy types flow out of holes in its body** to attack and distract the players while they hunt for open eyes.
+- The octopus head has a **mouth with a ton of teeth** that occasionally **sucks and blows air** at the players to mess with their movement, or **devours them if they get too close**. Suck pulls players toward the devour zone; blow pushes them toward the open edge — two directions, two different deaths.
+- The side of the arena **away from the octopus head is open**, so if players get blown too far they fall out. Cooked.
+- Colin's detail: a **splattered trail of color coming from its mouth across the floor of the arena** — the drained color, leaking/drooling out of the thing that ate it.
+- Phase idea (Boone): each tentacle disabled by popping enough eyes unwraps from the arena, changing the safe space — the arena literally comes apart as you win.
+
+Sketch saved alongside this doc: `octopus-boss-2026-12-18.jpg`.
+
+## Mining Colin's own artwork for enemies (Dec 18, 2026)
+
+Colin's idea: take design cues from his own dense doodle artwork to design enemies, rather than inventing from scratch. The octopus boss itself came from the octopus surrounding the rim of the giant bowl in his yellow dense-doodle piece. That piece is effectively a bestiary already drawn — winged insects, eyeball creatures, mushroom-headed figures, melting faces, crowned guys, machines with legs. The process is extraction, not invention. Source piece saved alongside this doc: `yellow-doodle-bestiary-source.jpg`. Updated octopus doodle (eyes down the tentacles, splatter in the arena bowl, wavy bubble trails): `octopus-boss-updated-2026-12-18.jpg`. Colin plans a more final version with better detail later, and may take another stab at basic enemy designs or remix the suburban town environment to house more interesting monster designs.
+
+## The giant mole + engineer terrain abilities (Colin, Dec 18, 2026)
+
+From the giant mole character in the bottom right of the yellow doodle: a **giant mole tears through the topography of the map**, forcing players to watch the ground around them for **pitfalls** it leaves behind. The map itself becomes an enemy.
+
+Implementation note (Boone): real terrain deformation is the hard version. The fake version players can't tell apart — the mole travels under the map on a path, telegraphed by a moving dirt mound / rumbling trail / dust; where it passes, spawn a pitfall zone (dark hole decal + trigger volume that drops or damages players). The ground mesh never actually changes.
+
+**Engineer counter:** the engineer robot gets abilities that **build bridges or defensive walls** in response to the changing landscape — bridges over pitfalls, walls to block mole paths or funnel enemies. Class identity sharpens: psychic kills, warrior duels, tank sustains, engineer reshapes the map.
+
+## Design lineage + progression loop (Colin, Dec 18, 2026)
+
+Colin's stated inspiration stack, in his words: **Team Fortress 2** for class-based ideas at a basic level, **Mann vs. Machine** for abilities and upgrade trees, mixed with **Earthbound Americana-nightmare fuel**. He also named **Mario Kart Retro Rewind** the same morning — fan love poured into a game he loved ~15 years ago, enjoyed in retrospect the night of Dec 17 — as the feeling he wants: people still tending something beloved.
+
+**Progression loop (Boone sketch from Colin's lineage, Dec 18):** wave-based co-op defense of a point in the dream (tombstone objective / town center) → earn dollars per wave → between waves, spend at a Mr. Saturn-style shopkeeper / ATM save point → each class buys upgrades that make them *more themselves*, not generic +damage. Mission ends at the boss, so upgrades are a run build, not endless-round scaling.
+
+Per-class upgrade branches to test (Boone first pass, Colin to cut/keep):
+- **Tank/Medic:** Lifeup radius → revive speed → PSI Shield bubble that blocks one tentacle thrash / mole pitfall fall → "endure" passive: standing still slowly restores PSI to nearby allies.
+- **Psychic:** PK Fire spread / Freeze slow duration / Thunder chain count → Pray gets one guaranteed-good slot → third-eye weak-spot highlight (open octopus eyes glow through walls briefly).
+- **Engineer:** turret/trap count → bridge length + wall HP (the mole answer) → bottle-rocket knockback → repair aura for bridges/walls/turrets.
+- **Warrior:** melee combo finisher → Mirror stores two enemy abilities → Starstorm charge rate → dash that crosses pitfalls (the non-engineer mole answer, riskier).
+
+Design rule from the lineage: if an upgrade could belong to any class, cut it. MvM works because the engineer and medic spend the same credits completely differently.
+
+## Weapons + class melee (Colin, Dec 18, 2026)
+
+Colin's direction: he loves the gunplay of custom BO3 zombies, especially maps like **Shoothaus** that emphasize weapon variety. Zany takes on classic **Quake arena** weapon types fit Dream Jammers. He is tempted to use the **mystery box** as the weapon delivery system (present-box flavor already established). Boone's additions to test: one or two wall-buy staples so nobody is fully at RNG's mercy, and a Pack-a-Punch equivalent ("PSI Infusion" working name) where the weapon comes back glowing with color.
+
+Starting loadout (Colin): each class starts with **their own melee weapon plus a pistol — or maybe a slingshot** (slingshot leans Earthbound; undecided). Every class melee needs a unique PaP upgrade.
+
+- **Engineer:** **wrench**, used to upgrade buildings. Colin's concern: if the wrench can be traded away, building upgrades break — solution he floated: force it as a **permanent third weapon slot**. Claude's idea (via Colin): engineer uses **solar energy** as his upgrade currency, from the solar panels on his shoulders — separate economy from team dollars.
+- **Tank:** started as fists with knockback; Colin refined it to an actual weapon so it can go into the PaP: **brass knuckles covered in bubble wrap — "Bubble Slappers"** (Colin's name). Boone's mechanic sketch: hits pop bubbles to build charge; fully popped wrap = next hit is a big knockback blast, then it re-inflates. PaP: bubbles filled with colored dream-stuff that burst in color.
+- **Psychic:** **bent spoon** (Boone suggested spoon-bending; Colin's refinement is the design): the spoon **floats in the air in front of her arms, untouched**, **glows while bending**, and **bends from one direction to another mid-swing to increase damage** — telekinetic whip timing. PaP idea: spoon becomes a psychic blade/greatsword of light.
+- **Warrior:** **wooden training sword**, carried over from what Colin was going to give Poo in the BO3 mod. Stronger melee at all times; box may hold a couple of melee options he takes better advantage of. PaP arc: training sword becomes a real blade.
+
+Boone's box-pool first pass (Colin to cut/keep): bat (home-run crit), frying pan (slow, huge, clang), yo-yo (ranged melee, returns), slingshot (fast, weak, crits), bottle rocket launcher (Quake rocket energy, engineer-flavored), PSI blaster (ray-gun equivalent shooting colored splatter — color as ammo), PK Whirlwind (thunder-gun equivalent, ties into boss suck/blow language), katana/bo staff as warrior-leaning rolls.
+
+### Weapons follow-up (Colin, Dec 18, 2026)
+
+- **Slingshot confirmed as the starting weapon** (not pistol). It falls off early on purpose, incentivizing players to grab a wall weapon or hit the box.
+- **Bubble Slappers doodled** so Colin doesn't forget: brass-knuckle form with four big bubbles across the knuckles. Sketch saved alongside this doc: `bubble-slappers-2026-12-18.jpg`.
+- **Mystery box design direction:** shape akin to the **Origins mystery box**, but aesthetic **interdimensional and dreamy** to contrast the gothic environment — **sleek and metallic dreampunk**. The box should look like it doesn't belong in the town, because it doesn't: it's dream-tech intruding into the drained suburb.
+
+## The ship + dreampunk aesthetic (Colin, Dec 18, 2026)
+
+Next digital sketch Colin plans: **the ship the main characters arrive in**, to define the dreampunk aesthetic. Direction: a **sleek metallic mini-zeppelin fueled by magic**. Inspiration source: a ship Colin already drew in his huge yellow-background mural (organic hull, spiral engines, cables, a stitched tent-creature riding it) — he plans to spice it up and color it with new details. Crop saved alongside this doc: `mural-ship-crop.jpg`. Boone's note: Colin's dreampunk is biological tech, not clean sci-fi — sleek metal with veins, eyes, and drips. The ship can serve as the hub: arrival vehicle, upgrade trees between missions, shopkeeper on deck, extraction at level end. The mystery box and PaP-equivalent come from the ship's world, which is why they look foreign in the gothic town.
+
+## Tent creatures (Colin, Dec 18, 2026)
+
+The **tent creatures** from the mural could be **static NPCs in the circus** — harmless, but they react if you shoot them. OR the **tents serve as additional spawn points for monsters**. Colin hasn't decided; both noted. (Boone: could be both — some tents are NPCs, some are spawn points, and players learn to check. Or an NPC tent turns hostile/spawns when shot too much.)
+
+## Ship hub, shops, buildables, slime trap (Colin, Dec 18, 2026)
+
+- **Ship as hub/spawn:** the ship is the spawn point. First shop location is on the **outer wall of the ship facing the playable area**.
+- **Secondary shop:** turn a **drug store in the town** into a second shop location in the meat of the map, so players don't have to run back to the ship every time between rounds.
+- **Shop interaction:** not a pop-up — something the player **walks up to and engages with**. Short pause between rounds (like the COD zombies round pause) for players to breathe and reach an upgrade station; not too long, and **doesn't require player input** to advance.
+- **Buildable system (COD zombies-style):** pick up items around the map, bring them back to the ship, build them into something; built items can then be picked up by players. Basic stuff like a **shield**. Ship design needs a place to **display items as they're collected and built** by the players.
+- **Slime generator trap (Earthbound-inspired):** a roving vat of goo with **truck tires and a clothes iron for a head**, spurting out goo instead of water as it auto-roams the map.
+
+## Ship exterior/interior plan (Colin, Dec 18, 2026)
+
+Colin sketched the ship's exterior and interior plan (color/iteration later). Organic mini-zeppelin: eyes on the hull, coiled tubes, fins, a "SHOP" awning on the side facing the playable area, boarding ramp, landing legs. Interior plan is an oval hull with the shop opening mid-ship.
+
+- **Placement:** in this map the ship touches down in the **middle of a cul-de-sac**, so it has space to exist and breathe in the map.
+- **Buildables at the right end of the ship** — grabbing a fresh shield or other buildables means going to the exposed end, introducing a bit of danger. Risk/reward by layout.
+- **Second level at the left/front end:** players can enter the higher deck and **look out of the ship's eyes from the inside** at an elevated view — a sniper perch / lookout through the creature-ship's own eyes.
+
+Sketch saved alongside this doc: `ship-exterior-interior-plan-2026-12-18.jpg`.
+
+## Psychic abilities (Colin, Dec 18, 2026)
+
+- **Fire elemental:** works like a shotgun blast — strong right at the point of casting, spreads out and weakens the further enemies are from the cast point.
+- **Electric elemental:** a beam that fires and **chains between enemies**, Wunderwaffe-style.
+- **Freeze elemental:** player **holds the button** to send out a concentrated ball of energy, **releases** to explode it and freeze enemies in place around the blast radius.
+- **Ultimate:** a combination of all three elementals somehow (Colin likes the idea; exact form open). Boone's riff: a tri-element orb that cycles fire/electric/freeze as it travels, or an elemental storm centered on her — shotgun fire nova, chain lightning to everything in range, then a freeze wave that locks survivors in place for the team.
+
+- **Ultimate decided (Colin, Dec 18): the orb.** A single orb combining all three elementals, because the psychic is primarily the **caster** of the group — she casts it out rather than becoming the storm herself.
+
+## Tank abilities (Colin, Dec 18, 2026)
+
+- **Health pack toss** — the obvious one: throw healing to teammates.
+- **Bait toss** — throw bait that enemies go after instead of players.
+- **Third ability: crowd control?** Open question, since Bubble Slappers already push enemies around. Boone's options: a **taunt/roar** (enemies target him for a few seconds — pairs with his HP and the bait), a **medic pouch slam** (AoE heal + knockback ring, panic button), or a **bubble dome** (deployable shield bubble teammates can stand in — bubble wrap theme extended). Taunt fits the tank/medic identity best: he endures so others don't have to.
+
+- **Tank third ability decided (Colin, Dec 18): bubble dome**, not taunt (too similar to bait). Useful to a solo player: breathing room to throw a health kit down for themselves. Design requirement Colin named: when the shield goes down it must not leave the player surrounded in a worse spot — so **the bubble pops and sends monsters flying away** when it ends. The pop is the exit.
+
+## Warrior abilities + movement speeds (Colin, Dec 18, 2026)
+
+- **Movement:** Warrior cat naturally a little **faster** than the rest of the cast; Tank a little **slower**.
+- **Roaring Meow:** raises his speed and damage output (self-buff).
+- He's partly **apple-headed** — maybe an ability there (open, lol).
+- Claw swipes causing bleed considered, but Colin doubts bleed is a strong effect in a horde-slaying game. Boone's take: correct — bleed is a boss/duel effect, wasted on fodder that dies in two hits. If claws exist, make them a **dash-slash** (mobility through the horde) or a **mark** (clawed enemies take bonus damage from everyone — turns bleed into team utility).
+- Boone's other options for the open slots: **apple seed spit** (ranged poke from the apple head, seeds that sprout into brief snares), **apple core drop** (he eats an apple, drops the core, enemies slip — comedy + crowd control), **Mirror** (copy an enemy ability, Poo homage), **Starstorm** as ultimate, **nine lives** passive (extra self-revive charges, cat logic).
+
+- **Warrior decided (Colin, Dec 18): dash-slash** is the pick, can cause bleed just for funsies. Open balance question: damage calculation — could become suicidal if used too late in a round; ability upgrades should address scaling (upgrades not being designed yet, later).
+- **Seed spit liked:** Warrior eats an apple in one bite, spits the seeds out in a short stream. Snare clarification: seeds sprout where they land into little vines that root/slow enemies walking over them (crowd control), not just light damage — though light damage on step-over is also possible. Colin to decide.
+
+- **Seed spit snare decided (Colin, Dec 18):** seeds sprout into vines that root/slow enemies walking over them.
+
+## Engineer abilities (Colin, Dec 18, 2026)
+
+- **Sentry gun deployment** — the obvious one. Colin sketched it Dec 18: tripod base, swivel mount, big barrel, antenna, boxy dreampunk housing (`sentry-sketch-2026-12-18.jpg`).
+- **Armor packs** considered (Overwatch 1.0 Torbjörn-style) but probably too similar to Tank's health packs.
+- Engineer is on **roller skates** — maybe an ability there.
+- Boone's options for slots 2–3: **deployable wall/bridge** (reshapes the map, counters the giant mole's pitfalls — engineer as terrain class); **oil slick** from the skates (enemies slide/fall, he glides faster over his own slick — mobility + crowd control); **ammo dispenser** (TF2 dispenser homage, distinct from health); **teleporter pad** pair (ship to drug store and back); **scrap magnet** (pulls buildable parts/drops to him). Ultimate option: **Overclock** — sentry and all his buildings go into overdrive, or he becomes a rolling sentry himself.
+
+- **Engineer decided (Colin, Dec 18): ammo dispenser** (ammo only, so Tank keeps the healing niche) and **oil slick** from the roller skates. Oil slick balance: dries up over time, then a cooldown before he can lay another. Kit: sentry gun, ammo dispenser, oil slick. (Deployable wall/bridge remains a possible upgrade-tree or buildable option.)
+
+## Dream-remix spaces + mole decision (Colin, Dec 18, 2026)
+
+- **Next design step:** how the suburban environment gets remixed with the dream aesthetic — which spaces aren't black-and-white. Shops are in color, building interiors where enemies spawn are in color. Beyond that: sections of the map in a **dream-like state**, different from gothic suburbia. Colin's image: sections **made of candy, completely colorful, with giant straws planted in them waiting to be sucked dry**. Needs more thought.
+- **Mole has no class counter — decided, and that's fine.** Makes it trickier and more what-the-fucky to work around; intense reactions expected. **Mole holes and trails shrink and disappear slowly over time**, so the disruption isn't forever — just enough to change how the map is traversed.
+- **Ultimates for tank/warrior/engineer:** hone in later.
+
+## Ultimates (Colin, Dec 18, 2026)
+
+- **Engineer: Overclock** — ideal for now. Ups turret damage and dispenser output.
+- **Warrior: PK Starstorm / Hyper Beam-type attack** that can wipe out a lined-up full wave. Colin's concern: may be too close to the Psychic's triple elemental orb. Boone's distinction: orb *travels* through the horde cycling elements; Starstorm *falls* from the sky over an area — different shape, different fantasy (caster's orb vs warrior calling down the sky). Hyper Beam line version would be closer to the orb; Starstorm rain version is distinct.
+- **Tank: open.** Only idea so far: full invulnerability. Boone's options: invulnerability for him *and* nearby teammates (he becomes the safe place); invulnerability + enemies who hit him pop like bubbles (damage reflected as knockback); giant bubble dome over the whole team that pops outward at the end (scales his third ability up — ult as bigger version of identity).
+
+- **Warrior ult refined (Colin, Dec 18): Starstorm as a drawn-out, sustained attack** — wipes out zombies over time, all over the place. The Psychic's orb is the one that wipes a full horde at once; Starstorm is duration and coverage. Burst vs sustained.
+- **Tank ult (Colin, Dec 18):** he pulls a couple of syringes out of his sack, plunges them into **both sides of his neck**, starts **glowing and pulsing like the TF2 Ubercharge**. Teammates who get close enough to him get **shocks arcing out of his body to them, sharing the invulnerability**. He becomes the safe place — literally, proximity-based.
+
+- **Warrior ult variant (Colin, Dec 18): giant apple tree.** A giant apple tree sprouts from the ground, and the Starstorm becomes **giant falling apples** within the selected area of effect. Ties the ult to his apple head and seed-spit identity — his whole kit grows.
+- Fallen ult apples **drop seeds that slow zombies**, same as the seed-spit snare — the AoE stays dangerous after the apples land.
+
+- **"Catpple Tree"** (Colin's name, sketched Dec 18, `catpple-tree-sketch-2026-12-18.jpg`): very large in scale, casts a just-as-large shadow (the shadow reads as the AoE). The trunk has a **cat-shaped form/knot right in the middle** that players can see — whiskers, ears, fangs in the bark. Sketch shows scale figures at the shadow's edge, giant apples falling, seeds scattered on the ground.
+
+- **Tank ult variant (Colin, Dec 18): defibrillator paddles instead of syringes.** He pulls them out of his bag, rubs them together, and shocks himself — then glowing/pulsing with invulnerability arcing to nearby teammates. Fits the shock-arc mechanic literally.
+
+## Zombie redesign (Colin, Dec 18, 2026)
+
+Possible redesign of the basic zombie (`zombie-redesign-2026-12-18.jpg`). Colin likes the proportions more; it reads more obviously as a monster. Design: huge bulging mismatched eyes, wide gaping mouth with a single tooth gap, thin neck, emaciated ribbed torso, extremely long arms ending in huge clawed hands dragging near the ground, tattered shorts, skinny bent legs with long flat feet. Lanky and wrong rather than blobby — contrast with the blobby enemies.
+
+## Floater + crawler redesigns (Colin, Dec 18, 2026)
+
+- **Floater redesign** (`floater-redesign-2026-12-18.jpg`): round blobby body that is mostly a huge ring-toothed mouth, single big eye on top, two thin arms raised with clawed hands, small tail point below. Reads at distance, all mouth.
+- **Crawler redesign** (`crawler-redesign-2026-12-18.jpg`): Colin says it could still use work but likes the new direction — basically a **black hole that slides across the ground and nibbles at your ankles**. Flat puddle-like body, wide toothy mouth at ground level, eye on top, drippy tendrils. **A little faster than regular zombies, and slips by crowd-control means** (e.g. Engineer's oil slick) — a counter to the team's control tools.
