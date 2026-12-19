@@ -178,3 +178,66 @@ Three layers working together, exactly as Colin described:
 
 Escalation reads clearly in play: peppered with decals → chunks start flying →
 shotgun deletes a circle → limbs detach → death scatter.
+
+## Meshy -> modular split: the critical step (Dec 19, 2026)
+
+Meshy returns ONE fused mesh. It cannot produce chunks or separate limbs.
+The split happens after, and it is the step most likely to go wrong, so:
+
+### What Meshy must deliver (ask for this, nothing more)
+- Multi-view generation: front turnaround primary, side secondary
+- Symmetry ON, quad topology, moderate polycount (~10-20k)
+- Arms away from body (turnaround already does this)
+- Flat color zones, no baked lighting/shadows in texture
+- Export GLB
+
+### Claude prompt: split the fused mesh into modular parts
+
+Paste into Claude Code with the GLB in the repo (assets/zombie-raw.glb):
+
+> I have a fused zombie mesh from Meshy at assets/zombie-raw.glb. I need it
+> split into modular body parts for our damage system. Use Blender headless
+> (bpy) via a Python script so the process is repeatable, not manual clicking.
+>
+> Parts to produce, as separate objects in one GLB (assets/zombie-parts.glb):
+> head, torso, upperArmL, forearmHandL, upperArmR, forearmHandR, legL, legR.
+> Shorts stay merged with torso.
+>
+> Rules:
+> 1. Cut planes at natural joints: neck, shoulders, elbows, hips. Keep cuts
+>    perpendicular to the limb direction so stump caps sit flat.
+> 2. Cap every cut face (fill the hole) with a slightly darker pink material
+>    named "interior" so detached limbs and stumps look solid, not hollow.
+> 3. Set each part's origin at its joint (shoulder origin for upperArm, elbow
+>    for forearmHand, hip for leg, neck for head) so rotation animates
+>    naturally. Parent chain: torso -> head, torso -> upperArm -> forearmHand,
+>    torso -> leg.
+> 4. Preserve the original UVs/texture on outer surfaces. Interior caps get
+>    flat color, no texture.
+> 5. Do not smooth or retopologize. Keep the silhouette exactly as Meshy made it.
+> 6. Report part dimensions and joint positions in a JSON sidecar
+>    (assets/zombie-parts.json) so the three.js loader can place hit zones
+>    without guessing.
+>
+> Then build a three.js test scene: load zombie-parts.glb, idle shamble
+> animation by rotating joints, click a part to detach it (flies off with
+> spin, stump cap visible), R to reset. If the split looks wrong anywhere,
+> show me a screenshot render before proceeding.
+
+### If the Meshy mesh is too fused to split cleanly
+Fallback, in order:
+1. **Bisect by planes anyway** — even a blobby mesh splits fine at joints if
+   arms are away from the torso. Ugly caps are hidden by the interior material.
+2. **Primitive rebuild** — Claude builds the zombie from shaped primitives
+   (spheres/capsules/boxes scaled to the turnaround) as separate parts from
+   birth. Less faithful to the drawing, perfectly modular, chunks trivial.
+   Good enough to prove damage feel; swap Meshy parts in later.
+3. **Re-generate in Meshy** with stronger separation in the turnaround
+   (arms wider, legs apart) and try again.
+
+### Chunk clusters (torso/head)
+Built in code, not carved from the Meshy mesh: 12-20 chunk pieces arranged to
+fill the torso silhouette, 6-8 for head, flat pink outside, darker pink inside
+faces. They sit hidden inside/under the whole torso mesh; when a region's
+damage threshold is crossed, the whole mesh hides and the chunk cluster shows,
+then chunks knock out one by one. Same silhouette, same palette, seamless swap.
