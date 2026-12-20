@@ -61,3 +61,19 @@ Design that makes it ours:
 - Ammo economy: dollars per refill vs. drops; engineer ammo dispenser role
 - Does Siphon live in the box only, or is it a buildable (ship bench)?
 - Class-leaning rolls: warrior melee options, engineer bottle rockets
+
+## Visual design direction (Colin, Dec 20, 2026)
+
+Nintendo influence should shine through the weapons. Primary references:
+**Earthbound** and **Splatoon**.
+
+- Splatoon weapons look assembled from scrap, tools, and household objects —
+  tanks, hoses, nozzles, pressure gauges. Dream Jammers weapons follow that:
+  dreampunk hardware that looks built, not manufactured.
+- **Color Siphon visual:** tank + vacuum mashed into one weapon. Clear tank
+  on the back/side that visibly fills with drained color (pink/green/yellow
+  swirling), vacuum nozzle/hose at the front, scrap-and-tools construction.
+  The tank filling IS the ammo readout — no HUD needed to know your charge.
+- General rule: if a weapon could be mistaken for a real gun, redesign it.
+  Slingshots, bottle rockets, bubble guns, vacuums, sprayers, yo-yos.
+  Earthbound Americana objects + Splatoon scrap engineering + dreampunk metal.
