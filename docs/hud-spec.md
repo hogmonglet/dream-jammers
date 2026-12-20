@@ -18,7 +18,7 @@ should be identifiable as Dream Jammers.
   tally marks as decoration beside it. Numeral is the readable element;
   tallies are flavor, cap them so Round 30+ stays clean.
 - **Top-right: Zombies Left.** Label + big numeral (22), small zombie-face
-  icon. Dot cluster decoration optional.
+  icon. **Dot cluster = one dot per zombie left** (Colin, Dec 20): the dots are not decoration, they are the count made visible. Each kill removes one dot, so the cluster visibly thins as the round drains. At high counts dots shrink/arrange in a grid so 50+ still fits the corner; the numeral remains authoritative.
 - **Bottom-left: Health.** Class icon in a badge (sketch shows a fluffy
   one-eyed creature for the class) + numeric health (200/200). Add a bar or
   fill behind the number for at-a-glance reading; number stays authoritative.
