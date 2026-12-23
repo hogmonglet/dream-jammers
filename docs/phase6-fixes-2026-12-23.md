@@ -4,3 +4,4 @@ Phase 6 fixes from Colin playtest:
 3. MELEE: stronger, kill in at most 2 hits early rounds.
 4. HUD HEADACHE: Colin reports game gives headache, HUD suspected. Audit: reduce visual noise, oval vignette/frame maybe too strong, text sizes, contrast, animated elements. Offer HUD opacity/scale settings, vignette toggle. Screenshot minimal HUD mode.
 Report as before.
+5. HUD REDESIGN + FRAME: replace oval glass-bottle vignette with animated cloudy dream frame around screen perimeter — keep reflective effect, make it cloudy/dream-like, soft edges, slow drift. Clouds thin as restoration rises (tie to sky clearing). Must reduce headache: no hard oval line, low contrast frame.
