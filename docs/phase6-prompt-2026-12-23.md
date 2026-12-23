@@ -13,3 +13,4 @@ Report format as before: what works, fps comparison, drift/inventions list, scre
 9. ROOTS/VINES: neuron-roots shimmer blue-purple like skybox paths; graveyard overgrown, cul-de-sac lawn roots, carnival vines; INKCO roots severed/blackened. Shimmer brightens with restoration.
 10. MYSTERY BOX TIMING: weapons cycle/disappear too quickly. Slow cycle, longer final weapon display window to grab (COD-like ~8-10s), slider for display time.
 11. OVUM: gravity orb actively crushes/disintegrates zombies — voxel breakdown under gravity, not just squash-stretch. Ink-painted zombie eyes stay yellow.
+12. NEURON RAIL AUDIO: currently ear-rapey, Colin turns volume down. Keep charge build+sustain at max, but soften: lower peak, roll off harsh highs, add body/thump. Audit all weapon volumes against each other.
