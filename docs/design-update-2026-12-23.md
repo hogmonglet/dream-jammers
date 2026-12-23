@@ -9,3 +9,4 @@
 - Grey cloud cover clears with total restoration %; sky = global progress. Full clear at INKCO shutdown.
 - Tunnel = escape; final barricade at tunnel back (bought with color) after full map colored -> final boss.
 - INKCO: vat hall, assembly line, color vault, Painter studio, office; shutdown not heal. Satellite buildings outside main structure to restore/claim.
+- PSI Infusion inside tent: perimeter bleachers, mid-stage upgrade station, enter once tent restored.
