@@ -12,3 +12,4 @@ Report format as before: what works, fps comparison, drift/inventions list, scre
 8. OBSTACLES/TRAINING GEOMETRY: cars, fire hydrants, mailboxes, fences, trash cans in cul-de-sac — vaultable (mantle/vault animation), zombie pathing trains around them, slide-under where apt. Restored houses get colored cars; unrestored grey.
 9. ROOTS/VINES: neuron-roots shimmer blue-purple like skybox paths; graveyard overgrown, cul-de-sac lawn roots, carnival vines; INKCO roots severed/blackened. Shimmer brightens with restoration.
 10. MYSTERY BOX TIMING: weapons cycle/disappear too quickly. Slow cycle, longer final weapon display window to grab (COD-like ~8-10s), slider for display time.
+11. OVUM: gravity orb actively crushes/disintegrates zombies — voxel breakdown under gravity, not just squash-stretch. Ink-painted zombie eyes stay yellow.
