@@ -8,3 +8,4 @@ Phase 6 — feel, balance, cul-de-sac completion. Read docs/sketch-bible.md and 
 6. FLOATER: replace starry mane with blueish-purple neuron braids branching from central mass, crawl/jolt animation.
 
 Report format as before: what works, fps comparison, drift/inventions list, screenshots (slide chain, HUD, gate lift, pipes/puddles, floater braids, clouds 0% vs 100%).
+7. PLAYER ANIMATION: currently stiff vs bouncy enemies. Bigger strides, more bounce per step, body bob up/down with movement, squash-stretch on land/dash/slide, lean into turns/strafe, arms swing exaggerated. Match enemy bouncier vibe. Sliders: stride length, bob amplitude/frequency.
