@@ -7,3 +7,5 @@
 - Graveyard restoration: vinyl-siding church near town edge, large headstone, fountain (possible).
 - Carnival restoration: tent, circus wagon, game stand (ball-throw cup stacks, Colin art exists), Ferris wheel maybe. Fountain: ink-filled, spouts water when restored. Graveyard: roughest topography, hill/terraces.
 - Grey cloud cover clears with total restoration %; sky = global progress. Full clear at INKCO shutdown.
+- Tunnel = escape; final barricade at tunnel back (bought with color) after full map colored -> final boss.
+- INKCO: vat hall, assembly line, color vault, Painter studio, office; shutdown not heal. Satellite buildings outside main structure to restore/claim.
