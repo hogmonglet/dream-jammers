@@ -35,3 +35,4 @@ Loop town. North: INKCO factory NW (large rectangle, interior TBD), cul-de-sac h
 - Pour lamp posture: limp droop -> straightens/brightens with fill, droops on raid. Egg lamp stays bent.
 - PSI Infusion station: tiered stone tower (brain-textured stone), stacked bowls cascading color blue->green->basin; weapon rests in basin, color flows down imbuing it. Inspired by cerebrolymph diagram Colin found.
 - Floater braids sketch Dec 23: round central mass, small oval eyes, large pacifier cheek bulges + ring lower-left, ~6 wavy branching neuron braids radiating all directions (top two longest), forked tips.
+- Creep Dish sketch Dec 23: mini pizza-oven gun, oven door open on top with handle, vent slits, crank/fork knob rear, magazine base. Projectile: whole pizza saw-blade, pepperoni spots, slice lines, fang teeth around crust rim.
