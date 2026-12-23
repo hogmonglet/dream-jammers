@@ -11,3 +11,4 @@ Report format as before: what works, fps comparison, drift/inventions list, scre
 7. PLAYER ANIMATION: currently stiff vs bouncy enemies. Bigger strides, more bounce per step, body bob up/down with movement, squash-stretch on land/dash/slide, lean into turns/strafe, arms swing exaggerated. Match enemy bouncier vibe. Sliders: stride length, bob amplitude/frequency.
 8. OBSTACLES/TRAINING GEOMETRY: cars, fire hydrants, mailboxes, fences, trash cans in cul-de-sac — vaultable (mantle/vault animation), zombie pathing trains around them, slide-under where apt. Restored houses get colored cars; unrestored grey.
 9. ROOTS/VINES: neuron-roots shimmer blue-purple like skybox paths; graveyard overgrown, cul-de-sac lawn roots, carnival vines; INKCO roots severed/blackened. Shimmer brightens with restoration.
+10. MYSTERY BOX TIMING: weapons cycle/disappear too quickly. Slow cycle, longer final weapon display window to grab (COD-like ~8-10s), slider for display time.
