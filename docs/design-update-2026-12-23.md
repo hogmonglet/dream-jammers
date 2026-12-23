@@ -10,3 +10,4 @@
 - Tunnel = escape; final barricade at tunnel back (bought with color) after full map colored -> final boss.
 - INKCO: vat hall, assembly line, color vault, Painter studio, office; shutdown not heal. Satellite buildings outside main structure to restore/claim.
 - PSI Infusion inside tent: perimeter bleachers, mid-stage upgrade station, enter once tent restored.
+- Fireworks on zone complete; tunnel tease; pettable porch cat; restored window silhouettes; Painter canvases fade as zones restore.
