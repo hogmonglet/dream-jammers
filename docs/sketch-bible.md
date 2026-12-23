@@ -28,3 +28,6 @@ Zone1 cul-de-sac (7 houses, hybrid gate 5/7). Zone2 commercial strip: drug store
 
 ## Zombies
 Blobby/zany over horrific. Modular primitive build, layered breakdown (chunks, limb detach, localized recoil). Runner lunges with moving swipe. Drainer husks nearby zombies grey. Rooted overgrown, lash roots player.
+
+## Map flow (Colin sketch Dec 23, 2026)
+Loop town. North: INKCO factory NW (large rectangle, interior TBD), cul-de-sac houses NE arc. Center: carnival oval ringed with lights — tent (circle, center-north), game stand (west inside), circus wagon (SE inside); east edge outside ring: fireworks stand (small, north) + ferris wheel (long rectangle, south). South of carnival: pizza (center), drug store (small west of pizza). Southwest: apartments (long building), hospital (west street, vertical), TUNNEL (SW corner, large, gated south). Southeast: graveyard — church (NW of graveyard, near town), fountain (NE lobe, circular), tombstone (south, large). Dark X marks = barricades between chapters, lift as restoration gates open: between INKCO/cul-de-sac west, carnival east, carnival SE, strip/graveyard center-south, hospital street center-west.
