@@ -40,3 +40,4 @@ Loop town. North: INKCO factory NW (large rectangle, interior TBD), cul-de-sac h
 - Ovum sketch Dec 23: womb-like fleshy orb weapon, vertical mouth with teeth front, egg lodged in mouth when loaded, curved horn/tail below, segmented rear. Apothicon Servant cousin.
 - Ink-painted zombies: eyes STAY yellow, never blue.
 - Tendril enemy redesign Dec 25: bark/root body like hooded robe, root feet, spiral vine arms with leaves, pink face, big yellow oval eyes, buck tooth grin, green horns, yellow forehead gem + belly gem in bark hollow.
+- Tendril: yellow gems = weak points. Body desaturate (bark/vines muted), eyes/gems stay yellow.
