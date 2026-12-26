@@ -42,3 +42,4 @@ Loop town. North: INKCO factory NW (large rectangle, interior TBD), cul-de-sac h
 - Tendril enemy redesign Dec 25: bark/root body like hooded robe, root feet, spiral vine arms with leaves, pink face, big yellow oval eyes, buck tooth grin, green horns, yellow forehead gem + belly gem in bark hollow.
 - Tendril: yellow gems = weak points. Body desaturate (bark/vines muted), eyes/gems stay yellow.
 - Lamp post reskin Dec 25 (TOTK light roots): braided stem, bulb in hard shell, inflates/glows as filled with color, flowers bloom along stem as color deposited, wilting reversed by color transfer. Left wilted/drooping/desaturated, right upright/saturated/red flowers/orange bulb glowing.
+- Lamp stem: glowing flowing energy like neuron pathing in skybox (blue-purple shimmer in braid grooves), brighter with color fill.
