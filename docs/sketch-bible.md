@@ -43,3 +43,4 @@ Loop town. North: INKCO factory NW (large rectangle, interior TBD), cul-de-sac h
 - Tendril: yellow gems = weak points. Body desaturate (bark/vines muted), eyes/gems stay yellow.
 - Lamp post reskin Dec 25 (TOTK light roots): braided stem, bulb in hard shell, inflates/glows as filled with color, flowers bloom along stem as color deposited, wilting reversed by color transfer. Left wilted/drooping/desaturated, right upright/saturated/red flowers/orange bulb glowing.
 - Lamp stem: glowing flowing energy like neuron pathing in skybox (blue-purple shimmer in braid grooves), brighter with color fill.
+- Octopus boss Dec 18 sketch (shared Dec 27): purple octopus on white palette-shaped island/arena, rainbow paint puddle, pink tongue lapping paint, split head mouth with teeth, many yellow eyes on head and tentacles, rainbow horns holding pink brain/hat with sparkles. Eyes weak points, mouth after tentacles release.
