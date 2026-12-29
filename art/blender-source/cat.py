@@ -1,10 +1,10 @@
 # ================= THE WARRIOR CAT, from Colin's class sheet. Sculpted in metres in a bind pose, cut into the player rig's joints =================
 exec(open('/home/claude/bl/whead.py').read())
-YE,WH,PK,BE,GR,LG,BK,NO,IV,RD=range(5,15)
+YE,WH,PK,BE,GR,LG,BK,NO,IV,RD,WD=range(5,16)
 S=.4
 AX=.40;SY=1.46;A1=.33;A2=.30;LX=.16
 K=.00197;im=lambda x,y,z=0:(-(x-398)*K,(1025-y)*K,z)
-ORG=dict(pel=(0,1.02,0),sp1=(0,1.10,0),chest=(0,1.26,0),head=(0,1.42,0),leaf=(0,1.700,-.010),earR=(.205,1.665,-.010),earL=(-.205,1.665,-.010),upR=(AX,SY,0),loR=(AX,SY-A1,0),hdR=(AX,SY-A1-A2,0),upL=(-AX,SY,0),loL=(-AX,SY-A1,0),hdL=(-AX,SY-A1-A2,0),opL=(-AX,SY-A1-A2,0),thR=(LX,.98,0),thL=(-LX,.98,0),shR=(LX,.52,0),shL=(-LX,.52,0),ftR=(LX,.07,0),ftL=(-LX,.07,0),flapF=(0,.975,-.185),flapB=(0,.975,.185),tails=(0,1.015,-.225),lid=(0,1.512,-.17))
+ORG=dict(pel=(0,1.02,0),sp1=(0,1.10,0),chest=(0,1.26,0),head=(0,1.42,0),leaf=(0,1.700,-.010),earR=(.205,1.665,-.010),earL=(-.205,1.665,-.010),upR=(AX,SY,0),loR=(AX,SY-A1,0),hdR=(AX,SY-A1-A2,0),upL=(-AX,SY,0),loL=(-AX,SY-A1,0),hdL=(-AX,SY-A1-A2,0),opL=(-AX,SY-A1-A2,0),thR=(LX,.98,0),thL=(-LX,.98,0),shR=(LX,.52,0),shL=(-LX,.52,0),ftR=(LX,.07,0),ftL=(-LX,.07,0),flapF=(0,.975,-.185),flapB=(0,.975,.185),tails=(0,1.015,-.225),sword=(0,0,0),tass=(0,0,0),lid=(0,1.512,-.17))
 for i in range(6):ORG['tail%d'%i]=(0,0,0)
 src=open('/home/claude/bl/tank.py').read();exec(src[src.index('OF=None'):src.index('# ---- jacket')])
 smax_=lambda a,b,k:-smin(-a,-b,k)
@@ -28,6 +28,7 @@ def crest(p):
     x,y=p[:,0],p[:,1]-1.335;r=np.hypot(x/1.10,y);a=np.minimum(np.hypot((np.abs(x)-.040)/1.0,y-.006)-.062,np.hypot(np.abs(x)-.026,y+.040)-.046);e=np.maximum(np.abs(np.abs(x)-.070)-.030+.52*(y-.045),.030-y);return np.minimum(a,e)
 P('crest',lambda p:np.maximum(np.maximum(crest(p),np.abs(body(p)-.003)-.008),.02-p[:,2])-.003,RD,(-.15,1.20,.08),(.15,1.46,.26),.0062,1100,fld=[(lambda p:np.minimum(np.hypot(np.abs(p[:,0])-.034,(p[:,1]-1.340)*1.6)-.011,np.abs(np.hypot(np.abs(p[:,0])-.014,p[:,1]-1.318)-.014)-.004+9*(p[:,1]>1.316)),lbl(WH),.006)],ang=10)
 P('cleaf',lambda p:np.maximum(np.minimum(np.hypot((p[:,0]-.022-(p[:,1]-1.425)*.5)*1.0,(p[:,1]-1.428)*.75)-.017,np.maximum(np.abs(p[:,0]-.004)-.006,np.abs(p[:,1]-1.410)-.020)),np.abs(body(p)-.004)-.009)-.002,GR,(-.05,1.37,.08),(.09,1.47,.26),.0055,260,ang=11)
+P('loop',box((-.246,1.478,.236),(.052,.022,.036),.010),BE,(-.33,1.42,.16),(-.16,1.54,.30),.0072,320,ang=10)
 # ---- hips, belt, flaps
 G('pel')
 hip=sm(.03,E_((0,1.010,.0),(.278,.115,.174)),E_((0,.900,.0),(.250,.115,.165)))
@@ -59,8 +60,8 @@ mouth=[fq([(0,1.462,-.23),(0,1.448,-.23)]),fq([(0,1.448,-.23),(s_*.022,1.424,-.2
 P('apple',hd,YE,(-.30,1.36,-.27),(.30,1.80,.25),.0098,5200,fld=[(strokes(face,.0068),lbl(BK),.008),(strokes(mouth,.0050),lbl(BK),.007)],ang=6)
 ey=[onto(hd,[(s*.070,1.520,-.21)])[0] for s in(1,-1)]
 P('eyes',lambda p:np.min([np.maximum(np.sqrt(((p[:,0]-c[0])/.030)**2+((p[:,1]-c[1])/.0140)**2)*.0140-.0140,np.abs(hd(p)-.001)-.005) for c in ey],0),BK,(-.12,1.49,-.25),(.12,1.55,-.12),.0045,420,ang=12)
-nc=onto(hd,[(0,1.478,-.24)])[0]
-P('nose',lambda p:np.maximum(np.maximum(np.abs(p[:,0])*.80+(nc[1]-.016-p[:,1])*.62-.010,p[:,1]-nc[1]-.012),np.abs(p[:,2]-nc[2]+.004)-.012)-.005,NO,(-.05,1.43,-.28),(.05,1.52,-.19),.0050,260,ang=11)
+nc=onto(hd,[(0,1.474,-.24)])[0]             # a soft button of a nose: two round lobes running into a small rounded point
+P('nose',sm(.016,E_((nc[0]-.019,nc[1]+.007,nc[2]-.004),(.021,.0165,.018)),E_((nc[0]+.019,nc[1]+.007,nc[2]-.004),(.021,.0165,.018)),E_((nc[0],nc[1]-.010,nc[2]-.004),(.013,.0135,.014))),NO,(-.06,1.42,-.29),(.06,1.52,-.18),.0042,520,fld=[(lambda p:np.sqrt(((p[:,0]+.013)/1.7)**2+(p[:,1]-nc[1]-.014)**2)-.0045+9*(p[:,2]>nc[2]-.012),lbl(IV),.005)],ang=7)
 wh=[]
 for s in(1,-1):
     for y0,dy,l in((1.470,.024,.150),(1.456,-.018,.165),(1.442,-.060,.150)):a=onto(hd,[(s*.085,y0,-.19)])[0];wh.append(cone(tuple(a),(a[0]+s*l,a[1]+dy-.035,a[2]-.010),.0052,(0,.014,-.012),.0036))
@@ -115,5 +116,20 @@ for s,t in((1,'R'),(-1,'L')):
 Rt=[.034,.036,.038,.042,.046,.040,.005]
 for i in range(6):
     G('tail%d'%i);P('t',tube([(0,0,0),(0,0,.060),(0,0,.125)],[Rt[i],(Rt[i]+Rt[i+1])/2,Rt[i+1]],10,.003),YE,(-.07,-.07,-.06),(.07,.07,.18),.0082,220,fld=[(lambda p:.02-p[:,2]*0-(.03 if i==5 else 0),lbl(YE,0),.05)] if 0 else None,ang=9)
+# ---- TRAINING SWORD (Claude's design): applewood, a cloth-wrapped grip, and a slice of apple for a guard. Blade runs along -z, edge down
+G('sword')
+bend_=lambda z:.075*np.clip((-z-.15)/.80,0,1.1)**2
+def blade(p):
+    z=p[:,2];t=np.clip((-z-.15)/.80,0,1);y=p[:,1]-bend_(z);hh=.036-.007*t;top=np.maximum(np.abs(y)-hh,np.abs(p[:,0])-(.0155-.0065*np.clip(-y/hh,-1,1)));d=np.maximum(top,np.maximum(z+.14,-z-.94+.55*np.maximum(0,y+hh)))
+    for zn,yn in((-.42,-1),(-.63,-1),(-.71,1)):d=np.maximum(d,-(np.hypot(z-zn,(y-yn*hh*1.05)*1.2)-.012))
+    return d-.004
+P('blade',blade,WD,(-.05,-.07,-1.0),(.05,.17,-.12),.0062,2200,fld=[(lambda p:np.abs(np.sin((p[:,1]-bend_(p[:,2]))*150+2.2*np.sin(p[:,2]*9)+1.2*np.sin(p[:,2]*23)))*.012-.0030,lbl(WD,1),.009)],ang=8)
+P('grip',lambda p:np.maximum(np.hypot(p[:,0]/.82,p[:,1])-.0275-.0022*np.cos((p[:,2]*60)+2*np.arctan2(p[:,1],p[:,0])),np.abs(p[:,2])-.135)-.002,WH,(-.05,-.05,-.16),(.05,.05,.16),.0060,900,fld=[(lambda p:np.abs(((p[:,2]*9+np.arctan2(p[:,1],p[:,0])/(2*np.pi))%1)-.5)*.10-.012,to(PK),.009)],ang=9)
+P('pommel',E_((0,0,.145),(.031,.034,.022)),WD,(-.05,-.05,.11),(.05,.05,.18),.0062,220,ang=10)
+def slic(p):x,y=np.abs(p[:,0]),p[:,1];return np.minimum(np.hypot(x-.030,y-.012)-.052,np.hypot(x-.018,y+.028)-.042)
+P('guard',lambda p:np.maximum(slic(p),np.abs(p[:,2]+.146)-.0125)-.003,RD,(-.11,-.10,-.18),(.11,.10,-.11),.0062,1100,fld=[(lambda p:slic(p)+.013,lbl(IV),.007),(lambda p:np.hypot(p[:,0],p[:,1]+.002)-.016-.010*np.cos(5*np.arctan2(p[:,0],p[:,1]+.002)),lbl(WD,0),.006)],ang=10)
+G('tass')
+P('tass',mn(*[lambda p,s=s:np.maximum(np.maximum(np.abs(p[:,0]-s*(.004+.10*np.clip(-p[:,1],0,.3)))-(.008+.05*np.clip(-p[:,1],0,.3)),np.abs(p[:,2]-.004*np.sin(p[:,1]*40+s))-.0045),np.maximum(p[:,1],-p[:,1]-.150-.03*s))-.002 for s in(1,-1)]),PK,(-.06,-.21,-.03),(.06,.02,.03),.0056,420,ang=10)
+G('chest')if False else None
 NAME='ct';HIM=(YE,WH,GR);SMO={}
 exec(open('/home/claude/bl/wtail.py').read().replace('else:V,T=mesh(f,lo,hi,vx,tg)','else:print("[",g_,n,"]",flush=True);V,T=mesh(f,lo,hi,vx,tg)'))
