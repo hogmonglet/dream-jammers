@@ -183,9 +183,11 @@ r("mel=P.mT>0?Math.sin((1-P.mT/.28)*Math.PI):0;","pun=slCurve(),puA=Math.abs(pun
 r("if(TKH){C.chest.rotation.x-=.07;","if(TKH){C.chest.rotation.x-=.07+.10*Math.max(0,pun);C.chest.rotation.y-=pun>0?.40*pun:.42*pun;")
 r("_tw.lerp(_tw2,wA)}\n","_tw.lerp(_tw2,wA*(1-puA))}\n if(puA>0){if(pun<0)chWorld(-1.15,pelWY+.52,.10,_cv.e);else chWorld(-1.12,pelWY+(SLP.big?.98:.86),-.98,_cv.e);_tw.lerp(_cv.e,puA)}\n")
 r("_cv.c.set(-rx*.45-fx*.35,-.6+.2*A,-rz*.45-fz*.35);if(gm&&gm.bow","_cv.c.set(-rx*.45-fx*.35,-.6+.2*A,-rz*.45-fz*.35);if(puA>0)_cv.c.lerp(_b3.set(-rx*.9-fx*.3,-.25,-rz*.9-fz*.3),puA);if(gm&&gm.bow")
-r("flkUpdate(dt)}","slUpdate(dt);flkUpdate(dt)}")
-r("function w3Reset(){","function w3Reset(){slReset();")
-r("{const r1=wpnReset;wpnReset=function(){r1();kxReset();if(BLZ.on){rkReset();lwReset();w3Reset()}}}",open('blslgame.js').read()+"\n{const r1=wpnReset;wpnReset=function(){r1();kxReset();if(BLZ.on){rkReset();lwReset();w3Reset()}}}")
+r("flkUpdate(dt)}","slUpdate(dt);hpUpdate(dt);flkUpdate(dt)}")
+r("function w3Reset(){","function w3Reset(){slReset();hpReset();")
+r("{const r1=wpnReset;wpnReset=function(){r1();kxReset();if(BLZ.on){rkReset();lwReset();w3Reset()}}}",open('blslgame.js').read()+open('blhpgame.js').read()+"\n{const r1=wpnReset;wpnReset=function(){r1();kxReset();if(BLZ.on){rkReset();lwReset();w3Reset()}}}")
+r("if(k==='f')PERF.show=!PERF.show;","if(k==='o')PERF.show=!PERF.show;if(k==='f'&&!e.repeat)hpTry();")
+r("_tw.lerp(_cv.e,puA)}\n","_tw.lerp(_cv.e,puA)}\n {const ha=hpArm();if(ha>0){hpHand(_b3);chWorld(_b3.x,pelWY+_b3.y,_b3.z,_cv.e);_tw.lerp(_cv.e,ha*ha*(3-2*ha))}}\n")
 js=open('bltk.js').read()+'BTK.d='+open('tk.json').read()+';'+open('blfw.js').read()+'BFW.d='+open('fw.json').read()+';'+open('blrb.js').read()+'BRB.d='+open('rb.json').read()+';'+open('blcu.js').read()+'BCU.d='+open('cu.json').read()+';'+open('bltt.js').read()+'BTT.d='+open('tt.json').read()+';'+open('blgu.js').read()+'BGU.d='+open('gu.json').read()+';'+open('bldt.js').read()+'BDT.d='+open('dt.json').read()+';'+open('blrk.js').read()+'BRK.d='+open('rk.json').read()+';'+open('blty.js').read()+'BTY.d='+open('ty.json').read()+';'+open('blov.js').read()+'BOV.d='+open('ov.json').read()+';'+open('blkx.js').read()+'BKX.d='+open('kx.json').read()+';'+open('blnr.js').read()+'BNR.d='+open('nr.json').read()+';'+open('blsw.js').read()+'BSW.d='+open('sw.json').read()+';'+open('blcr.js').read()+'BCR.d='+open('cr.json').read()+';'+open('blhy.js').read()+'BHY.d='+open('hy.json').read()+';'+open('blmb.js').read()+'BMB.d='+open('mb.json').read()+';'+open('blsp.js').read()+'BSP.d='+open('sp.json').read()+';'+open('blz.js').read()+'BLZ.d='+open('z.json').read()+';BLS.d='+open('s.json').read()+';'
 i=s.index('<script>\n// Primitive modular');s=s[:i]+'<script>'+js+'</script>\n'+s[i:]
 open('/home/claude/branch/branch22.html','w').write(s)

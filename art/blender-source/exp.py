@@ -237,12 +237,12 @@ for i,q_ in enumerate(pt_):
     for cc in list(b_.users_collection):cc.objects.unlink(b_)
     c.objects.link(b_)
 c=C('The Tank');TKM=QM('Tank',['d2d6e0','8f93a6','f0f3f8','9a9ab8','64648a','c6c6dc','858a9b','54586d','a9afbd','4b4a5a','2e2d3b','67677a','1d1c26','16151d','1d1c26','7c80ff','5350cc','a3a8ff','dedcff','aaa4e2','ffffff','c4f7b8','84cd9c','e6ffdc','fff06a','d8a63e','ffffb4','ffd2cc','d99bb0','ffece8','8fe676','4fae62','b8f8a0','e69678','ac5a52','f6b89c','f47a42','b8482f','ffa470','ffffff','c6c6e4','ffffff','8a5a52','5e3a3c','8a5a52','f2b63a','a8662a','ffe48a','cfeaff','8fb4e6','ffffff'])
-TKO=dict(pel=(0,1.02,0),sp1=(0,1.10,0),chest=(0,1.26,0),head=(0,1.71,0),lid=(0,1.752,-.215),pull=(0,1.6,-.372),upR=(.61,1.61,0),loR=(.61,1.11,0),hdR=(.61,.64,0),upL=(-.61,1.61,0),loL=(-.61,1.11,0),hdL=(-.61,.64,0),opL=(-.61,.64,0),fgL=(-.61,.523,0),slap=(-1.35,.95,0),limp=(-1.35,.70,0),thR=(.125,.98,0),thL=(-.125,.98,0),shR=(.125,.52,0),shL=(-.125,.52,0),ftR=(.125,.07,0),ftL=(-.125,.07,0))
+TKO=dict(pel=(0,1.02,0),sp1=(0,1.10,0),chest=(0,1.26,0),head=(0,1.71,0),lid=(0,1.752,-.215),pull=(0,1.6,-.372),upR=(.61,1.61,0),loR=(.61,1.11,0),hdR=(.61,.64,0),upL=(-.61,1.61,0),loL=(-.61,1.11,0),hdL=(-.61,.64,0),opL=(-.61,.64,0),fgL=(-.61,.523,0),slap=(-1.35,.95,0),limp=(-1.35,.70,0),pack=(-1.35,.35,0),thR=(.125,.98,0),thL=(-.125,.98,0),shR=(.125,.52,0),shL=(-.125,.52,0),ftR=(.125,.07,0),ftL=(-.125,.07,0))
 for g_,n,t,l in pickle.load(open('tk.pkl','rb')):
     if g_ not in('hdL','fsL'):ob('Tank %s %s'%(g_,n),t,l,TKM,c,lambda p,g_=g_:np.asarray(p)*2.5+A(*TKO[g_])+A(-3.2,0.03,0))
 fmm=bpy.data.materials.new('Bubble film');fmm.use_nodes=True;fb=fmm.node_tree.nodes['Principled BSDF'];fb.inputs['Base Color'].default_value=(.62,.86,1,1);fb.inputs['Alpha'].default_value=.35;fb.inputs['Roughness'].default_value=.05
-for bx,by,br in((-275,230,98),(-88,251,85),(90,269,100),(289,215,108)):
-    q_=np.array([-1.35-3.2+bx*.0004,.95+.03+by*.0004,0]);bpy.ops.mesh.primitive_uv_sphere_add(radius=br*.0004,location=(q_[0],-q_[2],q_[1]));bo=bpy.context.object;bo.name='Slapper bubble';bo.data.materials.append(fmm)
+for bx,by,br in((-212,212,110),(0,286,124),(212,212,110)):
+    q_=np.array([-1.35-3.2+bx*.0004,.95+.03+by*.0004,0]);bpy.ops.mesh.primitive_uv_sphere_add(radius=br*.0004,location=(q_[0],-q_[2],q_[1]));bo=bpy.context.object;bo.name='Bubble Slap bubble';bo.data.materials.append(fmm)
     for cc in list(bo.users_collection):cc.objects.unlink(bo)
     c.objects.link(bo)
 bpy.context.scene.render.engine='CYCLES'

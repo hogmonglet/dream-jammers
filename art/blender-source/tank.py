@@ -4,7 +4,7 @@ BL,LV,SK,YL,PK,GN,SA,OR,WH,BR,BZ,FM=range(5,17)
 S=.4                                   # worked at weapon scale, so the shading distances suit
 AX=.61;SY=1.61;A1=.50;A2=.47;LX=.125
 K=.002454;im=lambda x,y,z=0:(-(x-525)*K,(905-y)*K,z)          # his drawing's pixels to metres
-ORG=dict(pel=(0,1.02,0),sp1=(0,1.10,0),chest=(0,1.26,0),head=(0,1.71,0),lid=(0,1.752,-.215),pull=(0,1.600,-.372),upR=(AX,SY,0),loR=(AX,SY-A1,0),hdR=(AX,SY-A1-A2,0),upL=(-AX,SY,0),loL=(-AX,SY-A1,0),hdL=(-AX,SY-A1-A2,0),opL=(-AX,SY-A1-A2,0),fgL=(-AX,SY-A1-A2-.117,0),fsL=(-AX,SY-A1-A2,0),slap=(0,0,0),limp=(0,0,0),thR=(LX,.98,0),thL=(-LX,.98,0),shR=(LX,.52,0),shL=(-LX,.52,0),ftR=(LX,.07,0),ftL=(-LX,.07,0))
+ORG=dict(pel=(0,1.02,0),sp1=(0,1.10,0),chest=(0,1.26,0),head=(0,1.71,0),lid=(0,1.752,-.215),pull=(0,1.600,-.372),upR=(AX,SY,0),loR=(AX,SY-A1,0),hdR=(AX,SY-A1-A2,0),upL=(-AX,SY,0),loL=(-AX,SY-A1,0),hdL=(-AX,SY-A1-A2,0),opL=(-AX,SY-A1-A2,0),fgL=(-AX,SY-A1-A2-.117,0),fsL=(-AX,SY-A1-A2,0),slap=(0,0,0),pack=(0,0,0),limp=(0,0,0),thR=(LX,.98,0),thL=(-LX,.98,0),shR=(LX,.52,0),shL=(-LX,.52,0),ftR=(LX,.07,0),ftL=(-LX,.07,0))
 OF=None
 def G(n):
     global OF;grp(n);OF=A(*ORG[n])
@@ -196,30 +196,49 @@ fz_=lambda q:tube([tuple(o+A(*p_)) for p_ in q],[.031,.035,.034,.031,.028,.024],
 P('hand',sm(.012,E_(tuple(o+A(0,-.075,.002)),(.084,.070,.046)),tube([tuple(o+A(0,.02,0)),tuple(o+A(0,-.05,0))],[.050,.052],8,.004),*[fz_(q) for q in FF]),SK,tuple(o+A(-.12,-.21,-.08)),tuple(o+A(.12,.08,.13)),.0078,2600,ang=9)
 P('thumb',tube([tuple(o+A(*q)) for q in[(.066,-.035,.010),(.098,-.075,.050),(.066,-.112,.104),(.012,-.118,.116)]],[.032,.031,.028,.024],24,.004),SK,tuple(o+A(-.03,-.16,-.04)),tuple(o+A(.15,.01,.16)),.0072,700,ang=9)
 P('claw',tube([tuple(o+A(*q)) for q in[(.022,-.118,.117),(-.012,-.119,.120),(-.044,-.114,.112)]],[.0195,.0155,.002],12,.002),OR,tuple(o+A(-.07,-.15,.08)),tuple(o+A(.05,-.08,.15)),.0055,240,ang=9)
-# ---- BUBBLE SLAPPERS, from Colin's sketch: one thick brass band with a single long finger slot, four shallow cups, V notches between.
-# drawn flat: x along the knuckles, y towards the bubbles, z through the band. Units are his drawing's pixels, straightened by 13 degrees
-BK=.00040;SBC=[(-275,230,98),(-88,251,85),(90,269,100),(289,215,108)]
+# ---- THE BUBBLE SLAP. Started from Colin's sketch (brass, one long finger slot, bubbles on the knuckles); he asked for three bubbles
+# and gave Claude a free hand to improve on it: arched over the knuckles, a flared cup holding each bigger bubble, a fat rounded palm bar.
+# x along the knuckles, y towards the bubbles, z through the band
+BK=.00040;SBC=[(-212,212,110,-.36),(0,286,124,0),(212,212,110,.36)]
 G('slap')
-OUTL=[(-208,-190),(-60,-214),(120,-203),(255,-150),(338,-68),(352,4),(334,54),(304,72),(306,96),(330,122),(318,150),(240,150),(214,176),(190,140),(166,176),(140,196),(40,196),(22,176),(2,136),(-20,172),(-40,190),(-130,190),(-152,172),(-176,124),(-198,152),(-220,160),(-318,156),(-322,126),(-290,96),(-292,74),(-330,50),(-360,0),(-340,-80),(-285,-150)]
-OUTL=OUTL[7:-5]
-OUTL=[tuple(q[:2]) for q in crv([(-292,74,0),(-330,50,0),(-360,0,0),(-340,-80,0),(-285,-150,0),(-208,-190,0),(-60,-214,0),(120,-203,0),(255,-150,0),(338,-68,0),(352,4,0),(334,54,0),(304,72,0)],48)]+OUTL[1:]
-slp=poly2(OUTL);SHZ=66
 def band(p):
-    q=p/BK;u,v,w=q[:,0],q[:,1],q[:,2];e=slp(u,v)+16;h=np.abs(w)-(SHZ-16)-.0*u
-    d=np.hypot(np.maximum(e,0),np.maximum(h,0))+np.minimum(np.maximum(e,h),0)-16
-    sx=np.maximum(np.abs(u-4)-186,0);sl=np.hypot(sx,v+12-.05*u)-82+np.maximum(0,SHZ-24-np.abs(w)).clip(0,0)
-    d=np.maximum(d,-sl)
-    for x,y,r in SBC:d=np.maximum(d,-(np.sqrt((u-x)**2+(v-y)**2+w**2)-r-3))
-    return d*BK
-def lip(p):
-    q=p/BK;u,v,w=q[:,0],q[:,1],q[:,2];sx=np.maximum(np.abs(u-4)-186,0);return (np.hypot(sx,v+12-.05*u)-96)*BK
-P('band',band,BZ,(-.18,-.12,-.05),(.18,.11,.05),.0044,4200,fld=[(lip,lambda l:np.where(l%3==2,l,sd(BZ)),.008)],ang=9)
+    q=p/BK;u,v,w=q[:,0],q[:,1]+.00062*q[:,0]**2,q[:,2]
+    hz=50+16*np.clip((-v-40)/90,0,1)                                        # thicker towards the palm
+    sx=np.maximum(np.abs(u)-150,0);o=np.hypot(sx,v+10)-152;s2=np.hypot(sx,v+4)-80
+    e=np.maximum(o,-s2)+20;h=np.abs(w)-hz+20
+    d=np.hypot(np.maximum(e,0),np.maximum(h,0))+np.minimum(np.maximum(e,h),0)-20
+    bar=np.hypot(np.hypot(np.maximum(np.abs(u)-120,0),v+122),w)-62           # the bar he squeezes
+    d=smin(d,bar,22)
+    U0,V0=q[:,0],q[:,1]
+    for x,y,r,t in SBC:
+        a=(U0-x)*np.sin(t)+(V0-y)*np.cos(t);b=np.hypot((U0-x)*np.cos(t)-(V0-y)*np.sin(t),w)   # along the cup, and out from it
+        k=np.clip((a+r*1.45)/(r*.80),0,1);R=48+(r*.757+19-48)*k**1.5
+        e1=(b-R)*.85+7;e2=np.maximum(a+r*.63,-(a+r*1.6))+7;c=np.hypot(np.maximum(e1,0),np.maximum(e2,0))+np.minimum(np.maximum(e1,e2),0)-7+5
+        d=smin(d,c-5,16)
+    for x,y,r,t in SBC:d=np.maximum(d,-(np.sqrt((U0-x)**2+(V0-y)**2+w**2)-r-2))
+    return np.maximum(d,-s2-0*u)*BK
+def lipb(p):                                                                  # a bright edge on each cup
+    q=p/BK;return np.min([np.abs((q[:,0]-x)*np.sin(t)+(q[:,1]-y)*np.cos(t)+r*.66)-10 for x,y,r,t in SBC],0)*BK+9*(q[:,1]<70)
+P('band',band,BZ,(-.18,-.12,-.06),(.18,.13,.06),.0036,6200,fld=[(lipb,lambda l:np.full_like(l,BZ*3+2),.006)],ang=9)
 # a popped bubble: a limp torn skirt of film left in the cup (unit = one bubble radius of 100 px)
 G('limp')
 def limp(p):
     q=p/BK;a=np.arctan2(q[:,2],q[:,0]);r=np.linalg.norm(q,axis=1);top=-46+15*np.cos(3*a+.6)+11*np.cos(7*a);R=95+5*np.cos(9*a)
     return np.maximum(np.abs(r-R)-5,q[:,1]-top)*BK
 P('limp',limp,FM,(-.05,-.05,-.05),(.05,.01,.05),.0032,700,ang=12)
+# ---- HEALTH PACK: a little copy of his belly pouch, with the same grin, stitches and cross
+G('pack')
+def pk(p):
+    w=.200+.022*np.sin(2.2*(p[:,1]+.16)/.32);r=(np.abs(p[:,0]/w)**3+np.abs(p[:,1]/.160)**3+np.abs(p[:,2]/.088)**2.3+1e-9)**(1/3.);return (r-1)*.085-.003*np.sin(p[:,0]*26+.5)*np.sin(p[:,1]*22)
+pzip=lambda p:p[:,1]-(.082+.034*np.cos(np.clip(p[:,0]/.16,-1,1)*1.5)-.10*p[:,0])
+plens=lambda p:np.maximum(np.abs(pzip(p))-.026*np.sqrt(np.clip(1-(p[:,0]/.145)**2,0,1)),np.abs(p[:,0])-.143)
+def pcr(p,s_=1):
+    x=p[:,0]*s_;y=p[:,1]+.040;x,y=x*.985+y*.17,-x*.17+y*.985;return np.minimum(np.maximum(np.abs(x)-.086,np.abs(y)-.034),np.maximum(np.abs(x)-.034,np.abs(y)-.086))
+P('pouch',pk,PK,(-.25,-.19,-.12),(.25,.19,.12),.0085,1900,fld=[(lambda p:p[:,1]+.085-.008*np.sin(p[:,0]*30),lambda l:np.full_like(l,sd(PK)),.012)],ang=8)
+P('crs',lambda p:np.maximum(np.minimum(np.maximum(pcr(p),p[:,2]),np.maximum(pcr(p,-1),-p[:,2])),np.abs(pk(p)-.004)-.011)-.003,GN,(-.12,-.15,-.13),(.12,.07,.13),.0058,1500,fld=[(lambda p:-.007-np.minimum(pcr(p)+9*(p[:,2]>0),pcr(p,-1)+9*(p[:,2]<=0)),lambda l:np.full_like(l,GN*3+2),.006)],ang=9)
+P('mouth',lambda p:np.maximum(np.maximum(plens(p),np.abs(pk(p)-.002)-.009),p[:,2])-.002,MD,(-.17,.02,-.13),(.17,.17,.0),.0056,700,fld=[(lambda p:-.007-plens(p),to(IN),.007)],ang=9)
+P('teeth',lambda p:np.min([np.maximum(np.maximum(np.abs(p[:,0]-x)-.0095,np.abs(pzip(p)-(.008 if k_%2 else -.008))-.0105),np.maximum(np.abs(pk(p)-.009)-.010,p[:,2])) for k_,x in enumerate(np.linspace(-.105,.105,9))],0)-.0018,LT,(-.14,.02,-.13),(.14,.17,.0),.0048,700,ang=10)
+P('strap',tube([(-.120,.130,0),(-.095,.205,0),(0,.232,0),(.095,.205,0),(.120,.130,0)],[.020,.020,.022,.020,.020],26,.004),GN,(-.16,.09,-.04),(.16,.27,.04),.0068,420,ang=10)
 # ---- legs: wide shorts, thin green shins with a knob at the knee and calf, flip-flops
 for s,t in((1,'R'),(-1,'L')):
     x=s*LX;G('th'+t)

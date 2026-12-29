@@ -13,7 +13,7 @@ Melee: bent spoon (floats untouched, glows while bending)
 Ultimate: **tri-element orb** — burst. She casts a combined fire/electric/freeze orb out into the horde; it's the one that can wipe a full horde at once. Caster identity.
 
 ## Tank / Medic — endures so others don't have to
-Melee: Bubble Slappers (bubble-wrap brass knuckles)
+Melee: the Bubble Slap (brass knuckles with three bubbles; was Bubble Slappers)
 1. **Health pack toss** — throw healing to teammates (or down for himself).
 2. **Bait toss** — enemies chase the bait instead of players.
 3. **Bubble dome** — deployable shield bubble; solo breathing room to self-heal. On expiry it **pops and sends monsters flying**, so the player is never left surrounded. The pop is the exit. (Taunt rejected: too similar to bait.)
