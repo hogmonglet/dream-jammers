@@ -14,11 +14,17 @@ if(BLZ.on&&TKH){const mt=new THREE.ShaderMaterial({transparent:true,depthWrite:f
  const m=new THREE.Mesh(new THREE.IcosahedronGeometry(1,5),mt);m.visible=false;m.frustumCulled=false;m.raycast=()=>{};m.renderOrder=3;scene.add(m);DOM.m=m;
  const rg=new THREE.RingGeometry(.965,1,64);rg.rotateX(-Math.PI/2);const r=new THREE.Mesh(rg,new THREE.MeshBasicMaterial({color:0xbfeaff,transparent:true,opacity:.6,depthWrite:false}));r.visible=false;r.raycast=()=>{};scene.add(r);DOM.ring=r;for(let i=0;i<6;i++)DOM.dent.push({k:0,v:0,w:0,u:mt.uniforms.D.value[i]})}
 function dmTry(){if(!BLZ.on||!TKH)return false;if(DOM.cdT>0||DOM.on){sfx('boxDeny',0,0,.3);return false}if(!tossTry('dome'))return false;DOM.cdT=DOM.cd;DOM.uses++;DOM.go=0;sfx('dm_in');return true}
-// ---- the pose: breathe in and lean back with the hand on the pouch, slap it, and rock with the blow. He turns a little so the camera sees the grin
-function domePose(a,o){const i=poB(0,.30,.34,.44,a),b=poB(.36,.50,.92,1.18,a),h=poB(.24,.31,.32,.37,a);o.cr+=-.04*i+.13*b;o.x+=.24*i-.16*b;o.y+=-.62*poB(0,.24,.80,1.15,a);o.z+=.06*i;o.hx+=.10*i-.26*b;o.hy+=.30*poB(0,.24,.80,1.15,a);o.sh+=.06*i-.02*b;o.br+=.05*i;o.lu=Math.max(o.lu,.55*poB(.05,.3,.9,1.2,a));o.lid=.5*b;
- o.la=poB(0,.16,.86,1.12,a);o.lx=-.60-.34*h+.16*b;o.ly=.22+.10*h;o.lz=-.62+.10*h}
+// ---- the pose: hand up high while the pouch fills, then he leans his weight on top of it and squeezes the bubble out in two big pushes
+const dmPush=a=>Math.max(.72*poB(.38,.56,.60,.70,a),.30*poB(.62,.70,.72,.80,a),1*poB(.68,.92,1.08,1.24,a));
+const dmGrow=a=>.40*poS(.38,.58,a)+.60*poS(.69,1.02,a);
+function domePose(a,o){const up=poB(0,.24,.30,.40,a),p=dmPush(a),tw=poB(0,.24,1.02,1.30,a);o.cr+=-.06*up+.20*p;o.x+=.20*up-.34*p;o.y+=-.50*tw;o.z+=-.10*up+.12*p;o.hx+=.16*up-.18*p;o.hy+=.26*tw;o.sh+=.07*up-.03*p;o.br+=.05*up;o.lu=Math.max(o.lu,.6*tw);o.lid=.75*p;
+ o.la=poB(0,.14,1.12,1.30,a);o.lx=-.42;o.ly=1.05;o.lz=-.55;o.pr=poB(.24,.38,1.12,1.28,a);o.eo=o.pr}
+// the palm rides on top of the pouch, wherever the squeeze has got it to
+function dmPalm(out){const h=-.055+.46*(1-poS(.26,.38,TOSS.a))*(TOSS.a<.5?1:0);TKH.bag.updateWorldMatrix(true,false);TKH.bag.localToWorld(out.set(-.20,.285,-.40));out.y+=h+.05;return out}
+const _pm=new THREE.Matrix4().makeBasis(new THREE.Vector3(0,0,1),new THREE.Vector3(-1,0,0),new THREE.Vector3(0,-1,0)),_pq=new THREE.Quaternion().setFromRotationMatrix(_pm),_pc=new THREE.Quaternion(),_pd=new THREE.Quaternion();
+function tkPalmTurn(hd,w){CH.sp1.getWorldQuaternion(_pc).multiply(_pq);hd.parent.getWorldQuaternion(_pd).invert().multiply(_pc);hd.quaternion.slerp(_pd,w)}
 const _dm=new THREE.Vector3(),_dc=new THREE.Vector3();
-function dmMouth(out){TKH.bag.updateWorldMatrix(true,false);return TKH.bag.localToWorld(out.set(.044,.235,-.585))}
+function dmMouth(out){TKH.bag.updateWorldMatrix(true,false);return TKH.bag.localToWorld(out.set(0,.235,-.585))}
 function launch(o,dx,dz,dist,up){if(o.fl||o.pt||o.sp&&o.sp.k||o.vk==='rooted'){knock(o,new THREE.Vector3(dx,0,dz),dist*(o.pt?2:5));return}const v=dist*2.6;o.kx=dx*v;o.kz=dz*v;o.fvy=up;o.fy=Math.max(o.fy||0,.02);o.ftw=(Math.random()<.5?-1:1)*(1+Math.random());o.wind=0;o.rw=0;o.m.cancelAttack&&o.m.cancelAttack();o.cool=Math.max(o.cool,1.4)}
 function airUpdate(dt){for(const o of ZS){if(!(o.fy>0))continue;o.fvy-=17*dt;o.fy+=o.fvy*dt;const G=o.m.group;if(o.gone){o.fy=0;continue}if(o.fy<=0){o.fy=0;G.rotation.x=0;if(!o.dead){sfx('thud',.5,0,.05);o.pinT=Math.max(o.pinT||0,.35)}}else if(!o.dead)G.rotation.x=-.9*Math.sin(Math.min(1,o.fy/1.2)*1.57);G.position.y=tH(o.x,o.z)+o.fy}}
 function dmPop(quiet){if(!DOM.on)return;DOM.on=DOM.held=false;DOM.m.visible=DOM.ring.visible=false;const c=DOM.c,R=DOM.r;if(quiet)return;DOM.pops++;sfx('dm_pop');P.shake=Math.min(1,P.shake+.6*GT.shake);
@@ -29,13 +35,13 @@ function dmDent(x,y,z,k){const e=DOM.dent[DOM.di=(DOM.di+1)%6];_dm.set(x-DOM.c.x
 const dmIn=(x,z,y)=>DOM.on&&Math.hypot(x-DOM.c.x,z-DOM.c.z,((y===undefined?DOM.c.y:y)-DOM.c.y))<DOM.r;
 function dmUpdate(dt){airUpdate(dt);if(!BLZ.on||!TKH)return;const c0=DOM.cdT;DOM.cdT=Math.max(0,DOM.cdT-dt);if(c0>0&&DOM.cdT<=0)sfx('hp_ready',0,0,.2);
  // the pouch: swells, empties into the bubble, springs back
- let want=0;if(TOSS.a>=0&&TOSS.k==='dome'){const a=TOSS.a;want=a<.38?.42*poS(0,.32,a):.42-.62*poS(.38,.86,a);if(DOM.go===0&&a>.38){DOM.go=1;DOM.on=true;DOM.held=true;DOM.t=0;DOM.r=.05;DOM.sv-=3;DOM.m.visible=true;DOM.wv=1.2;sfx('dm_blow');TKH.bw+=2}}
+ let want=0;TKH.press=0;if(TOSS.a>=0&&TOSS.k==='dome'){const a=TOSS.a;want=a<.38?.46*poS(0,.34,a):.46-.60*dmGrow(a);TKH.press=dmPush(a);if(DOM.go===0&&a>.38){DOM.go=1;DOM.on=true;DOM.held=true;DOM.t=0;DOM.r=.05;DOM.sv-=3;DOM.m.visible=true;DOM.wv=1.2;sfx('dm_blow');TKH.bw+=2}}
  DOM.sv+=((want-DOM.sw)*300-DOM.sv*15)*Math.min(dt,.04);DOM.sw+=DOM.sv*Math.min(dt,.04);TKH.swell=clamp(DOM.sw,-.3,.65);
  if(!DOM.on)return;if(S.dead){dmPop();return}
  const u=DOM.m.material.uniforms;u.t.value+=dt;
- if(DOM.held){const k=clamp((TOSS.a<0?9:TOSS.a-.38)/.62,0,1),r=DOM.r=.06+(DOM.R-.06)*Math.pow(k,1.55);dmMouth(_dm);DOM.f.set(0,.25,-1).transformDirection(CH.chest.matrixWorld);                                // it hangs off the grin like bubblegum, then rolls back over him
-  const w=poS(.42,1,k);_dc.copy(_dm).addScaledVector(DOM.f,r*.93);const gx=P.x,gz=P.z,gy=pH(gx,gz)+(P.y-P.gy)*.6+DOM.h;DOM.c.set(_dc.x+(gx-_dc.x)*w,_dc.y+(gy-_dc.y)*w,_dc.z+(gz-_dc.z)*w);
-  if(k<.62&&Math.random()<dt*40)flk(_dm.x,_dm.y,_dm.z,DOM.f.x*2.5+(Math.random()-.5),DOM.f.y*2+(Math.random()-.5),DOM.f.z*2.5+(Math.random()-.5),[0xe6f6ff,0x9fd8ff,0xffb4ea][Math.floor(Math.random()*3)],.02,.35,0);
+ if(DOM.held){const k=TOSS.a<0?1:clamp((TOSS.a-.38)/.64,0,1),r=DOM.r=.06+(DOM.R-.06)*Math.pow(TOSS.a<0?1:dmGrow(TOSS.a),1.35);if(k>.46&&DOM.go===1){DOM.go=2;DOM.wv+=1.4;sfx('dm_blow');TKH.bw+=1.6}dmMouth(_dm);DOM.f.set(0,.25,-1).transformDirection(CH.chest.matrixWorld);                                // it hangs off the grin like bubblegum, then rolls back over him
+  const w=poS(.60,1,k);_dc.copy(_dm).addScaledVector(DOM.f,r*.93);const gx=P.x,gz=P.z,gy=pH(gx,gz)+(P.y-P.gy)*.6+DOM.h;DOM.c.set(_dc.x+(gx-_dc.x)*w,_dc.y+(gy-_dc.y)*w,_dc.z+(gz-_dc.z)*w);
+  if(k<.9&&Math.random()<dt*40)flk(_dm.x,_dm.y,_dm.z,DOM.f.x*2.5+(Math.random()-.5),DOM.f.y*2+(Math.random()-.5),DOM.f.z*2.5+(Math.random()-.5),[0xe6f6ff,0x9fd8ff,0xffb4ea][Math.floor(Math.random()*3)],.02,.35,0);
   if(k>=1){DOM.held=false;DOM.t=0;DOM.wv=2.6;sfx('dm_set');DOM.sv+=4;P.shake=Math.min(1,P.shake+.12*GT.shake)}}
  else{DOM.t+=dt;if(DOM.t>=DOM.dur){dmPop();return}}
  const left=DOM.held?9:DOM.dur-DOM.t,hot=left<1.3?.5+.5*Math.sin(DOM.t*26):0;if(left<1.3&&Math.floor(left*5)!==DOM.lw){DOM.lw=Math.floor(left*5);sfx('dm_warn');DOM.wv+=.8}

@@ -21,7 +21,7 @@ function slBlast(){SLP.blasts++;const fx=-Math.sin(P.yaw),fz=-Math.cos(P.yaw),x=
  const R=SLP.R[SLP.ri=((SLP.ri||0)+1)%2];R.t=0;R.m.position.set(x,y,z);R.m.visible=true;P.shake=Math.min(1,P.shake+.55*GT.shake);sfx('sl_blast');SLP.rf=SLP.wait;return n}
 function slLand(){const fx=-Math.sin(P.yaw),fz=-Math.cos(P.yaw),B=slB(),full=B.every(b=>b.to===0),near=ZS.some(o=>{if(o.dead||o.gone)return false;const dx=o.x-P.x,dz=o.z-P.z,d=Math.hypot(dx,dz);return d<MEL.range+.5&&(dx*fx+dz*fz)/(d||1)>.4});
  if(full&&SLP.rf<0&&near){slBlast();return}
- const c=P.mCd,m=P.mT,h=()=>ZS.reduce((a,o)=>a+(o.mh||0),0),h0=h();P.mCd=0;slBase();P.mCd=c;P.mT=m;if(h()>h0){sfx('sl_hit',0,0,.03);const i=[1,0,2].find(i=>B[i].to===1&&B[i].f>.9);if(i!==undefined){slPop(i);if(B.every(b=>b.to===0)&&SLP.rf<0)sfx('sl_ready',0,0,.12)}else TKH.sl.jig(5)}}
+ const c=P.mCd,m=P.mT,h=()=>ZS.reduce((a,o)=>a+(o.mh||0),0),h0=h();P.mCd=0;slBase();P.mCd=c;P.mT=m;if(h()>h0){sfx('sl_hit',0,0,.03);const i=[1,0,2].find(i=>B[i].to===1&&B[i].f>.9);ultCharge(1);if(i!==undefined){slPop(i);if(B.every(b=>b.to===0)&&SLP.rf<0)sfx('sl_ready',0,0,.12)}else TKH.sl.jig(5)}}
 const slBase=meleeAttack;
 if(BLZ.on)meleeAttack=function(){if(!slOn())return slBase();if(S.dead||P.mCd>0)return;P.mCd=MEL.cd;P.mT=SLP.dur;SLP.pend=SLP.wind;SLP.big=slB().every(b=>b.to===0)&&SLP.rf<0;TKH.sl.fist=1.15;sfx('sl_swing')};
 // 0 rest, -1 wound up, 1 fully thrown

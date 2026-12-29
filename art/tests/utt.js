@@ -1,0 +1,5 @@
+window.SIM=()=>{const E=window.__t,o={log:[]};STEP(5);E("RND.phase='active';RND.spawned=99;S.zTotal=99;S.zLeft=99;S.round=5;P.x=0;P.z=8;S.hp=120;0");STEP(60);
+E("for(const z of ZS)z.m.dispose&&z.m.dispose();ZS.length=0;S.hp=120;"+[[-.6,6.4],[1.4,6.8],[-1.5,7.6],[.4,9.6],[4,4]].map(([x,z])=>"{spawnZombie();const r=ZS[ZS.length-1];r.sp=null;r.base=1.8;r.x="+x+";r.z="+z+";r.m.scaleHp(3)}").join('')+"window.fa={x:2,y:0,z:9,iT:0};window.fb={x:9,y:0,z:8,iT:0};ULT.friends=()=>[fa,fb];0");
+o.no=E("ultTry()");E("ULT.chg=0;for(let i=0;i<40;i++)ultCharge(2.5);0");o.chg=E("ULT.chg");o.yes=E("ultTry()");
+const st=()=>E("TOSS.a.toFixed(2)+' on '+ULT.on+' t '+ULT.t.toFixed(1)+' hp '+Math.round(S.hp)+' zaps '+ULT.zaps+' alive '+ZS.filter(z=>!z.dead).length+' friend in '+(fa.iT>0)+' out '+(fb.iT>0)+' gun '+CHM[S.w].g.visible+' slugs '+TKH.slugsOn");
+STEP(20);E("fireWeapon();0");o.log.push(st());for(let i=0;i<10;i++){STEP(30);o.log.push(st())}E("fa.iT=0;0");STEP(3);o.after=st();E("ULT.chg=100;ultTry();0");STEP(20);E("restart();0");STEP(5);o.rst=E("ULT.on+' '+ULT.chg+' '+TKH.slugsOn+' '+TOSS.a+' '+TKH.pads[0].visible+' '+CHM[S.w].g.visible");E("ULT.friends=()=>[];0");return o}
