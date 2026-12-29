@@ -160,7 +160,7 @@ r("(vnGround(p,a),a.y>=2.4)","(vnGround(p,a),a.y>=2.4||p.full===false)")
 r("H.tick(dt,W1.mag,W1.reserve,fk,rel,ADSS.v);","H.tick(dt,W1.mag,W1.reserve,fk,rel,ADSS.v,BOW.st?Math.max(.01,BOW.p):0);")
 r(" if(S.w===5&&RAIL.charge>.001){"," if(BLZ.on&&S.w===12&&BOW.st){const k=BOW.p,fl=k>=.97;hx.save();hx.translate(cx,cy);hx.lineCap='round';hx.strokeStyle='rgba(20,18,40,.55)';hx.lineWidth=8;hx.beginPath();hx.arc(0,0,30,Math.PI*.5-Math.PI*k,Math.PI*.5+Math.PI*k);hx.stroke();hx.strokeStyle=fl?'#c78cff':'#7fdc6a';hx.lineWidth=fl?6:4;hx.stroke();hx.restore()}\n if(S.w===5&&RAIL.charge>.001){")
 # ---- the Tank
-r("const _cv={a:new THREE.Vector3(),b:","const TKH=BLZ.on?blTank(CH):null;\nconst _cv={a:new THREE.Vector3(),b:")
+r("const _cv={a:new THREE.Vector3(),b:","const CLS0=[];CH.R.traverse(o=>CLS0.push(o));const NECK0=CH.neck.position.y;let CTH=null,CLS='tank';let TKH=BLZ.on?blTank(CH):null;\nconst _cv={a:new THREE.Vector3(),b:")
 r("C.chest.localToWorld(_tw2.set(.235,.27,0));","C.chest.localToWorld(_tw2.set(TKH?BTK.AX:.235,TKH?BTK.SH:.27,0));")
 r("C.chest.localToWorld(_cv.d.set(-.235,.27,0));","C.chest.localToWorld(_cv.d.set(TKH?-BTK.AX:-.235,TKH?BTK.SH:.27,0));")
 r("chIK(ARc.up,ARc.lo,.3,.28,_tw,_cv.c);","if(TKH)chIK(ARc.up,ARc.lo,BTK.A1,BTK.A2,_tw,_cv.c);else chIK(ARc.up,ARc.lo,.3,.28,_tw,_cv.c);")
@@ -185,7 +185,7 @@ r("_tw.lerp(_tw2,wA)}\n","_tw.lerp(_tw2,wA*(1-puA))}\n if(puA>0){if(pun<0)chWorl
 r("_cv.c.set(-rx*.45-fx*.35,-.6+.2*A,-rz*.45-fz*.35);if(gm&&gm.bow","_cv.c.set(-rx*.45-fx*.35,-.6+.2*A,-rz*.45-fz*.35);{const ep=Math.max(puA,TKH?PO.eo:0);if(ep>0)_cv.c.lerp(_b3.set(-rx*.9-fx*.3,-.25+(TKH?.75*PO.pr:0),-rz*.9-fz*.3),ep)}if(gm&&gm.bow")
 r("flkUpdate(dt)}","slUpdate(dt);if(TKH)tossUpdate(dt);hpUpdate(dt);btUpdate(dt);dmUpdate(dt);ultUpdate(dt);flkUpdate(dt)}")
 r("function w3Reset(){","function w3Reset(){slReset();hpReset();btReset();dmReset();ultReset();")
-r("{const r1=wpnReset;wpnReset=function(){r1();kxReset();if(BLZ.on){rkReset();lwReset();w3Reset()}}}",open('blslgame.js').read()+open('blanim.js').read()+open('blhpgame.js').read()+open('blbtgame.js').read()+open('bldmgame.js').read()+open('blultgame.js').read()+"\n{const r1=wpnReset;wpnReset=function(){r1();kxReset();if(BLZ.on){rkReset();lwReset();w3Reset()}}}")
+r("{const r1=wpnReset;wpnReset=function(){r1();kxReset();if(BLZ.on){rkReset();lwReset();w3Reset()}}}",open('blslgame.js').read()+open('blanim.js').read()+open('blhpgame.js').read()+open('blbtgame.js').read()+open('bldmgame.js').read()+open('blultgame.js').read()+open('blclass.js').read()+"\n{const r1=wpnReset;wpnReset=function(){r1();kxReset();if(BLZ.on){rkReset();lwReset();w3Reset()}}}")
 r("if(k==='f')PERF.show=!PERF.show;","if(k==='o')PERF.show=!PERF.show;if(k==='f'&&!e.repeat)hpTry();")
 r("_tw.lerp(_cv.e,puA)}\n","_tw.lerp(_cv.e,puA)}\n if(TKH&&PO.la>.002&&puA<.01){chWorld(PO.lx,pelWY+PO.ly,PO.lz,_cv.e);_tw.lerp(_cv.e,PO.la)}if(TKH&&PO.pr>.002)_tw.lerp(dmPalm(_cv.e),PO.pr);\n")
 r(" pelY=Math.max(.34,pelY);"," if(TKH){tkAnim(dt,mv,CHA.hold>0||rel>0||ADSS.v>.05||mouseDown||slK>.05||dK>.05||air>.3||crK>.1,pun);pelY-=PO.cr;pelY=Math.max(.34,pelY)+Math.max(0,PO.hop)}else pelY=Math.max(.34,pelY);")
@@ -210,10 +210,22 @@ r("if(k==='u')cbAdd(CB.cap,'zombie');","if(k==='u'){cbAdd(CB.cap,'zombie');ultCh
 r("if(k==='z')killNearest();","if(k==='k')killNearest();if(k==='z'&&!e.repeat)ultTry();")
 r(" if(S.dead){return}\n chWorld(rhx,rhy,rhz,_tw);"," if(TKH&&PO.ra>.002){rhx+=(PO.qx-rhx)*PO.ra;rhy+=(pelWY+PO.qy-rhy)*PO.ra;rhz+=(PO.qz-rhz)*PO.ra}\n if(S.dead){return}\n chWorld(rhx,rhy,rhz,_tw);")
 r("chOrient(ARc.hd,_aq);\n","chOrient(ARc.hd,_aq);if(TKH&&PO.ra>.002)ARc.hd.quaternion.slerp(_aq.set(0,0,0,1),PO.ra);\n")
-r("m.g.visible=(+id===S.w)&&!S.dead}","m.g.visible=(+id===S.w)&&!S.dead&&!(BLZ.on&&TKH&&ultPosing()&&TOSS.a>.10&&TOSS.a<1.66)}")
-r("  if(TKH&&PO.lu>.01){","  if(TKH&&PO.hop>.002)Y+=PO.hop;\n  if(TKH&&PO.lu>.01){")
+r("m.g.visible=(+id===S.w)&&!S.dead}","m.g.visible=(+id===S.w)&&!S.dead&&!(BLZ.on&&TKH&&ultPosing()&&TOSS.a>.09&&TOSS.a<ULTPAD+.12)}")
+r("  if(TKH&&PO.lu>.01){","  if(TKH){if(PO.hop>.002){Y+=PO.hop*(i?.80:1.0);Z-=Math.min(.34,PO.hop*1.1)*(i?1:.7)}X+=s*.13*PO.wd}\n  if(TKH&&PO.lu>.01){")
 r("_cv.c.z+=(-rz*.10-fz*.25)*k}_cv.c.add(_tw2);","_cv.c.z+=(-rz*.10-fz*.25)*k}if(TKH&&PO.ra>.002&&PO.eo>.002)_cv.c.lerp(_b3.set(rx*.9-fx*.3,-.25,rz*.9-fz*.3),PO.eo);_cv.c.add(_tw2);")
-js=open('bltk.js').read()+'BTK.d='+open('tk.json').read()+';'+open('blfw.js').read()+'BFW.d='+open('fw.json').read()+';'+open('blrb.js').read()+'BRB.d='+open('rb.json').read()+';'+open('blcu.js').read()+'BCU.d='+open('cu.json').read()+';'+open('bltt.js').read()+'BTT.d='+open('tt.json').read()+';'+open('blgu.js').read()+'BGU.d='+open('gu.json').read()+';'+open('bldt.js').read()+'BDT.d='+open('dt.json').read()+';'+open('blrk.js').read()+'BRK.d='+open('rk.json').read()+';'+open('blty.js').read()+'BTY.d='+open('ty.json').read()+';'+open('blov.js').read()+'BOV.d='+open('ov.json').read()+';'+open('blkx.js').read()+'BKX.d='+open('kx.json').read()+';'+open('blnr.js').read()+'BNR.d='+open('nr.json').read()+';'+open('blsw.js').read()+'BSW.d='+open('sw.json').read()+';'+open('blcr.js').read()+'BCR.d='+open('cr.json').read()+';'+open('blhy.js').read()+'BHY.d='+open('hy.json').read()+';'+open('blmb.js').read()+'BMB.d='+open('mb.json').read()+';'+open('blsp.js').read()+'BSP.d='+open('sp.json').read()+';'+open('blz.js').read()+'BLZ.d='+open('z.json').read()+';BLS.d='+open('s.json').read()+';'
+import re as _re
+def rr(a,c):
+    global s
+    assert a in s,a
+    s=s.replace(a,c)
+rr("TKH?BTK.","BLZ.on?BTK.");rr("TKH?-BTK.","BLZ.on?-BTK.");rr("if(TKH)chIK(","if(BLZ.on)chIK(")
+r("if(S.dead||!DOM.m)return;const x=hx","if(S.dead||!TKH||!DOM.m)return;const x=hx");r("if(S.dead||!BAI.B)return;const x=hx","if(S.dead||!TKH||!BAI.B)return;const x=hx")
+r("sp=base*(1-ADS.moveCut*ADSS.v)","sp=base*(BLZ.on?CLASSES[CLS].spd:1)*(1-ADS.moveCut*ADSS.v)")
+r("if(TKH)TKH.tick(dt,","if(CTH)CTH.tick(dt,CHA.yr||0,grounded?0:P.vy,Math.abs(Math.sin(ph))*mv*runK,Math.min(1,mv*runK*1.1),0,ph);if(TKH)TKH.tick(dt,")
+r("if(k==='t')togglePanel();","if(k==='i')setClass(CLS==='tank'?'cat':'tank');if(k==='t')togglePanel();")
+r("X=s*((TKH?.150:.115)","X=s*((CTH?.185:TKH?.150:.115)")
+r("STATE.hpMax=200+(","STATE.hpMax=(window.HP0||200)+(")
+js=open('bltk.js').read()+'BTK.d='+open('tk.json').read()+';'+open('blct.js').read()+'BCT.d='+open('ct.json').read()+';'+open('blfw.js').read()+'BFW.d='+open('fw.json').read()+';'+open('blrb.js').read()+'BRB.d='+open('rb.json').read()+';'+open('blcu.js').read()+'BCU.d='+open('cu.json').read()+';'+open('bltt.js').read()+'BTT.d='+open('tt.json').read()+';'+open('blgu.js').read()+'BGU.d='+open('gu.json').read()+';'+open('bldt.js').read()+'BDT.d='+open('dt.json').read()+';'+open('blrk.js').read()+'BRK.d='+open('rk.json').read()+';'+open('blty.js').read()+'BTY.d='+open('ty.json').read()+';'+open('blov.js').read()+'BOV.d='+open('ov.json').read()+';'+open('blkx.js').read()+'BKX.d='+open('kx.json').read()+';'+open('blnr.js').read()+'BNR.d='+open('nr.json').read()+';'+open('blsw.js').read()+'BSW.d='+open('sw.json').read()+';'+open('blcr.js').read()+'BCR.d='+open('cr.json').read()+';'+open('blhy.js').read()+'BHY.d='+open('hy.json').read()+';'+open('blmb.js').read()+'BMB.d='+open('mb.json').read()+';'+open('blsp.js').read()+'BSP.d='+open('sp.json').read()+';'+open('blz.js').read()+'BLZ.d='+open('z.json').read()+';BLS.d='+open('s.json').read()+';'
 i=s.index('<script>\n// Primitive modular');s=s[:i]+'<script>'+js+'</script>\n'+s[i:]
 open('/home/claude/branch/branch22.html','w').write(s)
 open('/home/claude/branch/branch22old.html','w').write(s.replace("BLZ={g:{},on:true}","BLZ={g:{},on:false}"))

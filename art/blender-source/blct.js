@@ -1,0 +1,17 @@
+
+// ================= THE WARRIOR CAT: Colin's character on the same rig as the Tank, with his own proportions =================
+const BCT={d:null,cache:null,S:2.5,dim:{AX:.40,SH:.20,A1:.33,A2:.30,LX:.16,HY:-.235}};
+function ctGeo(){if(!BCT.cache){const P=[0xd2d6e0,0x8f93a6,0xf0f3f8, 0x9a9ab8,0x64648a,0xc6c6dc, 0x858a9b,0x54586d,0xa9afbd, 0x4b4a5a,0x2e2d3b,0x67677a, 0x1d1c26,0x16151d,0x1d1c26, 0xffe95c,0xd9a93a,0xfff7a8, 0xf6f5ff,0xb4b3dc,0xffffff, 0xffb9bf,0xd98a9c,0xffd9dc, 0x8a5654,0x5a3440,0xa97370, 0x7fd07c,0x3f9160,0xb4efa0, 0xb9f0a0,0x7fd07c,0xd8ffc4, 0x1d1c26,0x16151d,0x3a3850, 0xff8f8f,0xc85a6a,0xffc0c0, 0xfffaf0,0xc9c3d8,0xffffff, 0xe85a5a,0xa8324a,0xff8f86].map(c=>new THREE.Color(c)),o={};for(const n in BCT.d.m)o[n]=bspGeo(BCT.d.m[n],BCT.d.q,P);BCT.cache=o}return BCT.cache}
+function blCat(C){const Q=ctGeo(),M=new THREE.MeshLambertMaterial({vertexColors:true}),H={parts:{},all:[],M,Q,t:0,T:[],lx:0,lv:0,lz:0,lw:0,ex:0,ev:0,fx:0,fv:0,fz:0,fw:0,bx:0,bv:0};
+ const put=(n,p,k)=>{const m=new THREE.Mesh(Q[n],M);m.scale.setScalar(BCT.S);m.frustumCulled=false;m.raycast=()=>{};p.add(m);H.parts[k||n]=m;H.all.push(m);return m},grp=(p,x,y,z)=>{const g=new THREE.Group();g.position.set(x,y,z);p.add(g);H.all.push(g);return g};
+ put('pel',C.pel);put('chest',C.chest);put('head',C.head);H.leaf=grp(C.head,0,.28,-.01);put('leaf',H.leaf);H.eR=grp(C.head,.205,.245,-.01);put('earR',H.eR);H.eL=grp(C.head,-.205,.245,-.01);put('earL',H.eL);
+ H.fF=grp(C.pel,0,-.045,-.185);put('flapF',H.fF);H.fB=grp(C.pel,0,-.045,.185);put('flapB',H.fB);H.bt=grp(C.pel,0,-.005,-.225);put('tails',H.bt);
+ for(const[i,t]of[[1,'R'],[0,'L']]){const a=C.ARM[i],l=C.LEG[i];put('up'+t,a.up);put('lo'+t,a.lo);put('hd'+t,a.hd);if(!i)put('opL',a.hd);put('th'+t,l.up);put('sh'+t,l.lo);put('ft'+t,l.ft).rotation.y=(i?-1:1)*.55}
+ let p=grp(C.pel,0,-.09,.15);H.root=p;for(let i=0;i<6;i++){if(i)p=grp(p,0,0,.118);put('tail'+i,p);H.T.push({g:p,x:0,y:0,vx:0,vy:0})}
+ // everything soft lags behind him: leaves, ears, flaps, belt ends, tail
+ H.tick=(dt,yr,vy,step,run,free,ph,st)=>{H.t+=dt;dt=Math.min(dt,.05);const op=free===undefined||free>.55;H.parts.hdL.visible=!op;H.parts.opL.visible=op;const n=2,h=dt/n,c=(v,a)=>Math.max(-a,Math.min(a,v)),t=H.t;for(let k=0;k<n;k++){
+   H.lv+=(-150*(H.lx-c(vy*.045+step*.06,.5))-6*H.lv)*h;H.lx+=H.lv*h;H.lw+=(-150*(H.lz-c(-yr*.05,.5))-6*H.lw)*h;H.lz+=H.lw*h;
+   H.ev+=(-110*(H.ex-c(-vy*.10+step*.25,1.1))-7*H.ev)*h;H.ex+=H.ev*h;H.fv+=(-70*(H.fx-c(.75*run+vy*.10,1.2))-7*H.fv)*h;H.fx+=H.fv*h;H.fw+=(-80*(H.fz-c(-yr*.06,.5))-7*H.fw)*h;H.fz+=H.fw*h;H.bv+=(-90*(H.bx-c(.5*run+vy*.12,1.1))-5*H.bv)*h;H.bx+=H.bv*h;
+   let by=c(yr*.06,.7)+.22*Math.sin(t*1.7),bx=-.10-.25*run+c(vy*.07,.6);for(let i=0;i<6;i++){const o=H.T[i],w=t*(2.0+run*3.5)-i*.75,ty=(i?.11*Math.sin(w)*(1+run):by*.5+.10*Math.sin(w))+(i?by*.22:0),tx=(i===0?bx:i<3?-.34+.24*run:i<4?-.30+.22*run:.62-.45*run)*1+.05*Math.sin(w*.7+1);o.vx+=(-(130-i*12)*(o.x-tx)-9*o.vx)*h;o.x+=o.vx*h;o.vy+=(-(130-i*12)*(o.y-ty)-9*o.vy)*h;o.y+=o.vy*h}}
+  H.leaf.rotation.set(-H.lx,0,H.lz);H.eR.rotation.set(0,0,Math.max(-.05,H.ex)*.8);H.eL.rotation.set(0,0,-Math.max(-.05,H.ex)*.8);H.fF.rotation.set(Math.max(-.02,.03+H.fx*.55*(.6+.4*Math.sin(ph||0))),0,H.fz);H.fB.rotation.set(Math.min(.02,-.03-H.fx*.9),0,H.fz);H.bt.rotation.set(Math.max(0,.03+H.bx*.7),0,H.fz*1.4);for(const o of H.T)o.g.rotation.set(o.x,o.y,0)};
+ H.show=v=>{for(const o of H.all)o.visible=v};H.tick(.01,0,0,0,0,1,0);return H}
