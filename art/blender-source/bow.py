@@ -1,76 +1,46 @@
-# ================= ROOT BOW: a spine for the stave, ribs swept back round the hand, vines wound through it =================
+# ================= ROOT BOW v2: two big bones for limbs, a short fat ribcage round the hand, one thick vine =================
 exec(open('/home/claude/bl/whead.py').read())
 BN,VN,LF,BD,TH=5,6,7,8,9
-# stave: S-curved spine in the y-z plane, forward is -z; recurved tips
 def zs(y):
-    a=abs(y);return -.075*np.cos(min(a/.42,1)*np.pi/2)+ .055*max(0,(a-.16)/.34)**1.6 -.050*max(0,(a-.40)/.12)**2
-YS=np.linspace(-.52,.52,60);ST=[(0,y,zs(y)) for y in YS]
-def srad(y):a=abs(y);return np.interp(a,[0,.06,.30,.44,.52],[.0165,.0170,.0150,.0105,.0045])
+    a=abs(y);return -.090*np.cos(min(a/.40,1)*np.pi/2)+.070*max(0,(a-.16)/.36)**1.7-.075*max(0,(a-.38)/.16)**1.8
+YS=np.linspace(-.54,.54,70);ST=[(0,y,zs(y)) for y in YS]
+def srad(y):return np.interp(abs(y),[0,.10,.17,.21,.27,.40,.54],[.026,.030,.034,.040,.034,.024,.0050])
 grp('bow')
-core=U(chain(ST,[srad(y) for y in YS]),.006)
-# vertebrae: a bead with a spinous knob facing forward and two little wings
-vt=[]
-vy=[];y=.062
-while y<.45:
-    vy.append(y);y+=np.interp(y,[.06,.45],[.052,.034])
-for s in(1,-1):
-    for y0 in vy:
-        y=y0*s;k=np.interp(y0,[.06,.30,.45],[1,.85,.48]);c=A(0,y,zs(y));sl=(zs(y+.01)-zs(y-.01))/.02;T=A(0,1,sl);T/=np.linalg.norm(T);Nf=A(0,sl,-1);Nf/=np.linalg.norm(Nf)
-        vt.append(cap(tuple(c-T*.010*k),tuple(c+T*.010*k),.0245*k,.0245*k))
-        vt.append(cap(tuple(c+Nf*.016*k),tuple(c+Nf*.052*k-T*s*.014*k),.0115*k,.0065*k))
-        for x in(-1,1):vt.append(cap(tuple(c),tuple(c+A(x*.036*k,0,.006)),.0100*k,.0070*k))
-VT=U(vt,.007)
-ribs=[]
-RP=[(.340,.074,.085),(.262,.104,.125),(.180,.124,.150),(.098,.132,.160),(-.098,.128,.155),(-.180,.110,.132),(-.262,.086,.098)]
-def rib(y,w,dp,x):
-    z0=zs(y);P=[(0,y,z0),(x*w*.55,y+.020,z0-.006),(x*w*.98,y+.004,z0+dp*.34),(x*w*.96,y-.026,z0+dp*.72),(x*w*.62,y-.050,z0+dp*1.02),(x*w*.36,y-.058,z0+dp*1.08)]
-    C=crv(P,30);R=np.interp(np.linspace(0,1,len(C)),[0,.2,.6,1],[.0110,.0098,.0092,.0066]);return U(chain([tuple(c) for c in C],list(R)),.003)
-RB=[rib(y,w,d,x) for y,w,d in RP for x in(-1,1)]
-bone=lambda p:smin(np.min([smin(core(p),VT(p),.006)],0),np.min([r(p) for r in RB],0),.008)
-part('bone',bone,BN,(-.16,-.56,-.17),(.16,.56,.16),.0044,9000,ang=11,dense=1)
-part('wrap',tube([(0,-.050,zs(-.05)),(0,0,zs(0)),(0,.050,zs(.05))],[.0245,.0265,.0245],12,.003),TH,(-.04,-.07,-.12),(.04,.07,-.03),.0034,700,ang=9,fld=[(lambda p:np.abs(((p[:,1]+p[:,0]*.6)/.0150)%1-.5)*.015-.0014,to(DK),.004)])
-# vines wind up the stave and weave through the ribs
-def vine(ph,t0,t1,n,R0,seed):
-    o=[]
-    for u in np.linspace(0,1,90):
-        y=t0+(t1-t0)*u;a=ph+u*n*2*np.pi;r=R0*np.interp(abs(y),[0,.07,.30,.50],[1.05,1.0,.78,.38])*(1+.18*np.sin(u*17+seed));o.append((r*np.cos(a),y,zs(y)+r*np.sin(a)*.95))
-    return o
-V1=vine(.4,-.47,.50,6.2,.036,1);V2=vine(3.3,-.50,.44,-4.6,.041,5)
-# a loose runner that hangs from rib to rib on each side
-V3=[(.030,-.300,zs(-.3)+.010),(.095,-.262,-.005),(.118,-.200,.030),(.122,-.120,.050),(.140,-.060,.020),(.139,.030,.045),(.146,.098,.035),(.132,.170,.020),(.116,.250,.030),(.070,.320,.015),(.025,.385,zs(.385))]
-V4=[(-.028,.250,zs(.25)),(-.110,.262,-.010),(-.134,.180,.010),(-.140,.110,.040),(-.136,.020,.030),(-.138,-.080,.050),(-.122,-.170,.020),(-.090,-.255,.022),(-.030,-.330,zs(-.33))]
-part('vineA',U(chain(V1,list(np.interp(np.linspace(0,1,90),[0,.1,.85,1],[.004,.0088,.0080,.0030]))),.002),VN,(-.08,-.52,-.14),(.08,.55,.08),.0034,2600,ang=11)
-part('vineB',U(chain(V2,list(np.interp(np.linspace(0,1,90),[0,.1,.85,1],[.003,.0072,.0066,.0028]))),.002),VN,(-.08,-.54,-.14),(.08,.50,.08),.0034,2200,ang=11)
-part('vineC',tube(V3,[.0045,.0070,.0070,.0040],60,.002),VN,(-.02,-.34,-.10),(.17,.42,.08),.0034,1300,ang=11)
-part('vineD',tube(V4,[.0045,.0066,.0066,.0036],56,.002),VN,(-.17,-.36,-.10),(.02,.29,.08),.0034,1200,ang=11)
-# leaves: folded almonds
+core=U(chain(ST,[srad(y) for y in YS]),.012)
+def rib(y,w,dp,x,r):
+    z0=zs(y);P=[(0,y,z0+.004),(x*w*.62,y+.012,z0-.002),(x*w,y+.002,z0+dp*.40),(x*w*.90,y-.016,z0+dp*.80),(x*w*.46,y-.026,z0+dp*1.06)]
+    C=crv(P,26);R=np.interp(np.linspace(0,1,len(C)),[0,.35,.75,1],[r,r*1.02,r*.94,r*.80]);c=U(chain([tuple(a) for a in C],list(R)),.004)
+    return lambda p:c(np.stack([p[:,0],y+(p[:,1]-y)*.80,p[:,2]],1))
+RP=[(.200,.098,.120,.0185),(.105,.124,.158,.0205),(-.105,.124,.158,.0205),(-.200,.098,.120,.0185)]
+RB=[rib(y,w,d,x,r) for y,w,d,r in RP for x in(-1,1)]
+bone=lambda p:smin(core(p),np.min([r(p) for r in RB],0),.014)
+part('bone',bone,BN,(-.17,-.58,-.17),(.17,.58,.14),.0050,7600,ang=11,dense=1)
+part('grip',tube([(0,-.066,zs(-.066)),(0,0,zs(0)),(0,.066,zs(.066))],[.0350,.0370,.0350],14,.004),TH,(-.05,-.09,-.14),(.05,.09,-.03),.0040,420,ang=10)
+# one vine: starts low, climbs one limb, crosses behind the cage, finishes on the other
+def vp(u):
+    y=-.43+.90*u;a=.6+u*3.5*2*np.pi;R=srad(y)*.88+.008+ .0*u;w=np.clip(1-abs(abs(y)-.155)/.10,0,1);return (np.cos(a)*(R+.030*w),y,zs(y)+np.sin(a)*(R+.004)-.012*w)
+V1=[vp(u) for u in np.linspace(0,1,110)]
+part('vine',U(chain(V1,list(np.interp(np.linspace(0,1,110),[0,.12,.6,1],[.006,.0165,.0160,.0045]))),.003),VN,(-.12,-.50,-.19),(.12,.52,.12),.0042,3000,ang=11)
 def leafS(c,d,up,L,w):
     c,d,up=A(*c),A(*d),A(*up);d/=np.linalg.norm(d);s=np.cross(d,up);s/=np.linalg.norm(s);n=np.cross(s,d)
     def f(p):
-        q=p-c;u=q@d/L;v=q@s;h=q@n;uc=np.clip(u,0,1);W=w*np.sin(np.pi*uc**.75)*(1.02-.25*uc)+.0008;e=np.abs(v)-W;m=h-(np.abs(v)*.55-.10*L*uc*uc*0)-(-.18*L*uc*uc);return np.maximum(np.maximum(e*.8,np.abs(m)-.0030),np.maximum(-u,u-1)*L)
+        q=p-c;u=q@d/L;v=q@s;h=q@n;uc=np.clip(u,0,1);W=w*np.sin(np.pi*uc**.72)*(1.02-.25*uc)+.0008;e=np.abs(v)-W;m=h-(np.abs(v)*.42)-(.10*L*np.sin(uc*np.pi)-.20*L*uc*uc);return np.maximum(np.maximum(e*.8,np.abs(m)-.0052),np.maximum(-u,u-1)*L)-.0012
     return f
-rs=np.random.RandomState(11);LV=[]
-def putl(V,idx,L):
-    for k,i in enumerate(idx):
-        p=A(*V[i]);q=A(*V[min(i+1,len(V)-1)]);t=q-p;t/=np.linalg.norm(t);out=A(p[0],0,p[2]-zs(p[1]));out/=np.linalg.norm(out)+1e-9;d=out*.75+t*(.55 if k%2 else -.35)+A(0,.18,0)+rs.normal(size=3)*.12;LV.append((p,d,t+out*.3,L*(.85+.35*rs.rand())))
-c3=crv(V3,60);c4=crv(V4,56)
-putl(V1,[9,20,31,60,70,80,87],.054);putl(V2,[8,18,30,62,74,85],.048);putl(c3,[8,18,27,36,45,54],.056);putl(c4,[8,18,28,37,46],.056)
-lf=[leafS(p,d,u,L,L*.30) for p,d,u,L in LV]
-part('leaves',lambda p:np.min([f(p) for f in lf],0),LF,(-.22,-.58,-.20),(.22,.60,.14),.0036,5200,ang=9)
-# six flower buds, one per arrow: built at the origin, opened and closed at runtime
-grp('bud')
-def petal(a):
-    d=A(np.cos(a)*.62,.95,np.sin(a)*.62);d/=np.linalg.norm(d);c=A(np.cos(a)*.0070,.010,np.sin(a)*.0070);return ell(tuple(c+d*.0105),(.0074,.0150,.0052),None)
-part('sepal',ell((0,.002,0),(.0100,.0085,.0100)),VN,(-.02,-.02,-.02),(.02,.02,.02),.0024,140)
-part('petals',U([cap((np.cos(a)*.005,.006,np.sin(a)*.005),(np.cos(a)*.0150,.0270,np.sin(a)*.0150),.0080,.0042) for a in np.arange(5)*2*np.pi/5],.0015),BD,(-.03,-.01,-.03),(.03,.04,.03),.0022,700,ang=9)
-part('heart',ell((0,.0185,0),(.0062,.0085,.0062)),TH+1,(-.02,0,-.02),(.02,.04,.02),.0022,120)
-# arrow: a thin spine with a thorn head and a leaf fletching; tip at -z, nock at the origin
+LV=[]
+for i,L_,s in[(12,.095,1),(30,.105,-1),(78,.110,1),(93,.095,-1),(106,.080,1)]:
+    p=A(*V1[i]);out=A(p[0],0,p[2]-zs(p[1]));out/=np.linalg.norm(out)+1e-9;LV.append((p,out*.9+A(s*.35,.55,.25),out*.2+A(0,.6,1),L_))
+lf=[leafS(p,d,u,q,q*.36) for p,d,u,q in LV]
+part('leaves',lambda p:np.min([f(p) for f in lf],0),LF,(-.24,-.60,-.26),(.24,.64,.20),.0042,2600,ang=9)
+# one flower; six petals, one for each arrow. Petal lies along +y from the centre, turned into place at runtime
+grp('petal')
+part('petal',lambda p:np.maximum(np.maximum((np.abs(p[:,0])-(.0235*np.sin(np.pi*np.clip((p[:,1]+.004)/.075,0,1)**.80)+.0015)),np.abs(p[:,2]-(4.0*p[:,1]**2+5.*p[:,0]**2)*.9)-.0040),np.maximum(-p[:,1]-.004,p[:,1]-.071))-.0016,BD,(-.03,-.012,-.02),(.03,.08,.04),.0028,360,ang=9)
+grp('eye')
+part('heart',ell((0,0,.006),(.0185,.0185,.0130)),TH+1,(-.03,-.03,-.02),(.03,.03,.03),.0028,240)
+part('sepal',ell((0,0,-.010),(.0260,.0260,.0110)),VN,(-.04,-.04,-.03),(.04,.04,.01),.0030,240)
+# arrow: one fat bone, a big thorn, three leaves
 grp('arrow')
-AL=.60
-part('shaft',cyl(2,(0,0,-AL*.47),.0062,AL*.47,.002),BN,(-.02,-.02,-.60),(.02,.02,.01),.0032,240)
-part('beads',mn(*[rev(2,[(-.012,.0040),(-.006,.0112),(.004,.0118),(.011,.0040)],c=(0,0,z)) for z in np.linspace(-.47,-.17,7)]),BN,(-.02,-.02,-.50),(.02,.02,-.14),.0026,900,ang=10)
-part('thorn',lambda p:poly2([(-.682,-.02),(-.682,.0),(-.600,.0140),(-.560,.0230),(-.548,.0215),(-.545,.0080),(-.535,-.02)])(p[:,2],np.hypot(p[:,0],p[:,1])*(1+.22*np.cos(3*np.arctan2(p[:,1],p[:,0])))),TH,(-.03,-.03,-.70),(.03,.03,-.53),.0028,520,ang=9)
-part('curl',tube([(.0085*np.cos(t),.0085*np.sin(t),-.13-.40*t/(2*np.pi*3.2)) for t in np.linspace(0,2*np.pi*3.2,46)],[.0036,.0036,.0024],92,.001),VN,(-.02,-.02,-.56),(.02,.02,-.11),.0024,900,ang=12)
-part('fletch',lambda p:np.min([leafS((np.cos(a)*.004,np.sin(a)*.004,-.128),(np.cos(a)*.30,np.sin(a)*.30,1),(np.cos(a),np.sin(a),0),.125,.0010)(p) for a in(np.pi/2,np.pi/2+2.094,np.pi/2+4.189)]+[np.maximum(np.maximum(poly2([(-.128,.004),(-.085,.034),(-.030,.040),(-.004,.026),(-.018,.004)])(p[:,2],p[:,0]*np.cos(a)+p[:,1]*np.sin(a)),np.abs(-p[:,0]*np.sin(a)+p[:,1]*np.cos(a))-.0026),-9) for a in(np.pi/2,np.pi/2+2.094,np.pi/2+4.189)],0),LF,(-.05,-.05,-.14),(.05,.05,.01),.0028,900,ang=7)
+part('shaft',lambda p:mn(cyl(2,(0,0,-.29),.0100,.27,.003),ell((0,0,-.545),(.0170,.0170,.0150)),ell((0,0,-.020),(.0150,.0150,.0130)))(p),BN,(-.03,-.03,-.60),(.03,.03,.01),.0034,700,ang=10)
+part('thorn',lambda p:poly2([(-.715,-.02),(-.715,.0),(-.620,.0190),(-.572,.0330),(-.556,.0300),(-.548,.0100),(-.540,-.02)])(p[:,2],np.hypot(p[:,0],p[:,1])),TH,(-.04,-.04,-.73),(.04,.04,-.53),.0032,520,ang=9)
+part('fletch',lambda p:np.min([np.maximum(poly2([(-.165,.004),(-.105,.046),(-.030,.052),(-.002,.034),(-.022,.004)])(p[:,2],p[:,0]*np.cos(a)+p[:,1]*np.sin(a)),np.abs(-p[:,0]*np.sin(a)+p[:,1]*np.cos(a))-.0040) for a in(np.pi/2,np.pi/2+2.094,np.pi/2+4.189)],0)-.0010,LF,(-.06,-.06,-.18),(.06,.06,.01),.0032,700,ang=8)
 NAME='rb';HIM=(BN,VN,LF,BD,TH);SMO={}
 exec(open('/home/claude/bl/wtail.py').read())

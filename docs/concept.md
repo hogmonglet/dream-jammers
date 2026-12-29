@@ -273,8 +273,11 @@ Models are now sculpted in Blender from Colin's sketches and descriptions. Enemy
 | LMG | **Hard Copy**, typewriter | Final Draft |
 | Rock launcher | **Rock Bottom**, driftwood and catcher's mitt | Landslide |
 | Special | **Root Bow** | Root Canal (Claude's placeholder, not approved) |
+| Rocket launcher | Firework launcher, "Short Fuse" (Claude's placeholder name) | Grand Finale (placeholder) |
 
 - **Root Bow (Dec 29):** a ribcage wrapped in vines. Its arrows puncture a zombie and wrap it in vines, with an area effect that slows the ones nearby. This replaces the neuron-root version in the Dec 22 doc.
 - **Toaster cords (Dec 29):** they hang and swing with real physics.
 - **Runner arms (Dec 28):** outstretched, reaching for the player.
 - **HUD (Dec 28):** Colin is drawing a hand-inked HUD. One dot per zombie left; the cloud fluffs up and the linework jitters. Bottom left and right are still to be drawn.
+- **Root Bow redraw (Dec 29):** Colin found the first model too busy and wireframe-like. Rebuilt from a few thick shapes: two big limb bones, a short fat ribcage, one vine, one flower. The in-game vines got the same treatment. Awaiting his review.
+- **Firework launcher (Dec 29):** Colin's sketch, `firework-launcher-sketch-2026-12-29.jpg`. Works like a rocket launcher and can rocket jump. The body is a PVC pipe painted with a red swirl; a fuse hanging underneath launches the fireworks shoved in the front end. He invited a smarter redesign.

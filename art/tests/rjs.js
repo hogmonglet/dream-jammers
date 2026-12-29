@@ -1,0 +1,4 @@
+window.SIM=()=>{const E=window.__t,o={};STEP(5);E("GT.damage=0;RND.phase='intermission';RND.t=99999;ownAdd(18);S.w=18;0");STEP(30);let bad=[],n=0,mx=0;const R=((s)=>()=>(s=(s*16807)%2147483647)/2147483647)(77);
+for(let k=0;k<160;k++){E("P.yaw="+(R()*6.28)+";P.pitch="+(-.6+.3*R())+";WS[18].mag=3;S.reloadT=0;RND.cd=0;keys['w']="+(R()<.6)+";keys.shift=true;keys[' ']="+(R()<.7)+";0");STEP(2);E("fireWeapon();keys[' ']=false;0");STEP(10);if(R()<.6){E("RND.cd=0;P.pitch=-.6;fireWeapon();0")}for(let i=0;i<50;i++){STEP(1);mx=Math.max(mx,E("P.y-P.gy"))}E("keys['w']=false;0");STEP(12);
+const s=E("(()=>{let k=navI(P.x,P.z);const f=navFree(P.x,P.z);return [P.x,P.y-P.gy,P.z,k>=0&&NAV.free[k]?1:0,f>=0?NAV.dist[f]:-1]})()");n++;if(!isFinite(s[0])||s[4]===65535||s[4]<0)bad.push(s.map(v=>+v.toFixed(1)).join('/'))}
+o.n=n;o.max=mx.toFixed(1);o.jumps=E("FWK.jumps");o.bad=bad.slice(0,8);o.badN=bad.length;o.at=E("[P.x,P.z]").map(v=>+v.toFixed(1));return o}

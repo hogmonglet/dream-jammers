@@ -210,13 +210,24 @@ for sx,ox in((1,46.8),(-1,46.35)):
     b_=bpy.data.objects.new('Toaster%d cord'%sx,cu_);cu_.materials.append(TM_[9]);c.objects.link(b_)
 c=C('Loose Change');GO=A(48.9,1.0,0);GM_=QM('Gumball',['d2d6e0', '8f93a6', 'f0f3f8', 'b4b9c6', '747890', 'd3d7e0', '858a9b', '54586d', 'a9afbd', '4b4a5a', '2e2d3b', '67677a', '1d1c26', '16151d', '1d1c26', '3f6be0', '283f96', '86aaff', 'e5323f', '9a1d3a', 'ff6d6c', 'd79a5c', '935a3f', 'f3c98c', 'fff3d6', 'c7ab9c', 'ffffff', 'ffd22e', 'c98420', 'fff0a0']);GB_=[mat('Gum '+h,h) for h in 'FF4A5A FFD22E 3AA8F0 49D08A FF8A2E B06CF0 FF7FC0 FFFFFF'.split()]
 for g_,n,t,l in pickle.load(open('gu.pkl','rb')):ob('Gumball %s %s'%(g_,n),t,l,GM_,c,T(*({'lid':A(0,.172,-.040),'crank':A(.062,.002,-.040)}.get(g_,A(0,0,0))+GO)))
-c=C('Root Bow');BO_=A(51.6,1.0,0);BM_=QM('Bow',['d2d6e0','8f93a6','f0f3f8','b4b9c6','747890','d3d7e0','858a9b','54586d','a9afbd','4b4a5a','2e2d3b','67677a','1d1c26','16151d','1d1c26','f1e4cb','b497a0','fffaf0','3f9a4c','1f5a4a','86d864','63c152','2c7f50','b6ee76','c05cf0','7030a8','f0a8ff','7a4a3a','452a34','a86c4c','ffd95e','e08a30','fff3b0'])
-def zb_(y):
-    a=abs(y);return -.075*np.cos(min(a/.42,1)*np.pi/2)+.055*max(0,(a-.16)/.34)**1.6
+BPAL=['d2d6e0','8f93a6','f0f3f8','b4b9c6','747890','d3d7e0','858a9b','54586d','a9afbd','4b4a5a','2e2d3b','67677a','1d1c26','16151d','1d1c26']
+c=C('Root Bow');BO_=A(51.6,1.0,0);BM_=QM('Bow',BPAL+['f1e4cb','b497a0','fffaf0','3f9a4c','1f5a4a','86d864','63c152','2c7f50','b6ee76','c05cf0','7030a8','f0a8ff','7a4a3a','452a34','a86c4c','ffd95e','e08a30','fff3b0'])
+FP_=A(0,.295,-.090*np.cos(.295/.40*np.pi/2)+.070*(.135/.36)**1.7+.046)
+def rz_(p,a):
+    p=np.asarray(p);c_,s_=np.cos(a),np.sin(a);return np.stack([p[:,0]*c_-p[:,1]*s_,p[:,0]*s_+p[:,1]*c_,p[:,2]],1)
 for g_,n,t,l in pickle.load(open('rb.pkl','rb')):
-    if g_=='bud':
-        for i,y in enumerate((.300,.222,.140,-.140,-.222,-.300)):ob('Bow bud %d %s'%(i+1,n),t,l,BM_,c,lambda p,y=y,i=i:np.asarray(p)*1.75+A((-1 if i%2 else 1)*.03,y,zb_(y)+.004)+BO_)
+    if g_=='petal':
+        for i in range(6):ob('Bow petal %d'%(i+1),t,l,BM_,c,lambda p,i=i:rz_(np.asarray(p)+A(0,.01,0),.26-i*np.pi/3)*1.32+FP_+BO_)
+    elif g_=='eye':ob('Bow flower %s'%n,t,l,BM_,c,lambda p:np.asarray(p)*1.32+FP_+BO_)
     else:ob('Bow %s %s'%(g_,n),t,l,BM_,c,T(*((A(0,.03,.105) if g_=='arrow' else A(0,0,0))+BO_)))
+c=C('Short Fuse');FO_=A(54.4,1.0,0);FB_=BPAL+['f4f1ea','b9b4c6','ffffff','e5323f','9a1d3a','ff6d6c','fff0d2','c7a48f','ffffff','f0b83c','a8692c','ffe58c'];FM_=[QM('Fuse%d'%k,FB_+x) for k,x in enumerate([['2f8fe8','2458b0','8ccdff'],['ffc62e','d08a1c','ffeb9a'],['3ec46a','1f7f58','a4ee9e']])]
+for g_,n,t,l in pickle.load(open('fw.pkl','rb')):
+    if g_=='rocket':
+        for i in range(3):a_=np.pi/2+i*2.0944;ob('Rocket %d %s'%(i+1,n),t,l,FM_[i],c,T(*(A(np.cos(a_)*.0345,np.sin(a_)*.0345,-.412)+FO_)))
+    else:ob('Launcher %s'%n,t,l,FM_[0],c,T(*FO_))
+cu_=bpy.data.curves.new('Fuse cord','CURVE');cu_.dimensions='3D';cu_.bevel_depth=.0105;s_=cu_.splines.new('NURBS');s_.points.add(4);s_.use_endpoint_u=True
+for k_,q_ in enumerate([(0,-.10,-.312),(0,-.16,-.30),(0,-.24,-.24),(0,-.28,-.15),(0,-.25,-.06)]):s_.points[k_].co=(q_[0]+54.4,-q_[2],q_[1]+1,1)
+b_=bpy.data.objects.new('Fuse cord',cu_);cu_.materials.append(FM_[0][21]);c.objects.link(b_)
 rs_=np.random.RandomState(3);pt_=[]
 while len(pt_)<30:
     q_=rs_.uniform(-.082,.082,3);q_[1]=rs_.uniform(-.062,.030)
@@ -228,5 +239,5 @@ for i,q_ in enumerate(pt_):
 bpy.context.scene.render.engine='CYCLES'
 bpy.ops.wm.save_as_mainfile(filepath='/mnt/user-data/outputs/blender-test/dream-jammers-models.blend',compress=True)
 bpy.ops.export_scene.gltf(filepath='/tmp/chk.glb');print('objects',len(bpy.data.objects))
-sc=bpy.context.scene;cd=bpy.data.cameras.new('c');cd.type='ORTHO';cd.ortho_scale=60;co=bpy.data.objects.new('c',cd);sc.collection.objects.link(co);co.location=(26.0,-10,1.6);co.rotation_euler=(np.pi/2,0,0);sc.camera=co
+sc=bpy.context.scene;cd=bpy.data.cameras.new('c');cd.type='ORTHO';cd.ortho_scale=63;co=bpy.data.objects.new('c',cd);sc.collection.objects.link(co);co.location=(27.4,-10,1.6);co.rotation_euler=(np.pi/2,0,0);sc.camera=co
 w=bpy.data.worlds.new('w');sc.world=w;w.use_nodes=True;w.node_tree.nodes['Background'].inputs[0].default_value=(1,1,1,1);sc.cycles.samples=8;sc.render.resolution_x=1200;sc.render.resolution_y=640;sc.view_settings.view_transform='Standard';sc.render.filepath='/tmp/blend.png';bpy.ops.render.render(write_still=True)

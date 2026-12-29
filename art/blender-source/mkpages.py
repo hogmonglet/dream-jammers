@@ -27,5 +27,5 @@ open('rk.html','w').write(hd+RK+G_.replace('blMail(','blRock(')+"\n"+SH)
 DT=open('bldt.js').read()+'BDT.d='+open('dt.json').read()+';\n'
 open('dt.html','w').write(hd+DT+G_.replace('blMail(','blDart(')+"\n"+SH)
 
-for a,b,f,fn in (('cu','BCU','blcu','blCue('),('tt','BTT','bltt','blToast('),('gu','BGU','blgu','blGum('),('rb','BRB','blrb','blBow(')):
+for a,b,f,fn in (('cu','BCU','blcu','blCue('),('tt','BTT','bltt','blToast('),('gu','BGU','blgu','blGum('),('rb','BRB','blrb','blBow('),('fw','BFW','blfw','blFire(')):
     open(a+'.html','w').write(hd+open(f+'.js').read()+b+'.d='+open(a+'.json').read()+';\n'+G_.replace('blMail(',fn)+"\n"+SH)
