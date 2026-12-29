@@ -13,9 +13,9 @@ const VNE={C:[],G:[],A:[],S:[],slow:.35,life:4,n:0,spread:0,hits:0,WM:null};
   const coil=(ph,tn,dir,top,sd)=>VNE.geo(u=>{const y=top*Math.pow(u,1.05),a=ph+dir*u*tn*6.283,r=.47-.20*Math.min(1,u*5)+.05*Math.sin(y*4.2)+(y>.95?-.06*(y-.95)/.4:0);return new THREE.Vector3(Math.cos(a)*r,.03+y,Math.sin(a)*r)},72,.060,11,{s:.30},sd);
   const CG=[coil(0,2.1,1,1.34,3),coil(3.1,1.9,-1,1.24,8),coil(1.4,2.2,1,1.28,21)];for(let i=0;i<22;i++){const g=new THREE.Group();g.matrixAutoUpdate=false;const ms=[off(CG[i%3])];ms.forEach(m=>{m.visible=true;g.add(m)});g.visible=false;scene.add(g);VNE.C.push({g,ms,zo:null,t:0,L:0,d:0})}
   const run=(sd,k)=>VNE.geo(u=>new THREE.Vector3(Math.sin(u*6+k)*.16*Math.sin(u*Math.PI),.035+.05*Math.abs(Math.sin(u*12+k)),u),26,.058,8,{s:.26,flat:true},sd);const RG=[run(5,0),run(9,2),run(14,4)];for(let i=0;i<44;i++)VNE.G.push({m:off(RG[i%3]),t:0,L:0,v:12,d:1})}}
-if(BLZ.on){WNAMES[12]='ROOT BOW';VERB.rootbow='VINES SPREAD';WS[12].proj.sp=56;
+if(BLZ.on){WNAMES[12]='ROOT BOW';VERB.rootbow='VINES SPREAD';WS[12].proj.sp=60;WS[12].rate=.38;
 Object.defineProperty(WS[12],'name',{configurable:true,enumerable:true,get:()=>infL(12)?'ROOT CANAL':'ROOT BOW'});
-{const mk=t=>{const g=rbArrowGeo(t);g.rotateY(Math.PI);g.translate(0,0,-.50);g.scale(1.2,1.2,1.2);return g};PGEO.rootbow=mk(true);VNE.AG=mk(false);PMAT.rootbow=new THREE.MeshLambertMaterial({vertexColors:true,side:THREE.DoubleSide,emissive:0x2a2a24})}
+{const mk=(v,G,t)=>{const g=rbArrowGeo(v,G,t);g.rotateY(Math.PI);g.translate(0,0,-.50);g.scale(1.2,1.2,1.2);return g},q=[0,1,2];VNE.FG=q.map(v=>mk(v,1.24,true));VNE.FS=q.map(v=>mk(v,1.24,false));VNE.TG=q.map(v=>mk(v,.44,false));PGEO.rootbow=VNE.FG[0];PMAT.rootbow=new THREE.MeshLambertMaterial({vertexColors:true,side:THREE.DoubleSide,emissive:0x2a2a24})}
 Object.assign(SFXG,{rb_creak:.9,rb_wilt:1.1,rb_wrap:1.2,rb_bloom:1.4,rb_stick:1.7,rb_vine:1.3,rb_snap:1.1});
 SFX.rootbow=t=>{const p=R_(.96,1.05);tn('weapons',t,.42,'triangle',165*p,118*p,.85);tn('weapons',t,.24,'sawtooth',330*p,236*p,.14);tn('weapons',t,.12,'sine',150,48,1.0);nz('weapons',t,.03,'bandpass',2200,1200,2,.8);nz('weapons',t+.02,.22,'bandpass',900,3200,1.4,.45,true)};
 SFX.rb_creak=t=>{for(let i=0;i<6;i++)nz('weapons',t+i*.022+Math.random()*.008,.016,'bandpass',500+i*70,420+i*60,9,.5)};
@@ -33,9 +33,9 @@ function vnAt(x,z,r,life,skip){const L=infL(12);VNE.hits++;if(L&&skip&&skip.dead
  // a few loose runners so the reach of the patch can be read, longer and hungrier when the arrow hits the ground
  const k=skip?2:5,a0=Math.random()*6.28;for(let i=0;i<k;i++){const a=a0+i/k*6.283+(Math.random()-.5)*.4,l=r*(skip?.5:.78+.2*Math.random());vnRun(x,z,x+Math.cos(a)*l,z+Math.sin(a)*l,skip?1.6:life,Math.random()*.08)}
  if(!skip)VNE.S.push({x,z,r,t:life,k:0});for(let i=0;i<9;i++){const a=Math.random()*6.28;flk(x,tH(x,z)+.15,z,Math.cos(a)*2.4,2+Math.random()*2.4,Math.sin(a)*2.4,i%3?0x63c152:0xc05cf0,.03+Math.random()*.03,.6,0)}return n}
-function vnArrow(p,d,ho){const m=new THREE.Mesh(VNE.AG,PMAT.rootbow);m.raycast=()=>{};m.userData.stamp=true;m.quaternion.setFromUnitVectors(_AZ,d);m.position.copy(p);scene.add(m);if(ho){ho.updateWorldMatrix(true,false);ho.attach(m)}VNE.A.push({m,t:0,L:ho?9:4.5});if(VNE.A.length>12){const o=VNE.A.shift().m;o.parent&&o.parent.remove(o)}}
-function vnStick(p,zo,h){sfx('rb_stick',0,0,.03);const pr=zo.m.parts,ob=h.object,ho=ob&&ob.userData.ch?ob.userData.ch.g:pr&&pr[h.part]||ob;if(!ho)return;const d=_v1.copy(p.v).normalize().clone();vnArrow(_v2.copy(h.point).addScaledVector(d,-.02),d,ho)}
-function vnGround(p,a){const d=_v1.copy(p.v).normalize().clone();sfx('rb_stick',0,0,.03);vnArrow(_v2.copy(a).addScaledVector(d,.02),d,null)}
+function vnArrow(p,d,ho,o){const m=new THREE.Mesh((o&&o.full===false?VNE.TG:VNE.FS)[o&&o.vi||0],PMAT.rootbow);m.raycast=()=>{};m.userData.stamp=true;m.quaternion.setFromUnitVectors(_AZ,d);m.position.copy(p);scene.add(m);if(ho){ho.updateWorldMatrix(true,false);ho.attach(m)}VNE.A.push({m,t:0,L:ho?9:4.5});if(VNE.A.length>9){const o=VNE.A.shift().m;o.parent&&o.parent.remove(o)}}
+function vnStick(p,zo,h){sfx('rb_stick',0,0,.03);const pr=zo.m.parts,ob=h.object,ho=ob&&ob.userData.ch?ob.userData.ch.g:pr&&pr[h.part]||ob;if(!ho)return;const d=_v1.copy(p.v).normalize().clone();vnArrow(_v2.copy(h.point).addScaledVector(d,-.02),d,ho,p)}
+function vnGround(p,a){const d=_v1.copy(p.v).normalize().clone();sfx('rb_stick',0,0,.03);vnArrow(_v2.copy(a).addScaledVector(d,.02),d,null,p)}
 const vnMul=zo=>(zo.vnT>0&&!(zo.vnD>0)?VNE.slow:1)*(zo.pinT>0?.4:1);
 
 function vnUpdate(dt){for(const p of PRJ)if(p.W.id==='rootbow'){p.m.rotateZ(-p.t*17);p.m.scale.setScalar(Math.min(1,.45+p.t*5))}
@@ -53,3 +53,12 @@ function vnUpdate(dt){for(const p of PRJ)if(p.W.id==='rootbow'){p.m.rotateZ(-p.t
  for(let i=VNE.S.length-1;i>=0;i--){const s=VNE.S[i];s.t-=dt;s.k-=dt;if(s.t<=0){VNE.S.splice(i,1);continue}if(s.k<=0){s.k=.12;for(const o of ZS)if(!o.dead&&!o.gone&&!o.fl&&!(o.vnT>0)&&!(o.pt&&o.vnP)&&Math.hypot(o.x-s.x,o.z-s.z)<s.r){if(o.pt){o.vnP=true;o.pinT=1.2;vnWrap(o,1.4,0)}else vnWrap(o,VNE.life*.8,0);sfx('rb_vine',0,0,.15)}}}
  for(let i=VNE.A.length-1;i>=0;i--){const a=VNE.A[i];a.t+=dt;if(a.t>a.L||!a.m.parent){a.m.parent&&a.m.parent.remove(a.m);VNE.A.splice(i,1)}}}
 function vnReset(){for(const c of VNE.C){c.zo=null;c.dd=false;c.g.visible=false}for(const q of VNE.G)q.m.visible=false;for(const a of VNE.A)a.m.parent&&a.m.parent.remove(a.m);VNE.A.length=0;VNE.S.length=0}
+
+// tap or draw. Hold to pull, let go to loose. A quick tap is a light arrow that tangles the one it hits; a full draw brings the whole tangle
+const BOW={st:0,p:0,T:.66,min:.17,dmg:[21,92],sp:[38,62],shots:[0,0]};
+function bowLoose(){const W=WS[12],k=Math.min(1,BOW.p),full=k>=.97,d0=W.dmg,s0=W.proj.sp,g0=W.proj.g,n=PRJ.length,H=CHM[12].bow;W.dmg=full?BOW.dmg[1]:BOW.dmg[0]+(BOW.dmg[1]-BOW.dmg[0])*.75*k;W.proj.sp=BOW.sp[0]+(BOW.sp[1]-BOW.sp[0])*k;W.proj.g=full?4:8-3*k;BOW.k=k;const vi=H.vi||0;fireWeapon();W.dmg=d0;W.proj.sp=s0;W.proj.g=g0;for(let i=n;i<PRJ.length;i++){const p=PRJ[i];p.full=full;p.vi=vi;p.m.geometry=(full?VNE.FG:VNE.TG)[vi]}if(PRJ.length>n)BOW.shots[full?1:0]++;BOW.st=0;BOW.p=0}
+// returns true when the bow has taken the trigger
+function bowInput(dt){if(!BLZ.on||S.w!==12){BOW.st=0;BOW.p=0;return false}const W=WS[12];if(S.dead||S.reloadT>0){BOW.st=0;BOW.p=0;return true}
+ if(!BOW.st){if((wantFire||mouseDown)&&W.mag<=0){if(wantFire)fireWeapon();return true}if(wantFire)BOW.buf=.35;else BOW.buf=Math.max(0,(BOW.buf||0)-dt);if((BOW.buf>0||mouseDown)&&RND.cd<=0){BOW.st=1;BOW.p=0;BOW.buf=0;sfx('rb_creak')}return true}
+ BOW.p=Math.min(1,BOW.p+dt/BOW.T);if(!mouseDown&&BOW.p>=BOW.min)bowLoose();return true}
+function vnTap(zo){if(zo.fl)return;if(zo.pt){zo.pinT=Math.max(zo.pinT||0,.4);return}zo.pinT=Math.max(zo.pinT||0,.7);vnWrap(zo,2.6,0);VNE.taps=(VNE.taps||0)+1}

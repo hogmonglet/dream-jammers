@@ -64,7 +64,7 @@ function BOT(A){
   // ---- weapon + fire
   let bw=0;for(const w of PREF)if(S.ownL.includes(w)&&wOK(w)){if(w===8&&near<8)continue;bw=w;break}if(tgt&&tgt._d>16&&bw!==0&&(bw===2||bw===3||bw===10)&&wOK(0))bw=0;if(S.w!==bw&&S.reloadT<=0&&!(goal&&goal.k==='inf'&&goal.r&&Math.hypot(goal.x-P.x,goal.z-P.z)<goal.r&&near>5))switchW(S.ownL.indexOf(bw));
   fT-=dt;const W=curW();mouseDown=false;const rng=tgt&&tgt.eyeT?40:W.pellets>1?11:W.id==="sniper"?34:W.proj?14:17,dry=!S.ownL.some(i=>!WS[i].free&&wOK(i))&&!HW;if(tgt&&W.mag>0)L._hp0=0;
-  if(tgt&&aimed&&fT<=0&&tgt._d<rng&&W.mag>0&&S.reloadT<=0){if(W.auto)mouseDown=true;else if(RND.cd<=0&&(rT-=dt)<=0){wantFire=true;L.shots++;rT=.05+Math.random()*.1}}
+  if(tgt&&aimed&&fT<=0&&tgt._d<rng&&W.mag>0&&S.reloadT<=0){if(W.id==="rootbow"&&typeof BOW!=="undefined"&&BLZ.on){if(!BOW.st){if(RND.cd<=0){wantFire=true;mouseDown=true;L.shots++;BOW.bt=tgt._d<4?.2:1}}else mouseDown=BOW.p<BOW.bt}else if(W.auto)mouseDown=true;else if(RND.cd<=0&&(rT-=dt)<=0){wantFire=true;L.shots++;rT=.05+Math.random()*.1}}
   if(!W.free&&W.mag<W.magMax*.35&&near>7&&S.reloadT<=0&&W.reserve>0)startReload();
   if(near<2.7&&P.mCd<=0&&ground[0]&&Math.cos(Math.atan2(-(ground[0].x-P.x),-(ground[0].z-P.z))-P.yaw)>.6&&Math.random()<dt/(SK.react*.6)){meleeAttack();L.melee=(L.melee||0)+1}
   if(OC.t<=0&&OC.cdT<=0&&CB.amt>=OC.price()+(Z2.bonus?0:700)&&(c6>=4||(near<9&&ZS.some(z=>z.pt&&!z.dead&&z._d<14))||zs.length>=8&&Z2.bonus)&&Math.random()<dt*2){sink='overcharge';ocTry()}

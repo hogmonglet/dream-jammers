@@ -283,3 +283,7 @@ Models are now sculpted in Blender from Colin's sketches and descriptions. Enemy
 - **Firework launcher (Dec 29):** Colin's sketch, `firework-launcher-sketch-2026-12-29.jpg`. Works like a rocket launcher and can rocket jump. The body is a PVC pipe painted with a red swirl; a fuse hanging underneath launches the fireworks shoved in the front end. He invited a smarter redesign.
 - **Root Bow draw (Dec 29):** vines wrap themselves around the arrow as it is drawn (Colin's idea). Built so the vine winds onto the shaft with the pull and whips over the thorn at full draw, then flies with the arrow.
 - **Short Fuse / Grand Finale (Dec 29):** names approved. It probably replaces the Wrist Rocket, which is out of the mystery box.
+- **Root Bow tap vs full draw (Dec 29):** Colin wants a difference. Built as: tap wraps only the zombie it hits; full draw does more damage and wraps the whole group. The vine should grow onto the arrow naturally, not like a spring.
+- **Anti-Paint AR (Dec 29):** no sketch, and Colin questions whether it is a good concept next to the others. Undecided.
+- **HUD, bottom left (Dec 29):** Colin's sketch, `hud-bottom-left-sketch-2026-12-29.jpg`: Tank portrait in a circle, slanted four-chunk health bar with the number above, capsule color tank hanging below with its number underneath.
+- **Classes (Dec 29):** character sheet is `class-character-sheet.png` (Tank, Psychic, Engineer, Warrior). They will eventually be modeled into the game.
