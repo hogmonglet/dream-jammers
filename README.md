@@ -31,7 +31,7 @@ artwork. Original IP — no Earthbound assets or characters.
 ## Status
 
 Playable three.js prototype in an art pass: enemies and most weapons are
-remodeled. Still on placeholder models: Anti-Paint AR and Wrist Rocket.
+remodeled. Still on a placeholder model: Anti-Paint AR.
 Final build target undecided (Godot or Unity). The older modules in
 `src/modules/` are the first sketches of those pieces.
 

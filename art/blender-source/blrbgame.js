@@ -15,10 +15,11 @@ const VNE={C:[],G:[],A:[],S:[],slow:.35,life:4,n:0,spread:0,hits:0,WM:null};
   const run=(sd,k)=>VNE.geo(u=>new THREE.Vector3(Math.sin(u*6+k)*.16*Math.sin(u*Math.PI),.035+.05*Math.abs(Math.sin(u*12+k)),u),26,.058,8,{s:.26,flat:true},sd);const RG=[run(5,0),run(9,2),run(14,4)];for(let i=0;i<44;i++)VNE.G.push({m:off(RG[i%3]),t:0,L:0,v:12,d:1})}}
 if(BLZ.on){WNAMES[12]='ROOT BOW';VERB.rootbow='VINES SPREAD';WS[12].proj.sp=56;
 Object.defineProperty(WS[12],'name',{configurable:true,enumerable:true,get:()=>infL(12)?'ROOT CANAL':'ROOT BOW'});
-{const g=rbGeo().arrow.clone();g.rotateY(Math.PI);g.translate(0,0,-.45);g.scale(1.2,1.2,1.2);PGEO.rootbow=g;PMAT.rootbow=new THREE.MeshLambertMaterial({vertexColors:true,emissive:0x2a2a24})}
-Object.assign(SFXG,{rb_creak:.9,rb_wilt:1.1,rb_bloom:1.4,rb_stick:1.7,rb_vine:1.3,rb_snap:1.1});
+{const mk=t=>{const g=rbArrowGeo(t);g.rotateY(Math.PI);g.translate(0,0,-.50);g.scale(1.2,1.2,1.2);return g};PGEO.rootbow=mk(true);VNE.AG=mk(false);PMAT.rootbow=new THREE.MeshLambertMaterial({vertexColors:true,side:THREE.DoubleSide,emissive:0x2a2a24})}
+Object.assign(SFXG,{rb_creak:.9,rb_wilt:1.1,rb_wrap:1.2,rb_bloom:1.4,rb_stick:1.7,rb_vine:1.3,rb_snap:1.1});
 SFX.rootbow=t=>{const p=R_(.96,1.05);tn('weapons',t,.42,'triangle',165*p,118*p,.85);tn('weapons',t,.24,'sawtooth',330*p,236*p,.14);tn('weapons',t,.12,'sine',150,48,1.0);nz('weapons',t,.03,'bandpass',2200,1200,2,.8);nz('weapons',t+.02,.22,'bandpass',900,3200,1.4,.45,true)};
 SFX.rb_creak=t=>{for(let i=0;i<6;i++)nz('weapons',t+i*.022+Math.random()*.008,.016,'bandpass',500+i*70,420+i*60,9,.5)};
+SFX.rb_wrap=t=>{for(let i=0;i<5;i++)nz('weapons',t+i*.024,.03,'bandpass',700+i*220,500+i*180,3.5,.42);tn('weapons',t+.10,.05,'triangle',420,250,.4);nz('weapons',t+.11,.025,'bandpass',1900,1100,4,.6)};
 SFX.rb_wilt=t=>{nz('weapons',t,.22,'bandpass',1500,600,1.2,.35,true);tn('weapons',t,.12,'triangle',240,140,.25)};
 SFX.rb_bloom=t=>{const f=R_(620,760);tn('weapons',t,.10,'sine',f,f*1.6,.4);nz('weapons',t,.03,'highpass',2600,4200,.8,.3)};
 SFX.rb_stick=t=>{nz('weapons',t,.05,'lowpass',1600,300,1.2,.9);tn('weapons',t,.09,'triangle',210,80,.8);nz('weapons',t+.02,.02,'highpass',2500,4200,.8,.4)};
@@ -32,12 +33,13 @@ function vnAt(x,z,r,life,skip){const L=infL(12);VNE.hits++;if(L&&skip&&skip.dead
  // a few loose runners so the reach of the patch can be read, longer and hungrier when the arrow hits the ground
  const k=skip?2:5,a0=Math.random()*6.28;for(let i=0;i<k;i++){const a=a0+i/k*6.283+(Math.random()-.5)*.4,l=r*(skip?.5:.78+.2*Math.random());vnRun(x,z,x+Math.cos(a)*l,z+Math.sin(a)*l,skip?1.6:life,Math.random()*.08)}
  if(!skip)VNE.S.push({x,z,r,t:life,k:0});for(let i=0;i<9;i++){const a=Math.random()*6.28;flk(x,tH(x,z)+.15,z,Math.cos(a)*2.4,2+Math.random()*2.4,Math.sin(a)*2.4,i%3?0x63c152:0xc05cf0,.03+Math.random()*.03,.6,0)}return n}
-function vnArrow(p,d,ho){const m=new THREE.Mesh(PGEO.rootbow,PMAT.rootbow);m.raycast=()=>{};m.userData.stamp=true;m.quaternion.setFromUnitVectors(_AZ,d);m.position.copy(p);scene.add(m);if(ho){ho.updateWorldMatrix(true,false);ho.attach(m)}VNE.A.push({m,t:0,L:ho?9:4.5});if(VNE.A.length>12){const o=VNE.A.shift().m;o.parent&&o.parent.remove(o)}}
+function vnArrow(p,d,ho){const m=new THREE.Mesh(VNE.AG,PMAT.rootbow);m.raycast=()=>{};m.userData.stamp=true;m.quaternion.setFromUnitVectors(_AZ,d);m.position.copy(p);scene.add(m);if(ho){ho.updateWorldMatrix(true,false);ho.attach(m)}VNE.A.push({m,t:0,L:ho?9:4.5});if(VNE.A.length>12){const o=VNE.A.shift().m;o.parent&&o.parent.remove(o)}}
 function vnStick(p,zo,h){sfx('rb_stick',0,0,.03);const pr=zo.m.parts,ob=h.object,ho=ob&&ob.userData.ch?ob.userData.ch.g:pr&&pr[h.part]||ob;if(!ho)return;const d=_v1.copy(p.v).normalize().clone();vnArrow(_v2.copy(h.point).addScaledVector(d,-.02),d,ho)}
 function vnGround(p,a){const d=_v1.copy(p.v).normalize().clone();sfx('rb_stick',0,0,.03);vnArrow(_v2.copy(a).addScaledVector(d,.02),d,null)}
 const vnMul=zo=>(zo.vnT>0&&!(zo.vnD>0)?VNE.slow:1)*(zo.pinT>0?.4:1);
 
-function vnUpdate(dt){if(S.w===12&&PRJ.length)for(const p of PRJ)if(p.W.id==='rootbow'&&Math.random()<dt*40)flk(p.m.position.x,p.m.position.y,p.m.position.z,(Math.random()-.5)*.6,.2,(Math.random()-.5)*.6,Math.random()<.7?0x63c152:0xc05cf0,.028,.4,0);
+function vnUpdate(dt){for(const p of PRJ)if(p.W.id==='rootbow'){p.m.rotateZ(-p.t*17);p.m.scale.setScalar(Math.min(1,.45+p.t*5))}
+ if(S.w===12&&PRJ.length)for(const p of PRJ)if(p.W.id==='rootbow'&&Math.random()<dt*40)flk(p.m.position.x,p.m.position.y,p.m.position.z,(Math.random()-.5)*.6,.2,(Math.random()-.5)*.6,Math.random()<.7?0x63c152:0xc05cf0,.028,.4,0);
  for(const z of ZS)if(z.vnT>0){z.vnT-=dt;if(z.vnD>0)z.vnD-=dt}
  for(const c of VNE.C){if(!c.zo)continue;const zo=c.zo;c.t+=dt;const dead=zo.dead||zo.gone;if(dead&&!c.dd){c.dd=true;c.L=Math.min(c.L,Math.max(0,c.t)+.55);
    // upgrade: when a wrapped one drops, its vines go looking for the next

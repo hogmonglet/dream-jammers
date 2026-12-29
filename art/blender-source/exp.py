@@ -212,13 +212,13 @@ c=C('Loose Change');GO=A(48.9,1.0,0);GM_=QM('Gumball',['d2d6e0', '8f93a6', 'f0f3
 for g_,n,t,l in pickle.load(open('gu.pkl','rb')):ob('Gumball %s %s'%(g_,n),t,l,GM_,c,T(*({'lid':A(0,.172,-.040),'crank':A(.062,.002,-.040)}.get(g_,A(0,0,0))+GO)))
 BPAL=['d2d6e0','8f93a6','f0f3f8','b4b9c6','747890','d3d7e0','858a9b','54586d','a9afbd','4b4a5a','2e2d3b','67677a','1d1c26','16151d','1d1c26']
 c=C('Root Bow');BO_=A(51.6,1.0,0);BM_=QM('Bow',BPAL+['f1e4cb','b497a0','fffaf0','3f9a4c','1f5a4a','86d864','63c152','2c7f50','b6ee76','c05cf0','7030a8','f0a8ff','7a4a3a','452a34','a86c4c','ffd95e','e08a30','fff3b0'])
-FP_=A(0,.295,-.090*np.cos(.295/.40*np.pi/2)+.070*(.135/.36)**1.7+.046)
+FP_=A(.150,.405,.012)
 def rz_(p,a):
     p=np.asarray(p);c_,s_=np.cos(a),np.sin(a);return np.stack([p[:,0]*c_-p[:,1]*s_,p[:,0]*s_+p[:,1]*c_,p[:,2]],1)
 for g_,n,t,l in pickle.load(open('rb.pkl','rb')):
     if g_=='petal':
-        for i in range(6):ob('Bow petal %d'%(i+1),t,l,BM_,c,lambda p,i=i:rz_(np.asarray(p)+A(0,.01,0),.26-i*np.pi/3)*1.32+FP_+BO_)
-    elif g_=='eye':ob('Bow flower %s'%n,t,l,BM_,c,lambda p:np.asarray(p)*1.32+FP_+BO_)
+        for i in range(6):ob('Bow petal %d'%(i+1),t,l,BM_,c,lambda p,i=i:rz_(np.asarray(p)+A(0,.01,0),.26-i*np.pi/3)*1.15+FP_+BO_)
+    elif g_=='eye':ob('Bow flower %s'%n,t,l,BM_,c,lambda p:np.asarray(p)*1.15+FP_+BO_)
     else:ob('Bow %s %s'%(g_,n),t,l,BM_,c,T(*((A(0,.03,.105) if g_=='arrow' else A(0,0,0))+BO_)))
 c=C('Short Fuse');FO_=A(54.4,1.0,0);FB_=BPAL+['f4f1ea','b9b4c6','ffffff','e5323f','9a1d3a','ff6d6c','fff0d2','c7a48f','ffffff','f0b83c','a8692c','ffe58c'];FM_=[QM('Fuse%d'%k,FB_+x) for k,x in enumerate([['2f8fe8','2458b0','8ccdff'],['ffc62e','d08a1c','ffeb9a'],['3ec46a','1f7f58','a4ee9e']])]
 for g_,n,t,l in pickle.load(open('fw.pkl','rb')):
