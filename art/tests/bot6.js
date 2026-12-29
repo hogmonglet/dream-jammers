@@ -31,6 +31,7 @@ function BOT(A){
   const hall=cur===tz?tz.houses:[];
     if(RND.phase==='active'&&S.zLeft<=2&&RND.spawned>=S.zTotal){const e=ZS.filter(z=>!z.dead&&!z.gone).sort((a,b)=>dist(a)-dist(b))[0];if(e&&(dist(e)>9||!navLOS(P.x,P.z,e.x,e.z))){goal={k:'hunt',x:e.x,z:e.z,r:e.fl?5:3};return}}
   const gun=own.some(i=>i>0&&i!==11&&wOK(i));
+  if(typeof btTry==='function'&&BAI.cdT<=0&&!S.dead&&ZS.filter(z=>!z.dead&&!z.gone&&!z.fl&&!z.pt&&Math.hypot(z.x-P.x,z.z-P.z)<7).length>=4)btTry();
   if(typeof hpTry==='function'&&S.hp<S.hpMax-50&&HPK.cdT<=0&&!S.dead)hpTry(true);
   if(cur!==ZN&&S.hp<S.hpMax*.5&&0){}
   if(cur===ZN&&!gun&&amt>=WALLS[S.round>=4?0:1].price&&S.round>=2){const B=WALLS[amt>=600?0:1];goal={k:'wall',B,x:B.x,z:B.z,r:2};return}

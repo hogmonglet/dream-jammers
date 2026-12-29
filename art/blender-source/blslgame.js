@@ -1,7 +1,7 @@
 
 // ================= THE BUBBLE SLAP in play (the Tank's melee). Rules live here, looks in slMake =================
 // Every punch that lands pops one bubble. With all three popped the next punch that lands is the blast; then they refill one by one.
-const SLP={wind:.09,dur:.44,pend:-1,rad:5.2,push:30,bdmg:2.2,wait:.9,step:.9,pops:0,blasts:0,rf:-1,R:[],big:false,fy:0};
+const SLP={wind:.09,dur:.44,pend:-1,rad:5.2,push:30,bdmg:2.2,wait:.9,step:.9,pops:0,blasts:0,rf:-1,R:[],big:false,fy:0,tx:.66,tz:-1.24};
 const slOn=()=>!!(BLZ.on&&TKH);
 Object.assign(SFXG,{sl_pop:2.2,sl_ready:1.3,sl_blast:1.5,sl_fill:.9,sl_hit:1.6,sl_swing:5});
 SFX.sl_swing=t=>nz('weapons',t,.16,'bandpass',420,1300,1.3,.32);

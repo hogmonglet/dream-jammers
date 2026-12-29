@@ -1,10 +1,10 @@
 # ================= THE TANK, from Colin's class sheet. Sculpted in metres in a bind pose, cut into the player rig's joints =================
 exec(open('/home/claude/bl/whead.py').read())
-BL,LV,SK,YL,PK,GN,SA,OR,WH,BR,BZ,FM=range(5,17)
+BL,LV,SK,YL,PK,GN,SA,OR,WH,BR,BZ,FM,BN=range(5,18)
 S=.4                                   # worked at weapon scale, so the shading distances suit
 AX=.61;SY=1.61;A1=.50;A2=.47;LX=.125
 K=.002454;im=lambda x,y,z=0:(-(x-525)*K,(905-y)*K,z)          # his drawing's pixels to metres
-ORG=dict(pel=(0,1.02,0),sp1=(0,1.10,0),chest=(0,1.26,0),head=(0,1.71,0),lid=(0,1.752,-.215),pull=(0,1.600,-.372),upR=(AX,SY,0),loR=(AX,SY-A1,0),hdR=(AX,SY-A1-A2,0),upL=(-AX,SY,0),loL=(-AX,SY-A1,0),hdL=(-AX,SY-A1-A2,0),opL=(-AX,SY-A1-A2,0),fgL=(-AX,SY-A1-A2-.117,0),fsL=(-AX,SY-A1-A2,0),slap=(0,0,0),pack=(0,0,0),limp=(0,0,0),thR=(LX,.98,0),thL=(-LX,.98,0),shR=(LX,.52,0),shL=(-LX,.52,0),ftR=(LX,.07,0),ftL=(-LX,.07,0))
+ORG=dict(pel=(0,1.02,0),sp1=(0,1.10,0),chest=(0,1.26,0),head=(0,1.71,0),lid=(0,1.752,-.215),pull=(0,1.600,-.372),upR=(AX,SY,0),loR=(AX,SY-A1,0),hdR=(AX,SY-A1-A2,0),upL=(-AX,SY,0),loL=(-AX,SY-A1,0),hdL=(-AX,SY-A1-A2,0),opL=(-AX,SY-A1-A2,0),fgL=(-AX,SY-A1-A2-.117,0),fsL=(-AX,SY-A1-A2,0),slap=(0,0,0),pack=(0,0,0),brain=(0,0,0),back=(0,1.26,0),armor=(0,1.10,0),bkey=(0,0,0),bfoot=(0,0,0),limp=(0,0,0),thR=(LX,.98,0),thL=(-LX,.98,0),shR=(LX,.52,0),shL=(-LX,.52,0),ftR=(LX,.07,0),ftL=(-LX,.07,0))
 OF=None
 def G(n):
     global OF;grp(n);OF=A(*ORG[n])
@@ -16,7 +16,7 @@ sm=lambda k,*F:(lambda p:__import__('functools').reduce(lambda a,b:smin(a,b,k),[
 E_=lambda c,r,rot=None:ell(c,r,rot)
 sd=lambda m:m*3+1
 def strokes(L_,w=.006):
-    q=[(A(*crv(l,16)) if len(l)>2 else A(*l)) for l in L_]
+    q=[(A(*l) if len(l)>12 or len(l)<3 else A(*crv(l,16))) for l in L_]
     def f(p):
         d=np.full(len(p),9.)
         for c in q:
@@ -65,6 +65,53 @@ def tails(p):
     x=np.abs(p[:,0]);z=np.abs(x-.085)*1.25;return np.maximum(np.maximum(.620+z-p[:,1],p[:,1]-.84),np.maximum(np.abs(p[:,2]+.200)-.010,x-.18))-.004
 P('shirt',tails,LV,(-.20,.59,-.23),(.20,.86,-.17),.0085,420,ang=10)
 P('seat',E_((0,.830,.0),(.250,.155,.200)),SA,(-.30,.66,-.23),(.30,1.0,.23),.0130,700,ang=11)
+# a group of its own on the chest joint
+G('back')
+RL=.43
+def rl(p):                                  # distance from the roll's centre line, angle round it (0 = facing back and up), position along
+    x=np.clip(p[:,0],-.6,.6);cy=1.335-.30*x*x;cz=.462-.42*x*x;y=p[:,1]-cy;z=p[:,2]-cz;return np.hypot(y,z),np.arctan2(y,z)-.42,p[:,0]
+Rr=lambda x:.128-.020*np.exp(-((np.abs(x)-.245)/.026)**2)+.004*np.cos(x*26)
+def rollf(p):
+    q,a,x=rl(p);e1=(q-Rr(x))*.93+.022;e2=np.abs(x)-RL+.022;return np.hypot(np.maximum(e1,0),np.maximum(e2,0))+np.minimum(np.maximum(e1,e2),0)-.022
+def spir(p):
+    q,a,x=rl(p);return np.where(np.abs(x)>RL-.020,(np.abs(((q/.036-a/(2*np.pi))%1)-.5)-.13)*.036,.05)
+P('roll',rollf,PK,(-.48,1.12,.24),(.48,1.50,.64),.0100,3000,fld=[(lambda p:np.abs(np.abs(p[:,0])-.345)-.034,to(SA),.014),(spir,to(BR),.007)],ang=8)
+def rcr(p):q,a,x=rl(p);v=a*.128;return np.minimum(np.maximum(np.abs(x)-.100,np.abs(v)-.036),np.maximum(np.abs(x)-.036,np.abs(v)-.100))
+P('rcross',lambda p:np.maximum(rcr(p),np.abs(rollf(p)-.004)-.011)-.004,GN,(-.14,1.18,.42),(.14,1.52,.66),.0072,1100,fld=[(lambda p:-.009-rcr(p),lambda l:np.full_like(l,GN*3+2),.008)],ang=9)
+def rst(p):q,a,x=rl(p);return np.maximum(np.abs(q-.113)-.013,np.abs(np.abs(x)-.245)-.024)-.003
+P('rstrap',rst,GN,(-.30,1.12,.24),(.30,1.50,.64),.0085,1100,ang=10)
+# the straps go from the roll over the shoulders and down to the plate in front, so front and back are one vest
+for s_ in(1,):                              # (his own cross-body strap already does this job on the other side)
+    C_=[tuple(v) for v in onto(lambda p:TOR(p)-.008,crv([(s_*.245,1.40,.40),(s_*.250,1.52,.34),(s_*.262,1.66,.22),(s_*.285,1.78,.02),(s_*.275,1.66,-.20),(s_*.245,1.50,-.30),(s_*.225,1.38,-.38)],40))]
+    P('yoke%s'%('R' if s_>0 else 'L'),tube(C_,[.027]*4,44,.003),GN,(min(0,s_*.40)-.04,1.28,-.46),(max(0,s_*.40)+.04,1.90,.50),.0085,1100,ang=9)
+    bk=onto(lambda p:TOR(p)-.024,[(s_*.236,1.445,-.335)])[0]
+    P('buckle%s'%('R' if s_>0 else 'L'),lambda p,b=bk:np.maximum(np.maximum(np.maximum(np.abs(p[:,0]-b[0])-.046,np.abs(p[:,1]-b[1])-.034),-np.maximum(np.abs(p[:,0]-b[0])-.026,np.abs(p[:,1]-b[1])-.014)),np.abs(TOR(p)-.030)-.014)-.003,MD,(s_*.236-.08,1.38,-.46),(s_*.236+.08,1.52,-.24),.0066,420,ang=10)
+# ---- ARMOR: the pouch is the padded front of a vest. A steel plate wraps his belly behind it; what hit him is still stuck in it
+G('armor')
+AC=A(.030,1.125,0)
+def aout(p):x,y=p[:,0]-AC[0],p[:,1]-AC[1];return ((np.abs(x/.455)**3.2+np.abs(y/.372)**3.2+1e-9)**(1/3.2)-1)*.40
+ash=lambda p:TOR(p)-.032
+DN=[(-.345,1.330,.034),(.398,1.010,.040),(.372,1.300,.026),(-.360,1.010,.020)]          # dents in the rim
+DP=[onto(lambda p:TOR(p)-.050,[(x,y,-.30)])[0] for x,y,_ in DN]
+dent=lambda p:np.min([np.linalg.norm(p-c,axis=1)-d[2] for c,d in zip(DP,DN)],0)
+def plate(p):
+    e1=aout(p)+.014;e2=np.abs(ash(p))-.020+.014;d=np.hypot(np.maximum(e1,0),np.maximum(e2,0))+np.minimum(np.maximum(e1,e2),0)-.014
+    return smax_(np.maximum(d,p[:,2]+.02),-dent(p),.010)
+smax_=lambda a,b,k:-smin(-a,-b,k)
+P('steel',plate,MD,(-.52,.72,-.52),(.58,1.52,.0),.0100,4200,fld=[(lambda p:np.abs(aout(p)+.026)-.007,to(DS),.010),(lambda p:dent(p)-.004,to(DS),.008)],ang=8)
+rv=[]
+for k in range(14):
+    a_=k/14*2*np.pi+.18;x_=AC[0]+.408*np.sign(np.cos(a_))*np.abs(np.cos(a_))**.72;y_=AC[1]+.325*np.sign(np.sin(a_))*np.abs(np.sin(a_))**.72
+    if min(np.hypot(x_-d[0],y_-d[1]) for d in DN)<.07:continue
+    q=onto(lambda p:TOR(p)-.052,[(x_,y_,-.30)])[0];rv.append(E_(tuple(q),(.017,.017,.017)))
+P('rivets',lambda p:np.min([f(p) for f in rv],0),LT,(-.50,.74,-.54),(.56,1.50,-.02),.0070,900,ang=12)
+def slug(c,n,r_):                            # a bullet squashed flat, petals and all
+    c,n=A(*c),A(*n);n/=np.linalg.norm(n);u=np.cross(A(0,1,0),n);u/=np.linalg.norm(u);v=np.cross(n,u)
+    def f(p):
+        q=p-c;x,y,h=q@u,q@v,q@n;a=np.arctan2(y,x);R_=r_*(1+.22*np.cos(5*a+1));rr=np.hypot(x,y);return np.minimum(np.maximum(rr-R_,np.abs(h-.25*rr)-.0055),np.maximum(rr-r_*.52,np.abs(h-.012)-.012))-.0015
+    return f
+SL=[slug(c-grad(TOR,c[None],.004)[0]*.004,grad(TOR,c[None],.004)[0],d[2]*.80) for c,d in zip(DP[:3],DN[:3])]
+P('slugs',lambda p:np.min([f(p) for f in SL],0),BZ,(-.46,.92,-.54),(.52,1.42,-.04),.0050,1500,ang=10)
 # ---- bag
 G('sp1')
 BC=A(.044,1.080,-.440);W=lambda p:(p-BC)
@@ -107,6 +154,8 @@ for k_ in range(12):                    # thread round the edge of the patch
         _st.append(cap(g[0],g[1],.0052,.0052))
 P('stitch',lambda p:np.min([f(p) for f in _st],0),PK,(-.28,.76,-.64),(.24,1.22,-.44),.0056,2200,ang=16)
 P('torn',lambda p:np.min([f(p) for f in FP],0),GN,(-.30,.78,-.70),(.22,1.22,-.46),.0050,5200,ang=9)
+HS=[slug(c+nn*-.012,nn,r0*.86) for c,nn,u,v,r0,_,_ in HO]
+P('caught',lambda p:np.min([f(p) for f in HS],0),BZ,(-.20,.88,-.64),(.18,1.16,-.42),.0045,900,ang=10)
 P('mouth',lambda p:np.maximum(np.maximum(lens(p),np.abs(bagf(p)-.002)-.012),p[:,2]+.34)-.002,MD,(-.30,1.14,-.62),(.40,1.40,-.33),.0085,1300,fld=[(lambda p:-.009-lens(p),to(IN),.010)],ang=8)
 P('teeth',lambda p:np.min([np.maximum(np.maximum(np.abs(W(p)[:,0]-x)-.0105,np.abs(zipc(p)-(.013 if k%2 else -.013))-.016),np.abs(bagf(p)-.011)-.013) for k,x in enumerate(np.linspace(-.212,.212,15))],0)-.002,LT,(-.28,1.14,-.62),(.36,1.40,-.33),.0065,900,ang=9)
 tb=lambda p:((p-A(-.335,1.300,-.455))@R3(2,-.95)@R3(1,.25))
@@ -116,7 +165,10 @@ G('head')
 hood=E_(hood_c,(.305,.236,.290))
 fc=A(0,1.752,-.155)
 smax_=lambda a,b,k:-smin(-a,-b,k)
-hollow=E_((0,1.762,-.300),(.255,.150,.150))
+hollow=E_((0,1.762,-.300),(.268,.172,.150))
+_im0=im
+def im(x,y,z=0):                       # from here on his face drawing is opened out round the eye
+    X,Y,Z_=_im0(x,y,z);k=np.clip((Y-1.600)/.06,0,1);return (X*(1+.10*k),1.752+(Y-1.752)*(1+.16*k),Z_)
 hd_=lambda p:smax_(hood(p)-.006*np.sin(p[:,0]*11+.6)*np.sin(p[:,2]*9+1),-hollow(p),.03)
 P('hood',hd_,BL,(-.36,1.44,-.36),(.36,2.02,.34),.0140,3200,fld=[(strokes([[tuple(v) for v in onto(hood,crv(q,10))] for q in([(0,1.965,-.05),(.006,1.93,.13),(-.004,1.84,.25),(.004,1.73,.285)],[(-.16,1.66,.24),(-.12,1.63,.255),(-.06,1.62,.265)],[(.17,1.68,.24),(.14,1.65,.25),(.08,1.63,.265)],[(.20,1.90,.06),(.23,1.87,.10),(.24,1.82,.13)])],.0060),lambda l:np.full_like(l,sd(BL)),.02)],ang=6)
 # the fur follows his swoops: two big curls meeting in a peak, round cheeks, and two long sweeps that run down into the zip
@@ -130,10 +182,10 @@ FR=[lobe(462,141,58,31,14),lobe(560,139,58,31,-14,.004),lobe(415,176,31,39,-8),l
     sweep([(402,205,0),(428,228,-.004),(460,243,-.020),(497,256,-.056)],[25,25,21,13]),sweep([(624,204,0),(600,227,-.004),(568,243,-.020),(533,256,-.056)],[25,25,21,13])]
 FURF=sm(.010,*FR)
 P('fur',lambda p:FURF(p)-.0045*np.sin(p[:,0]*46+p[:,1]*31)*np.sin(p[:,1]*52-p[:,2]*20),LV,(-.36,1.52,-.40),(.36,1.98,-.12),.0095,3400,fld=[(strokes([[tuple(v) for v in onto(FURF,[(im(x,y)[0],im(x,y)[1],-.36) for x,y in q])] for q in([(430,232),(455,234),(480,240)],[(418,216),(440,224),(460,229)],[(600,231),(575,234),(550,240)],[(610,215),(588,224),(568,229)],[(440,128),(455,134),(464,146)],[(585,126),(570,133),(562,145)])],.0045),lambda l:np.full_like(l,sd(LV)),.014)],ang=8)
-P('face',E_((0,1.758,-.170),(.250,.150,.100)),SK,(-.28,1.58,-.29),(.28,1.94,-.05),.0110,700,ang=9)
-EY=lambda g=0:E_((0,1.752,-.222),(.120+g,.080+g,.058+g))
-P('eyeball',EY(),WH,(-.14,1.65,-.30),(.14,1.85,-.15),.0075,900,fld=[(lambda p:np.hypot(p[:,0],p[:,1]-1.742)-.046+9*(p[:,2]>-.22),to(BR),.010),(lambda p:np.hypot(p[:,0],p[:,1]-1.742)-.022+9*(p[:,2]>-.22),to(IN),.008)],ang=8)
-P('under',lambda p:np.maximum(np.maximum(np.abs(EY(.004)(p))-.0070,p[:,1]-1.706-1.1*p[:,0]**2),p[:,2]+.19),SK,(-.15,1.64,-.31),(.15,1.80,-.17),.0068,360,ang=9)
+P('face',E_((0,1.758,-.170),(.258,.170,.100)),SK,(-.28,1.58,-.29),(.28,1.94,-.05),.0110,700,ang=9)
+EY=lambda g=0:E_((0,1.752,-.218),(.152+g,.110+g,.066+g))
+P('eyeball',EY(),WH,(-.18,1.62,-.31),(.18,1.89,-.13),.0075,1100,fld=[(lambda p:np.hypot(p[:,0],p[:,1]-1.740)-.066+9*(p[:,2]>-.22),to(BR),.010),(lambda p:np.hypot(p[:,0],p[:,1]-1.740)-.034+9*(p[:,2]>-.22),to(IN),.008),(lambda p:np.hypot(p[:,0]-.026,p[:,1]-1.768)-.013+9*(p[:,2]>-.22),to(WH),.006)],ang=8)
+P('under',lambda p:np.maximum(np.maximum(np.abs(EY(.004)(p))-.0070,p[:,1]-1.690-1.1*p[:,0]**2),p[:,2]+.18),SK,(-.18,1.61,-.32),(.18,1.80,-.15),.0068,360,ang=9)
 # the hood's two edges come together under the chin and are held by the slider
 for s_,n in((1,'lipR'),(-1,'lipL')):
     P(n,tube([(s_*.265,1.655,-.175),(s_*.190,1.600,-.258),(s_*.100,1.572,-.312),(s_*.036,1.566,-.340),(s_*.014,1.530,-.348)],[.028,.038,.036,.028,.020],30,.008),BL,(min(0,s_*.34)-.03,1.47,-.42),(max(0,s_*.34)+.03,1.72,-.12),.0095,900,fld=[(strokes([[(s_*.05,1.625,-.365),(s_*.10,1.622,-.352)],[(s_*.045,1.590,-.375),(s_*.10,1.585,-.355)]],.0045),lambda l:np.full_like(l,sd(BL)),.014)],ang=6)
@@ -143,8 +195,10 @@ def horn(b,t,r,bend=(0,0,0)):
     return f,(lambda p:np.min([np.abs((p-b)@ax-l*k-.010*np.sin(6*np.arctan2(p[:,2]-b[2],p[:,0]-b[0])))-.0055 for k in(.28,.52,.74)],0))
 for s,n in((1,'hornR'),(-1,'hornL')):
     f,ln=horn((s*.205,1.875,-.115),(s*(.300 if s>0 else .285),(2.000 if s>0 else 2.025),-.150),.050,(s*.006,.010,0));P(n,f,YL,(min(s*.12,s*.35),1.79,-.22),(max(s*.12,s*.35),2.08,-.03),.0065,420,fld=[(ln,lambda l:np.full_like(l,sd(YL)),.012)],ang=9)
+for k,(b,t_,r_) in enumerate([((0,1.950,.045),(0,2.085,.095),.052),((0,1.885,.185),(0,1.985,.285),.048),((0,1.770,.262),(0,1.815,.385),.042)]):   # spines down the back of the hood
+    f,ln=horn(b,t_,r_,(0,.012,0));lo,hi=np.minimum(b,t_)-A(.06,.06,.06),np.maximum(b,t_)+A(.06,.06,.06);P('spine%d'%k,f,YL,tuple(lo),tuple(hi),.0065,360,fld=[(ln,lambda l:np.full_like(l,sd(YL)),.012)],ang=9)
 G('lid')                               # hinged at the middle of the eye
-P('lid',lambda p:np.maximum(np.maximum(np.abs(EY(.008)(p))-.0075,1.752-p[:,1]),p[:,2]+.19),SK,(-.16,1.73,-.32),(.16,1.87,-.17),.0070,560,fld=[(lambda p:p[:,1]-1.7625,to(IN),.012)],ang=8)
+P('lid',lambda p:np.maximum(np.maximum(np.abs(EY(.008)(p))-.0075,1.752-p[:,1]),p[:,2]+.18),SK,(-.19,1.73,-.33),(.19,1.90,-.15),.0070,560,fld=[(lambda p:p[:,1]-1.7625,to(IN),.012)],ang=8)
 OF0=A(*ORG['pull']);G('pull')                              # hangs from the slider and swings
 zp=poly2([(-.044,-.022),(.044,-.022),(.090,-.172),(-.090,-.172)])
 P('pull',lambda p:(lambda q:np.minimum(np.maximum(np.maximum(zp(q[:,0],q[:,1]),-np.maximum(np.abs(q[:,0])-.038,np.abs(q[:,1]+.105)-.024)),np.abs(q[:,2]+.014)-.012)-.008,np.maximum(np.maximum(np.abs(np.maximum(np.abs(q[:,0])-.016,np.abs(q[:,1]+.006)-.018))-.009,np.abs(q[:,2]+.010)-.010),-9)-.003))(p-OF0),MD,(-.12,1.40,-.42),(.12,1.65,-.34),.0075,900,ang=9)
@@ -163,11 +217,17 @@ def arm(s,t):
     if s>0:
         for k,(b,t_,r) in enumerate([((-.030,.270,-.040),(-.085,.455,-.075),.060),((.085,.255,.060),(.110,.415,.090),.060),((.185,.205,-.060),(.275,.330,-.105),.045),((.030,.235,.155),(.030,.375,.235),.048),((.250,.110,.040),(.375,.175,.060),.044),((.165,.120,-.205),(.225,.185,-.310),.042),((.150,.090,.215),(.200,.140,.320),.040)]):
             f,ln=horn((x+b[0],SY+b[1],b[2]),(x+t_[0],SY+t_[1],t_[2]),r);lo,hi=np.minimum(b,t_)-A(.06,.06,.06),np.maximum(b,t_)+A(.06,.06,.06);P('spike%d'%k,f,YL,tuple(A(x,SY,0)+lo),tuple(A(x,SY,0)+hi),.0070,330,fld=[(ln,lambda l:np.full_like(l,sd(YL)),.012)],ang=9)
-    G('lo'+t);y1=SY-A1;fo=sm(.018,E_((x,y1,0),(.188,.160,.186)),E_((x+s*.006,y1-.215,.004),(.176,.180,.174)))
-    P('fore',fo,BL,(x-.23,y1-.43,-.23),(x+.23,y1+.20,.23),.0130,1900,fld=[(strokes([[tuple(v) for v in onto(fo,crv(q,8))] for q in([(x+.05,y1-.08,.18),(x+.02,y1-.11,.18),(x+.01,y1-.16,.18)],[(x-.07,y1-.12,-.17),(x-.03,y1-.11,-.18),(x+.02,y1-.12,-.18)])],.0085),lambda l:np.full_like(l,sd(BL)),.02)],ang=6)
+    if s>0:
+        fl=[];rs=np.random.RandomState(3)
+        for (b,n_,r0) in[((-.030,.272,-.040),7,.066),((.085,.262,.060),7,.066),((.185,.205,-.060),6,.050),((.030,.235,.155),6,.054)]:
+            c0=onto(sh,[(x+b[0],SY+b[1],b[2])])[0];nn=grad(sh,c0[None],.004)[0];nn/=np.linalg.norm(nn);u_=np.cross(nn,A(0,0,1));u_/=np.linalg.norm(u_);v_=np.cross(nn,u_)
+            for k in range(n_):a_=k/n_*6.283+rs.rand()*.5;q=c0+(u_*np.cos(a_)+v_*np.sin(a_))*r0*rs.uniform(.85,1.15)+nn*.012;q_r=rs.uniform(.026,.040);fl.append(E_(tuple(q),(q_r,q_r,q_r)))
+        P('fluff',sm(.010,*fl),LV,(x-.16,SY+.10,-.20),(x+.32,SY+.36,.28),.0085,1700,ang=9)
+    G('lo'+t);y1=SY-A1;fo=sm(.018,E_((x,y1,0),(.188,.160,.186)),E_((x+s*.006,y1-.212,.004),(.206,.190,.202)))
+    P('fore',fo,BL,(x-.25,y1-.45,-.25),(x+.25,y1+.20,.25),.0130,2000,fld=[(strokes([[tuple(v) for v in onto(fo,crv(q,8))] for q in([(x+.05,y1-.08,.18),(x+.02,y1-.11,.18),(x+.01,y1-.16,.18)],[(x-.07,y1-.12,-.17),(x-.03,y1-.11,-.18),(x+.02,y1-.12,-.18)])],.0085),lambda l:np.full_like(l,sd(BL)),.02)],ang=6)
     def cuff(p):
-        a=np.arctan2(p[:,2],p[:,0]-x);r=np.hypot(p[:,0]-x,p[:,2]);h=np.clip((p[:,1]-(y1-.475))/.165,0,1);R=.070+.098*h**1.4+.008*np.cos(12*a);top=y1-.310+(.024+.010*np.sin(3*a+s))*np.cos(12*a);return np.maximum(np.abs(r-R)-.014,np.maximum(p[:,1]-top,(y1-.475)-p[:,1]))-.003
-    P('cuff',cuff,SA,(x-.23,y1-.51,-.23),(x+.23,y1-.25,.23),.0095,2400,fld=[(lambda p:np.cos(6*np.arctan2(p[:,2],p[:,0]-x))*.012,to(PK),.014)],ang=10)
+        a=np.arctan2(p[:,2],p[:,0]-x);r=np.hypot(p[:,0]-x,p[:,2]);h=np.clip((p[:,1]-(y1-.475))/.165,0,1);R=.070+.116*h**1.3+.008*np.cos(12*a);top=y1-.310+(.024+.010*np.sin(3*a+s))*np.cos(12*a);return np.maximum(np.abs(r-R)-.014,np.maximum(p[:,1]-top,(y1-.475)-p[:,1]))-.003
+    P('cuff',cuff,SA,(x-.25,y1-.51,-.25),(x+.25,y1-.25,.25),.0095,2400,fld=[(lambda p:np.cos(6*np.arctan2(p[:,2],p[:,0]-x))*.012,to(PK),.014)],ang=10)
     P('wrist',tube([(x,y1-.36,0),(x,y1-.48,0)],[.056,.052],8,.004),SK,(x-.09,y1-.56,-.09),(x+.09,y1-.28,.09),.0100,260,ang=11)
 arm(1,'R');arm(-1,'L')
 # ---- hands, closed round a grip that runs through the joint. Right wraps a handle, left cradles from below
@@ -226,6 +286,27 @@ def limp(p):
     q=p/BK;a=np.arctan2(q[:,2],q[:,0]);r=np.linalg.norm(q,axis=1);top=-46+15*np.cos(3*a+.6)+11*np.cos(7*a);R=95+5*np.cos(9*a)
     return np.maximum(np.abs(r-R)-5,q[:,1]-top)*BK
 P('limp',limp,FM,(-.05,-.05,-.05),(.05,.01,.05),.0032,700,ang=12)
+# ---- BAIT: a wind-up toy brain on tin feet
+G('brain')
+BNc=A(0,.215,0)
+def lobes(p):
+    q=p-BNc;x=np.abs(q[:,0]);a=np.stack([x-.050,q[:,1],q[:,2]],1);r_=np.linalg.norm(a/A(.112,.118,.172),axis=1);return (r_-1)*.105
+GVR=[]                                      # grooves: long wiggles round each half, with a few short branches
+def onb(s_,th,ph):th,ph=np.radians(th),np.radians(ph);return tuple(BNc+A(s_*(.050+.112*np.cos(ph)*np.cos(th)),.118*np.sin(ph),.172*np.cos(ph)*np.sin(th)))
+for s_ in(1,-1):
+    o_=0 if s_>0 else 1.3
+    for p0,am,w_,t0,t1 in((-20,9,6.0,-112,112),(9,11,5.6,-114,22),(12,11,5.6,40,114),(37,11,5.2,-116,-8),(35,11,5.2,8,116),(63,9,4.4,-120,120)):
+        GVR.append([onb(s_,t,p0+am*np.sin(np.radians(t)*w_+o_+p0)) for t in np.linspace(t0,t1,40)])
+    for a,b in(((-40,20),(-48,36)),((20,-8),(12,8)),((58,36),(66,20)),((0,50),(8,62)),((-62,-8),(-56,4))):GVR.append([onb(s_,a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u) for u in np.linspace(0,1,8)])
+gd=strokes(GVR,0.)
+brn=lambda p:np.maximum(smax_(lobes(p),.0135-gd(p),.008),-(np.abs(p[:,0])-.006+9*(p[:,1]<.19)))
+P('lobes',brn,BN,(-.20,.07,-.21),(.20,.36,.21),.0050,7000,fld=[(lambda p:np.minimum(gd(p)-.0150,np.abs(p[:,0])-.010+9*(p[:,1]<.19)),lambda l:np.full_like(l,sd(BN)),.009)],ang=6)
+P('stem',E_((0,.115,.090),(.045,.055,.055)),BN,(-.06,.05,.02),(.06,.18,.16),.0070,260,ang=10)
+P('plate',lambda p:np.maximum(np.hypot(p[:,0]/1.05,p[:,2]/1.25)-.088,np.abs(p[:,1]-.088)-.014)-.004,BZ,(-.12,.06,-.14),(.12,.12,.14),.0065,520,ang=10)
+G('bkey')                                   # turns about z
+P('key',mn(tube([(0,0,-.03),(0,0,.105)],[.013,.013],8,.002),*[lambda p,s_=s_:np.hypot(np.hypot((p[:,0]-s_*.052)/1.0,p[:,1]/.86)-.036,p[:,2]-.110)-.0135 for s_ in(1,-1)]),BZ,(-.12,-.06,-.04),(.12,.06,.14),.0055,900,ang=10)
+G('bfoot')
+P('foot',lambda p:np.maximum(smin(E_((0,.026,-.026),(.040,.036,.066))(p),tube([(0,.03,.0),(0,.085,.0)],[.017,.015],6,.002)(p),.012),.002-p[:,1]),OR,(-.06,-.01,-.11),(.06,.10,.06),.0060,520,ang=10)
 # ---- HEALTH PACK: a little copy of his belly pouch, with the same grin, stitches and cross
 G('pack')
 def pk(p):
@@ -253,5 +334,5 @@ for s,t in((1,'R'),(-1,'L')):
     P('sole',lambda p,x=x:np.maximum(so(p[:,0]-x,p[:,2]),np.abs(p[:,1]-.000)-.012)-.007,OR,(x-.09,-.03,-.26),(x+.09,.03,.15),.0085,600,ang=9)
     P('foot',sm(.016,E_((x,.058,.045),(.046,.052,.058)),E_((x,.042,-.060),(.050,.034,.105)),*[E_((x+dx,.032,-.165+abs(dx-s*.012)*.55),(.0155,.017,.028)) for dx in(-.040,-.013,.013,.040)]),SK,(x-.08,-.0,-.24),(x+.08,.13,.13),.0085,1300,ang=9)
     P('thong',mn(tube([(x-.056,.030,-.040),(x-.036,.078,-.080),(x-.004,.070,-.125),(x-.002,.030,-.150)],[.011]*4,20,.003),tube([(x+.056,.030,-.040),(x+.036,.078,-.080),(x+.004,.070,-.125),(x-.002,.030,-.150)],[.011]*4,20,.003)),LV,(x-.09,.0,-.19),(x+.09,.12,.0),.0070,420,ang=10)
-NAME='tk';HIM=(LV,YL,BZ);SMO={}
+NAME='tk';HIM=(LV,YL,BZ,BN);SMO={}
 exec(open('/home/claude/bl/wtail.py').read())
