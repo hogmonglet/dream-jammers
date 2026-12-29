@@ -1,0 +1,126 @@
+// ================= TENDRIL RIG: no legs, no elbows. Everything soft is a curve that is solved every frame =================
+const HY=.415,TRG={step:.25,swing:.40,surge:.75,grav:11,wave:1.42,armWave:1.12,sub:2};
+// a tube whose rings follow a list of points; colours are fixed per strip so the drawn shadow shapes stay crisp
+function rigTube(par,mat,part,R,S,rad,pal,ridge){const F=(R-1)*S*2+S,id=new Uint16Array(F*3),C=new Float32Array(F*9),c=new THREE.Color();let f=0;
+ const put=(a,b,d,col)=>{id[f*3]=a;id[f*3+1]=b;id[f*3+2]=d;c.setHex(col);for(let j=0;j<3;j++){C[f*9+j*3]=c.r*2;C[f*9+j*3+1]=c.g*2;C[f*9+j*3+2]=c.b*2}f++};
+ for(let i=0;i<R-1;i++)for(let k=0;k<S;k++){const a=i*S+k,b=i*S+(k+1)%S,col=pal(k/S,i/(R-1),k,i);put(a,b,a+S,col);put(b,b+S,a+S,col)}
+ for(let k=0;k<S;k++)put((R-1)*S,(R-1)*S+k,(R-1)*S+(k+1)%S,pal(k/S,1,k,R-1));
+ const g=new THREE.BufferGeometry(),pos=new THREE.BufferAttribute(new Float32Array(F*9),3);pos.setUsage(THREE.DynamicDrawUsage);g.setAttribute('position',pos);g.setAttribute('normal',new THREE.BufferAttribute(new Float32Array(F*9),3));g.setAttribute('color',new THREE.BufferAttribute(C,3));g.boundingSphere=new THREE.Sphere(new THREE.Vector3(),1);
+ const m=new THREE.Mesh(g,mat);m.userData.part=part;m.userData.key='bl';m.userData.tube=true;par.add(m);
+ const ring=new Float32Array(R*S*3),cs=[];for(let k=0;k<S;k++)cs.push([Math.cos(k/S*6.2832),Math.sin(k/S*6.2832)]);
+ // P: world points [x,y,z...] (n of them), ref: world vector the strips are lined up to, bulge(u): muscle wave
+ const v=new THREE.Vector3(),inv=new THREE.Matrix4(),rf=new THREE.Vector3(),L=new Float32Array(R*3);
+ function write(P,n,ref,bulge,i0=0){par.updateWorldMatrix(true,false);inv.copy(par.matrixWorld).invert();rf.copy(ref).transformDirection(inv);let cx=0,cy=0,cz=0;
+  for(let i=0;i<R;i++){const x=i0+i/(R-1)*(n-1-i0),a=Math.min(n-2,Math.floor(x)),w=x-a;v.set(P[a*3]+(P[a*3+3]-P[a*3])*w,P[a*3+1]+(P[a*3+4]-P[a*3+1])*w,P[a*3+2]+(P[a*3+5]-P[a*3+2])*w).applyMatrix4(inv);L[i*3]=v.x;L[i*3+1]=v.y;L[i*3+2]=v.z;cx+=v.x;cy+=v.y;cz+=v.z}
+  cx/=R;cy/=R;cz/=R;let br=0;
+  for(let i=0;i<R;i++){const p=Math.max(0,i-1)*3,q=Math.min(R-1,i+1)*3;let tx=L[q]-L[p],ty=L[q+1]-L[p+1],tz=L[q+2]-L[p+2],l=Math.hypot(tx,ty,tz)||1;tx/=l;ty/=l;tz/=l;
+   let d=rf.x*tx+rf.y*ty+rf.z*tz,bx=rf.x-tx*d,by=rf.y-ty*d,bz=rf.z-tz*d;l=Math.hypot(bx,by,bz);if(l<.05){bx=1-tx*tx;by=-tx*ty;bz=-tx*tz;l=Math.hypot(bx,by,bz)||1}bx/=l;by/=l;bz/=l;
+   const nx=ty*bz-tz*by,ny=tz*bx-tx*bz,nz=tx*by-ty*bx,u=i/(R-1),r=rad(u)*(bulge?bulge(u):1);
+   for(let k=0;k<S;k++){const e=ridge?1+ridge*Math.sin(k*2.4+u*9):1,X=cs[k][0]*r*e,Y=cs[k][1]*r*e,o=(i*S+k)*3;ring[o]=L[i*3]+bx*X+nx*Y;ring[o+1]=L[i*3+1]+by*X+ny*Y;ring[o+2]=L[i*3+2]+bz*X+nz*Y}
+   br=Math.max(br,Math.hypot(L[i*3]-cx,L[i*3+1]-cy,L[i*3+2]-cz)+r*1.2)}
+  const A=pos.array;for(let i=0;i<id.length;i++){const o=id[i]*3;A[i*3]=ring[o];A[i*3+1]=ring[o+1];A[i*3+2]=ring[o+2]}pos.needsUpdate=true;g.boundingBox=null;g.boundingSphere.center.set(cx,cy,cz);g.boundingSphere.radius=br}
+ return{m,write,par}}
+// verlet rope in world space. pins are given every step; everything between them only knows gravity
+function rigRope(n,len){const p=new Float32Array(n*3),q=new Float32Array(n*3);let init=false;
+ return{p,n,len,seed(P){p.set(P);q.set(P);init=true},on:()=>init,reset(){init=false},step(dt,A,B,col,g){const sl=len/(n-1);
+  if(init&&Math.hypot(p[0]-A.x,p[1]-A.y,p[2]-A.z)>1.2)init=false;
+  if(!init){for(let i=0;i<n;i++){const u=i/(n-1),e=B||A;p[i*3]=q[i*3]=A.x+(e.x-A.x)*u;p[i*3+1]=q[i*3+1]=A.y+(e.y-A.y)*u-(B?Math.sin(u*3.1416)*len*.38:u*len);p[i*3+2]=q[i*3+2]=A.z+(e.z-A.z)*u+.002*i}init=true}
+  const S=TRG.sub,h=Math.min(dt,1/24)/S,dm=Math.pow(.32,h);
+  for(let s=0;s<S;s++){for(let i=0;i<n*3;i+=3){for(let k=0;k<3;k++){const x=p[i+k],v=(x-q[i+k])*dm;q[i+k]=x;p[i+k]=x+v-(k===1?g*h*h:0)}}
+   for(let it=0;it<7;it++){p[0]=A.x;p[1]=A.y;p[2]=A.z;if(B){p[n*3-3]=B.x;p[n*3-2]=B.y;p[n*3-1]=B.z}
+    for(let i=0;i<n-1;i++){const a=i*3,b=a+3,dx=p[b]-p[a],dy=p[b+1]-p[a+1],dz=p[b+2]-p[a+2],d=Math.hypot(dx,dy,dz)||1e-6,e=(d-sl)/d,wa=i===0?0:B&&i===n-2?1:.5,wb=i===0?(B&&n===2?0:1):B&&i===n-2?0:.5;p[a]+=dx*e*wa;p[a+1]+=dy*e*wa;p[a+2]+=dz*e*wa;p[b]-=dx*e*wb;p[b+1]-=dy*e*wb;p[b+2]-=dz*e*wb}}
+   if(col)for(let i=3;i<n*3;i+=3)col(p,i,q)}}}}
+function tendrilRig(c){const{group,root,hips,torso,head,upperArmL,upperArmR,forearmHandL,forearmHandR,legL,legR,M}=c,V=THREE.Vector3,TAU=6.28318;
+ const mat=p=>{const m=M('half',p);m.vertexColors=true;return m},gone=g=>!!g.userData.detached,sm=x=>{x=clamp(x,0,1);return x*x*(3-2*x)};
+ const BK=[0x8f6b50,0x5a3a3a,0xaf8f6a],GR=[0x7f9150,0x5b6a3c,0xaf9a62],LT=[0xa8c957,0x7f9a42];
+ const barkPal=(a,u,k,i)=>{const s=Math.sin(a*TAU);return s>.45?BK[1]:((k*2+Math.floor(i/11))%7===1?BK[1]:(k*2+Math.floor((i+5)/12))%7===4&&s<.1?BK[2]:BK[0])};
+ const vinePal=(a,u,k,i)=>{const s=Math.cos(a*TAU);return s<-.4?GR[1]:(k===1&&i%26<17)?GR[2]:GR[0]};
+ // ---- six root tentacles: long pair at the sides (the sketch), a pair in front, a pair behind
+ const NR=26,TN=[[-1,.50,.56,1.02],[1,.50,.56,1.02],[-1,1.45,.70,1.24],[1,1.45,.70,1.24],[-1,2.50,.62,1.10],[1,2.50,.62,1.10]].map(([sd,ang,R,L],i)=>{const leg=sd<0?legL:legR,rad=u=>(.098-.034*sm(u*3.0))*(1-Math.pow(u,1.25)*.965),t=rigTube(leg,mat(leg.name),leg.name,27,7,rad,barkPal,.12);
+  return{i,sd,a:sd*ang,R,L,leg,t,tip:new V(),from:new V(),to:new V(),sw:-1,st:Math.random(),land:0,ph:Math.random()*TAU,P:new Float32Array(NR*3),rope:null,ready:false}});
+ // ---- arms: the sketch's curve, stored as headings along its length so it can bend anywhere
+ const px=[[400,688],[380,770],[352,850],[318,922],[262,950],[205,938],[172,895],[190,846],[240,828],[280,808],[262,778],[205,752],[168,705],[164,645],[196,598],[250,588],[306,606],[330,655],[312,700],[262,722],[216,708],[200,668],[222,638],[258,640],[276,664],[262,686],[246,676]].map(([x,y])=>[(509-x)*.00169,(1335-y)*.00169-.848]);
+ const cv=new THREE.CatmullRomCurve3(px.map(([x,y])=>new V(x,y,0))),N=58,sp=cv.getSpacedPoints(N-1),AL=cv.getLength(),ds=AL/(N-1),TH=[];for(let i=0;i<N-1;i++){let a=Math.atan2(sp[i+1].y-sp[i].y,sp[i+1].x-sp[i].x);if(i)while(a-TH[i-1]>Math.PI)a-=TAU;if(i)while(a-TH[i-1]<-Math.PI)a+=TAU;TH.push(a)}
+ const near=(x,y)=>{let b=0,d=9;const X=(509-x)*.00169,Y=(1335-y)*.00169-.848;for(let i=0;i<N*.5;i++){const e=Math.hypot(sp[i].x-X,sp[i].y-Y);if(e<d){d=e;b=i}}return b},EL=near(345,868),I2=near(246,944),I3=near(178,908),SPI=near(280,808)+1,HN=new V();
+ const leafG=(()=>{const P=[],C=[],col=new THREE.Color();const w=u=>Math.sin(Math.PI*Math.pow(u,.8))*.24,z=u=>-.16*Math.sin(u*2.6);for(let i=0;i<6;i++){const a=i/6,b=(i+1)/6;for(const s of[-1,1]){const q=[[0,-a,z(a)],[s*w(a),-a,z(a)-w(a)*.35],[0,-b,z(b)],[s*w(b),-b,z(b)-w(b)*.35]];for(const k of[0,1,2,1,3,2]){P.push(...q[k]);col.setHex(s>0?LT[0]:LT[1]);C.push(col.r*2,col.g*2,col.b*2)}}}const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('color',new THREE.Float32BufferAttribute(C,3));g.computeVertexNormals();g.computeBoundingSphere();return g})();
+ const leaf=(par,part,s)=>{const m=new THREE.Mesh(leafG,mat(part));m.scale.setScalar(s);m.userData.tube=true;m.userData.part=part;m.userData.key='bl';par.add(m);return m};
+ const AM=[[-1,upperArmL,forearmHandL],[1,upperArmR,forearmHandR]].map(([sd,u,f])=>{const ar=x=>(.050-.013*sm(x*7))*(1-Math.pow(x,2.3)*.87);
+  return{sd,u,f,P:new Float32Array(N*3),T:new Float32Array(N*3),ph:sd>0?2.1:0,on:false,rch:0,coil:0,lift:0,tu:rigTube(u,mat(u.name),u.name,9,7,x=>ar(x*EL/(N-1)),vinePal,.05),tf:rigTube(f,mat(f.name),f.name,58,7,x=>ar((EL+x*(N-1-EL))/(N-1)),vinePal,.05),
+   // the loose vines: only their ends are tied to the arm
+   v:[[EL,I2,.80,13,.0150,.115],[I2,I3,.40,9,.0135,.062]].map(([a,b,len,n,r,lf])=>({a,b,len,r:null,n,t:rigTube(f,mat(f.name),f.name,n*2-1,5,()=>r,(q,w,k)=>Math.sin(q*TAU)<-.3?LT[1]:LT[0]),lf:leaf(f,f.name,lf),lr:null,ll:lf})),
+   lv:[[near(280,808)+9,.075,-1],[near(280,808)+17,.055,1]].map(([i,s,k])=>({i:Math.min(N-9,i),k,m:leaf(f,f.name,s)})),limp:null}});
+ const _a=new V(),_b=new V(),_c=new V(),_d=new V(),_n=new V(),_o=new V(),_r=new V(),fwd=new V(),rgt=new V(),pos=new V(),last=new V(),vel=new V(),q1=new THREE.Quaternion(),mI=new THREE.Matrix4(),DN=new V(0,-1,0);let first=true,T=Math.random()*9,bp=Math.random()*6,kick=0,avg=.6,acc=0;
+ const rig={surge:1,grab:null,tent:TN,arms:AM,spd:0,mode:'normal',planted:0};
+ // orient a leaf in the world: hangs from p toward dir
+ function setLeaf(m,p,dir){const par=m.parent;par.updateWorldMatrix(true,false);mI.copy(par.matrixWorld).invert();m.position.copy(p).applyMatrix4(mI);par.getWorldQuaternion(q1).invert();_d.copy(dir).normalize();m.quaternion.setFromUnitVectors(DN,_d).premultiply(q1)}
+ const bodyCol=(p,i,q)=>{const SC=group.scale.x,dx=p[i]-pos.x,dz=p[i+2]-pos.z,d=Math.hypot(dx,dz)||1e-4,y=(p[i+1]-group.position.y)/SC,R=SC*(y>.55&&y<1.05?.315:y>.3?.22:.12);if(d<R&&y<1.2){const k=R/d;p[i]=pos.x+dx*k;p[i+2]=pos.z+dz*k}const fl=group.position.y+.018;if(p[i+1]<fl){p[i+1]=fl;q[i]+=(p[i]-q[i])*.5;q[i+2]+=(p[i+2]-q[i+2])*.5}};
+ // ---- the body: called before recoil is layered on. A slow snake sway, each joint trailing the one below
+ rig.pose=function(dt,x){rig.mode=x.mode;const sk=group.userData.skirt;if(sk)sk.position.y=x.mode==='crawl'?.36:.085;const sp_=rig.spd,at=x.atk;bp+=dt*(1.25+sp_*2.1);kick*=Math.exp(-dt*3.6);
+  const w=.55+.45*Math.min(1,sp_*1.6),pull=kick;let tw=0,tl=0;
+  if(at){const u=at.t,A=x.ATK;tw=u<A.wind?.45*sm(u/A.wind):u<A.wind+A.swipe?.45-1.0*sm((u-A.wind)/A.swipe):-.55*(1-sm((u-A.wind-A.swipe)/A.follow));tw*=at.side||1;tl=u<A.wind?-.16*sm(u/A.wind):.22*(1-sm((u-A.wind-A.swipe)/A.follow))}
+  if(x.mode==='crawl'){hips.position.set(0,.17,0);torso.rotation.set(1.12,.12*Math.sin(bp*1.4),.10*Math.sin(bp));head.rotation.set(-.8,0,.1*Math.sin(bp-1));return}
+  const one=x.mode==='hop'?(gone(legL)?-1:1):0;
+  hips.position.set(.062*w*Math.sin(bp),HY+.020*Math.sin(bp*2+.6)-.032*pull,-.035*pull);hips.rotation.set(0,.12*w*Math.sin(bp-.3),.055*w*Math.sin(bp-.2)+one*.12);
+  torso.rotation.set(.05+.06*sp_+.13*pull+tl,.13*w*Math.sin(bp-.9)+tw,-.135*w*Math.sin(bp-.75)-one*.05);
+  head.rotation.set(.03-.10*pull-tl*.5,-.10*Math.sin(bp-1.5)-tw*.45,.120*w*Math.sin(bp-1.55))};
+ function tentacle(f,dt,sp_){const SC=group.scale.x,gy=group.position.y;hips.updateWorldMatrix(true,false);
+  _a.set(Math.sin(f.a)*.084,.015,Math.cos(f.a)*.076).applyMatrix4(hips.matrixWorld);                             // root of the tentacle, inside the trunk
+  const ca=Math.cos(group.rotation.y),sa=Math.sin(group.rotation.y),lx=Math.sin(f.a)*f.R*SC,lz=Math.cos(f.a)*f.R*SC;
+  _o.set(pos.x+lx*ca+lz*sa,gy,pos.z-lx*sa+lz*ca);                                                               // where the tip wants to rest
+  if(!f.ready||f.tip.distanceTo(_o)>1.6*SC){f.tip.copy(_o);f.ready=true;f.sw=-1}
+  f.st+=dt;f.land=Math.max(0,f.land-dt*2.2);const thr=TRG.step*SC;
+  if(f.sw<0){_b.copy(f.tip).sub(_o);_b.y=0;const dev=_b.length();if(dev>thr*(sp_>.05?1:1.15)){let n=0,ad=false;for(const o of TN)if(o!==f&&o.sw>=0&&!gone(o.leg)){n++;if(o.sd===f.sd)ad=true}if((n<2&&!ad)||dev>thr*2){f.sw=0;f.from.copy(f.tip)}}}
+  let lift=0;if(f.sw>=0){f.sw+=dt/(TRG.swing/(1+.7*sp_));_b.copy(vel);_b.y=0;const vl=_b.length();if(vl>.03)_b.multiplyScalar(thr*.92/vl);else _b.set(0,0,0);f.to.copy(_o).add(_b);const e=sm(f.sw);f.tip.lerpVectors(f.from,f.to,e);lift=Math.sin(Math.PI*Math.min(1,f.sw));_c.set(f.tip.x-pos.x,0,f.tip.z-pos.z).normalize();f.tip.addScaledVector(_c,lift*.06*SC);
+   if(f.sw>=1){f.sw=-1;f.tip.copy(f.to);f.st=0;f.land=1;if(sp_>.05){kick=Math.min(1,kick+TRG.surge)}}}
+  // the curve: out of the trunk, down, then along the ground. Whatever length is left over folds into a travelling S
+  const cl0=.27,Lw=f.L*SC,dx=f.tip.x-_a.x,dz=f.tip.z-_a.z,d=Math.hypot(dx,dz)||1e-3,ux=dx/d,uz=dz/d,h=_a.y-gy,span=Math.hypot(d,h*.7)+cl0*SC*.25,slack=Math.max(0,Lw-span),taut=f.land,amp=Math.min(.165*SC,Math.sqrt(slack*d)/(Math.PI*1.3)*.95)*TRG.wave*(1-.55*taut)+.014*SC,n=NR,swg=f.sw>=0;
+  const cu=swg?1-.75*sm(f.sw*1.3-.3):sp_>.05?-.25-.75*Math.min(1,f.st*4):.55+.45*Math.sin(T*1.3+f.ph);          // tip: curled back in the air, hooked while gripping, idly curling at rest
+  const nc=8,nm=n-nc,cl=.034*SC*(f.L/1.1);f.cu=f.cu===undefined?cu:f.cu+(cu-f.cu)*Math.min(1,dt*9);
+  for(let i=0;i<nm;i++){const u=i/(nm-1),r=.056*SC*(1-u*.72),w=sm((u-.10)/.25)*(1-sm((u-.72)/.28)),pw=TAU*1.45*u-T*(2.6+sp_*3.6)+f.ph,s=Math.sin(pw)*amp*w,k=u*(.62+.38*u)*.25+u*.75,o=i*3;
+   f.P[o]=_a.x+dx*k-uz*s;f.P[o+2]=_a.z+dz*k+ux*s;f.P[o+1]=Math.max(gy+r*.8,gy+r+h*Math.pow(1-sm(u/.33),1.15)+lift*.17*SC*Math.pow(u,1.4)+(.012+.038*(1-taut))*SC*w*Math.max(0,Math.sin(pw+.9)))}
+  {let o=(nm-1)*3,hx=f.P[o]-f.P[o-6],hz=f.P[o+2]-f.P[o-4],l=Math.hypot(hx,hz)||1,yaw=Math.atan2(hz/l,hx/l),pit=0,X=f.P[o],Y=f.P[o+1],Z=f.P[o+2];const up=Math.max(0,f.cu),hk=Math.max(0,-f.cu);
+   for(let i=0;i<nc;i++){const c=(i+1)/nc;pit+=up*(.22+.42*c);yaw+=hk*f.sd*(.20+.34*c)+.05*Math.sin(T*2.2+f.ph+i*.6);const st_=cl*(1-.28*c);X+=Math.cos(yaw)*Math.cos(pit)*st_;Z+=Math.sin(yaw)*Math.cos(pit)*st_;Y=Math.max(gy+.012*SC,Y+Math.sin(pit)*st_);o=(nm+i)*3;f.P[o]=X;f.P[o+1]=Y;f.P[o+2]=Z}}
+  _r.set(-uz,0,ux);const st=f.st;f.t.write(f.P,NR,_r,swg?null:u=>1+.24*Math.exp(-Math.pow((u-(1-st*2.1))/.13,2))*(sp_>.05?1:0))}
+ function arm(A,dt,x){const SC=group.scale.x,sd=A.sd,at=x.atk&&(x.atk.side===0||x.atk.side===sd)?x.atk:null,K=x.ATK;torso.updateWorldMatrix(true,false);
+  let R=x.walk?.10+.26*Math.max(0,Math.sin(T*.55+A.ph*1.4)):0,cl=0,up=0,fast=1;
+  if(at){const u=at.t;if(u<K.wind){const e=sm(u/K.wind);R=.15;up=1.0*e;cl=.35*e}else if(u<K.wind+K.swipe){R=1.05;up=0;cl=-.9;fast=5}else{const e=sm((u-K.wind-K.swipe)/K.follow);R=1.05*(1-e)+.2*e;cl=-.9*(1-e)}}
+  if(rig.grab&&!at){R=.95;cl=-.75;fast=2.2}
+  const kk=1-Math.exp(-dt*4.2*fast);A.rch+=(R-A.rch)*kk;A.lift+=(up-A.lift)*kk;A.coil+=(cl-A.coil)*kk;
+  const r=A.rch,yaw=.22+1.22*r,wv=TRG.armWave,coil=1+.20*Math.sin(T*.9+A.ph)+.09*Math.sin(T*2.1+A.ph*2)+A.coil;let X=.172,Y=.235,Z=.035;
+  if(!A.th){A.th=new Float32Array(N);A.ya=new Float32Array(N)}
+  const P=A.P,sl=ds*SC,gyw=group.rotation.y;head.getWorldPosition(HN);_a.set(sd*X,Y,Z).applyMatrix4(torso.matrixWorld);P[0]=_a.x;P[1]=_a.y;P[2]=_a.z;
+  if(A.gy===undefined)A.gy=gyw;let dg=gyw-A.gy;dg=Math.atan2(Math.sin(dg),Math.cos(dg));A.gy=gyw;
+  for(let i=0;i<N-1;i++){const u=i/(N-1);
+   let th=i>SPI?TH[SPI]+(TH[i]-TH[SPI])*Math.max(.12,coil):TH[i];
+   const tr=-1.05+1.25*sm(u*3.4)-.25*sm((u-.5)*2)+(i>N*.72?(TH[i]-TH[Math.floor(N*.72)])*.42*Math.max(.2,coil):0);th+=(tr-th)*sm(r*1.05);     // reaching: the S opens out toward the player
+   th+=A.lift*1.15*sm(u*3);
+   const a=(.07+.34*Math.pow(u,.7))*(1-.35*sm((u-.6)*3)*(1-r))*wv;th+=a*Math.sin(TAU*1.55*u-T*(2.3+rig.spd*1.1)+A.ph)+.45*a*Math.sin(TAU*2.7*u-T*3.5+A.ph*1.9);   // two waves running down to the tip, never in step
+   const ya=yaw+(.10+.38*u)*wv*Math.sin(TAU*1.1*u-T*1.75+A.ph*1.3)*(1-.5*r)+.35*sm((u-.5)*2)*(1-r),k=A.on?1-Math.exp(-dt*(26-19*Math.sqrt(u))*(fast>1?1.6:1)):1;
+   A.th[i]+=(th-A.th[i])*k;A.ya[i]+=sd*dg*(.25+.75*u);A.ya[i]+=(ya-A.ya[i])*k;                                  // turning: the far end keeps pointing where it was
+   const o=i*3,ch=Math.cos(A.th[i]),lx=sd*ch*Math.cos(A.ya[i]),lz=ch*Math.sin(A.ya[i]),cg=Math.cos(gyw),sg=Math.sin(gyw);
+   let x=P[o]+(lx*cg+lz*sg)*sl,y=P[o+1]+Math.sin(A.th[i])*sl,z=P[o+2]+(lz*cg-lx*sg)*sl;
+   if(i>8){const yy=(y-group.position.y)/SC,cx=yy>1.0?HN.x:pos.x,cz=yy>1.0?HN.z:pos.z,Rr=SC*(yy>1.0?(yy<1.85?.345:0):yy>.45?.30:.2),ax=x-cx,az=z-cz,q=Math.hypot(ax,az)||1e-4;if(q<Rr){x=cx+ax*Rr/q;z=cz+az*Rr/q;const ex=x-P[o],ey=y-P[o+1],ez=z-P[o+2],l=Math.hypot(ex,ey,ez)||1e-5;x=P[o]+ex/l*sl;y=P[o+1]+ey/l*sl;z=P[o+2]+ez/l*sl}}
+   P[o+3]=x;P[o+4]=Math.max(y,group.position.y+.03);P[o+5]=z}
+  A.on=true;
+  _r.set(Math.sin(yaw)*-sd,0,Math.cos(yaw)).transformDirection(torso.matrixWorld);dress(A,dt)}
+ // skin the arm, hang the vines off it, pin the leaves on
+ function dress(A,dt){const P=A.P,SC=group.scale.x;if(!gone(A.u))A.tu.write(P,EL+1,_r,null);if(gone(A.f)||gone(A.u))return;_n.copy(_r);A.tf.write(P,N,_n,null,EL);
+  for(const v of A.v){if(!v.r){v.r=rigRope(v.n,v.len*SC);v.lr=rigRope(3,v.ll*1.15*SC)}_a.set(P[v.a*3],P[v.a*3+1],P[v.a*3+2]);_b.set(P[v.b*3],P[v.b*3+1],P[v.b*3+2]);_c.copy(_b).sub(_a);const cd=_c.length(),mx=v.len*SC*.97;if(cd>mx)_b.copy(_a).addScaledVector(_c,mx/cd);v.r.step(dt,_a,_b,bodyCol,TRG.grav);
+   const q=v.r.p;_c.set(q[v.n*3-3]-q[0],0,q[v.n*3-1]-q[2]);_o.set(-_c.z,0,_c.x);if(_o.lengthSq()<1e-5)_o.set(0,0,1);v.t.write(q,v.n,_o.normalize(),null);
+   let lo=1;for(let i=1;i<v.n-1;i++)if(q[i*3+1]<q[lo*3+1])lo=i;v.lo=v.lo===undefined?lo:v.lo+(lo-v.lo)*Math.min(1,dt*5);const f0=Math.floor(v.lo),w=v.lo-f0,o=f0*3;_a.set(q[o]+(q[o+3]-q[o])*w,q[o+1]+(q[o+4]-q[o+1])*w,q[o+2]+(q[o+5]-q[o+2])*w);v.lr.step(dt,_a,null,bodyCol,TRG.grav*.8);const z=v.lr.p;setLeaf(v.lf,_a,_b.set(z[6]-z[0]+.0001,z[7]-z[1],z[8]-z[2]))}
+  for(const l of A.lv){const o=l.i*3;_a.set(P[o],P[o+1],P[o+2]);_b.set(P[o+3]-P[o-3],P[o+4]-P[o-2],P[o+5]-P[o-1]).normalize();_c.crossVectors(_b,_n).multiplyScalar(l.k).addScaledVector(_b,.35);_c.y-=.25;setLeaf(l.m,_a,_c)}}
+ rig.step=function(dt,x){group.updateMatrixWorld(true);pos.copy(group.position);fwd.set(Math.sin(group.rotation.y),0,Math.cos(group.rotation.y));T+=dt;
+  const SC=group.scale.x,want=x.walk?Math.max(0,x.speed):0;if(first){last.copy(pos);first=false}_a.copy(pos).sub(last);_a.y=0;last.copy(pos);const mv=_a.length(),ex=want*dt;
+  if(dt>0){if(ex>1e-5&&mv<ex*.2){for(const f of TN)f.tip.addScaledVector(fwd,-ex);_b.copy(fwd).multiplyScalar(want)}else if(mv<1)_b.copy(_a).multiplyScalar(1/dt);else _b.set(0,0,0);vel.lerp(_b,Math.min(1,dt*8))}   // on a turntable the ground slides instead
+  rig.spd+=((x.mode==='crawl'?0:vel.length()/SC)-rig.spd)*Math.min(1,dt*6);const sp_=Math.min(1.6,rig.spd);
+  root.position.y=0;group.updateMatrixWorld(true);
+  const raw=.50+1.0*kick;avg+=(raw-avg)*Math.min(1,dt*.8);rig.surge=clamp(raw/Math.max(.3,avg),.45,1.9);
+  rig.planted=0;for(const f of TN){if(gone(f.leg))continue;tentacle(f,dt,sp_);if(f.sw<0)rig.planted++}for(const A of AM)arm(A,dt,x)};
+ // dead: every curve becomes a rope and falls with the body
+ rig.limp=function(dt){if(!group.parent)return;group.updateMatrixWorld(true);pos.copy(group.position);const SC=group.scale.x,gy=group.position.y,fl=(p,i,q)=>{const y=gy+.03;if(p[i+1]<y){p[i+1]=y;q[i]+=(p[i]-q[i])*.35;q[i+2]+=(p[i+2]-q[i+2])*.35}};
+  for(const f of TN){if(gone(f.leg)||!f.ready)continue;if(!f.rope){f.rope=rigRope(NR,f.L*SC);f.rope.seed(f.P)}_a.set(Math.sin(f.a)*.084,.015,Math.cos(f.a)*.076).applyMatrix4(hips.matrixWorld);f.rope.step(dt,_a,null,fl,TRG.grav);_r.set(0,1,.2).normalize();f.t.write(f.rope.p,NR,_r,null)}
+  for(const A of AM){if(!A.on||gone(A.u))continue;if(!A.limp){A.limp=rigRope(N,ds*(N-1)*SC);A.limp.seed(A.P)}_a.set(A.sd*.172,.235,.035).applyMatrix4(torso.matrixWorld);A.limp.step(dt,_a,null,fl,TRG.grav);A.P.set(A.limp.p);_r.set(0,.3,1).normalize();dress(A,dt)}};
+ // the solid body only: a corpse must not be propped up on its own loose vines
+ rig.box=b=>{b.makeEmpty();let y=1e9;group.traverseVisible(o=>{if(!o.isMesh||o.userData.tube||!o.geometry.attributes.position)return;const p=o.geometry.attributes.position,e=o.matrixWorld.elements,A=p.array,n=A.length;for(let i=0;i<n;i+=15){const h=e[1]*A[i]+e[5]*A[i+1]+e[9]*A[i+2]+e[13];if(h<y)y=h}});b.min.set(0,y,0);b.max.set(0,y+1,0);return b};
+ rig.tip=(sd,o)=>{const A=AM[sd<0?0:1],b=A.P;return gone(A.f)||gone(A.u)||!A.on?null:o.set(b[(N-12)*3],b[(N-12)*3+1],b[(N-12)*3+2])};
+ return rig}

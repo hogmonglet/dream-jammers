@@ -1,0 +1,7 @@
+window.SIM=()=>{const E=window.__t,o={};STEP(5);E("GT.damage=0;RND.phase='active';RND.spawned=99;S.zTotal=9;S.zLeft=9;P.x=0;P.z=8;P.yaw=0;P.pitch=0;ownAdd(6);S.w=6;CB.amt=CB.cap;window.EVS=[];0");STEP(60);
+const ev=()=>E("EVS.push(...CHM[6].ov.ev);0");o.loaded=E("[CHM[6].ov.e,+CHM[6].ov.mo.toFixed(3)]");
+E("for(let i=0;i<4;i++){spawnZombie();const r=ZS[ZS.length-1];r.sp=null;r.base=0;r.x=(i-1.5)*1.6;r.z=2;r.m.scaleHp(3)}window.HP=()=>ZS.map(z=>Object.values(z.m.hp).reduce((p,q)=>p+Math.max(0,q),0)).reduce((a,b)=>a+b,0);window.h0=HP();0");
+const a0=E("CB.amt");E("ovumLaunch();0");o.cost=a0-E("CB.amt");let mm=0,ml=9,lb=0,d0=null;for(let i=0;i<200;i++){STEP(1);ev();if(i===0)d0=E("(()=>{const m=muzzleWorld(new THREE.Vector3());return +WELL.g.position.distanceTo(m).toFixed(2)})()");mm=Math.max(mm,E("CHM[6].ov.mo"));ml=Math.min(ml,E("CHM[6].ov.mo"));lb=Math.max(lb,E("CHM[6].ov.r.children[3].rotation.z"));if(!E("!!OVM.orb")){o.life=i;break}}
+o.start=d0;o.mouth=[+mm.toFixed(3),+ml.toFixed(3)];o.lobe=+lb.toFixed(2);o.dmg=E("+(h0-HP()).toFixed(0)");for(let i=0;i<30;i++){STEP(1);ev()}o.ev=E("EVS.join()");o.e=E("CHM[6].ov.e");
+E("RND.cd=0;ovumLaunch();0");STEP(5);E("S.w=11;0");STEP(200);o.away=E("[!!OVM.orb,OVG.d.filter(q=>q.t>0).length]");E("S.w=6;0");STEP(40);o.back=E("CHM[6].ov.e");
+E("CB.amt=20;RND.cd=0;OVM.orb=null;CHM[6].ov.e=0;0");STEP(40);o.poor=E("[CHM[6].ov.e,WS[6].mag]");E("CB.amt=CB.cap;0");STEP(30);o.fed=E("CHM[6].ov.e");o.nan=E("[CHM[6].ov.mo,CHM[6].ov.sq,CHM[6].ov.jx,CHM[6].ov.jy].every(isFinite)");E("restart();0");STEP(20);return o}

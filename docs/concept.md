@@ -255,3 +255,26 @@ Possible redesign of the basic zombie (`zombie-redesign-2026-12-18.jpg`). Colin 
 
 - **Floater redesign** (`floater-redesign-2026-12-18.jpg`): round blobby body that is mostly a huge ring-toothed mouth, single big eye on top, two thin arms raised with clawed hands, small tail point below. Reads at distance, all mouth.
 - **Crawler redesign** (`crawler-redesign-2026-12-18.jpg`): Colin says it could still use work but likes the new direction — basically a **black hole that slides across the ground and nibbles at your ankles**. Flat puddle-like body, wide toothy mouth at ground level, eye on top, drippy tendrils. **A little faster than regular zombies, and slips by crowd-control means** (e.g. Engineer's oil slick) — a counter to the team's control tools.
+
+## Art pass: weapons and enemies (Colin, Dec 28-29, 2026)
+
+Models are now sculpted in Blender from Colin's sketches and descriptions. Enemy breakdown stays intact on every remodel, and chunks are organic, never rectilinear.
+
+| Slot | Weapon | Infused name |
+|---|---|---|
+| Pistol | **Lawn & Order**, revolver that shoots lawn darts | Martial Lawn |
+| SMG | **Pins & Needles**, sewing machine | Seam Ripper |
+| Burst SMG | **KILL-X**, bug-spray fumigation tank | |
+| Shotgun | **Special Delivery**, mailbox | Return to Sender |
+| Super shotgun | **Curb Appeal**, fire hydrant, two chambers | Flash Flood |
+| Akimbo | **Breakfast in Bed**, twin toasters | Rude Awakening |
+| Assault rifle | **Loose Change**, gumball machine | Jawbreaker |
+| Sniper | **Corner Pocket**, pool cue, shots bank | Trick Shot |
+| LMG | **Hard Copy**, typewriter | Final Draft |
+| Rock launcher | **Rock Bottom**, driftwood and catcher's mitt | Landslide |
+| Special | **Root Bow** | Root Canal (Claude's placeholder, not approved) |
+
+- **Root Bow (Dec 29):** a ribcage wrapped in vines. Its arrows puncture a zombie and wrap it in vines, with an area effect that slows the ones nearby. This replaces the neuron-root version in the Dec 22 doc.
+- **Toaster cords (Dec 29):** they hang and swing with real physics.
+- **Runner arms (Dec 28):** outstretched, reaching for the player.
+- **HUD (Dec 28):** Colin is drawing a hand-inked HUD. One dot per zombie left; the cloud fluffs up and the linework jitters. Bottom left and right are still to be drawn.

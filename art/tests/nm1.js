@@ -1,0 +1,1 @@
+window.SIM=()=>{const E=window.__t,o={};STEP(5);o.a=E("[WS[1].name,WNAMES[1],WS[3].name]");E("INF.lvl[1]=1;0");o.b=E("WS[1].name");STEP(5);E("restart();0");STEP(10);o.c=E("[infL(1),WS[1].name]");return o}
