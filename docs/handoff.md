@@ -34,7 +34,7 @@ Colin works from his phone and does not playtest, so everything is checked headl
 
 ## Open threads
 - Root Bow: "looking better", may want more touch-up. "Root Canal" is a placeholder upgrade name.
-- Tank: first pass, touch-ups expected. His back is invented; the sheet only shows the front.
+- Tank: second pass after Colin's notes on the zipper, bullet holes and proportions. His back is invented; the sheet only shows the front.
 - Other classes to model from `class-character-sheet.png`: Psychic, Engineer, Warrior.
 - HUD bottom right, then moving the new HUD into the game.
 - Tank kit: Bubble Slappers, health pack toss, bait toss, bubble dome, defibrillator ultimate.
