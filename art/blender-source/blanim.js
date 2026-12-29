@@ -19,7 +19,7 @@ SFX.tk_neck=t=>{for(const d of[0,.07])nz('weapons',t+d,.012,'bandpass',1300,900,
 SFX.tk_sigh=t=>nz('weapons',t,.75,'bandpass',620,240,1.2,.4);
 // ---- the throw: 0 dip and reach into the pouch, wind back, uncoil from the legs, let go, follow through
 const TOSS={a:-1,k:'',go:false,drop:false,rel:.40,end:.86};
-function tossTry(k,drop){if(!BLZ.on||!TKH||S.dead||TOSS.a>=0||P.mT>0)return false;TOSS.a=0;TOSS.k=k;TOSS.go=false;TOSS.drop=!!drop;TKH.sl.fist=0;PO.id=-1;sfx('hp_zip');TKH.bv+=1.6;return true}
+function tossTry(k,drop){if(!BLZ.on||!TKH||S.dead||TOSS.a>=0||P.mT>0)return false;TOSS.a=0;TOSS.k=k;TOSS.go=false;TOSS.drop=!!drop;TKH.sl.fist=0;PO.id=-1;if(k!=='dome')sfx('hp_zip');TKH.bv+=1.6;return true}
 function tossPose(a,o){const dip=poB(0,.10,.16,.27,a),wind=poB(.15,.28,.31,.41,a),thr=poB(.32,.42,.52,.84,a),lo=TOSS.drop||P.pitch<-.4?.55:1;
  o.cr+=.10*dip+.17*wind-.03*thr*lo;o.x+=-.14*dip+.10*wind-.30*thr;o.y+=-.16*dip+.52*wind*lo-.46*thr*lo;o.z+=-.10*dip-.22*wind+.16*thr;o.hx+=-.20*dip+.06*wind+.10*thr;o.hy+=.10*dip-.34*wind*lo+.26*thr*lo;o.lu=Math.max(o.lu,wind*.6,thr)*lo;o.sh+=.03*wind;
  // the hand: pouch, back behind the hip, then a big underhand swing up and through
@@ -29,7 +29,7 @@ function tossVel(q,v){const p=TOSS.drop?-.6:clamp(P.pitch,-.6,.5),k=clamp(1+p*1.
  if(segHitsWall(P.x,q.y,P.z,q.x,q.y,q.z)){q.x=P.x;q.z=P.z}
  // it lands on the crosshair, which sits to the right of him, so his own back never hides it
  v.set((P.x+fx*D-fz*R+(M.vx||0)*u-q.x)/T,vy,(P.z+fz*D+fx*R+(M.vz||0)*u-q.z)/T);return k}
-function tossUpdate(dt){const it=TOSS.k==='bait'?TKH.bt.g:TKH.hp;if(TOSS.a<0)return;TOSS.a+=dt;it.visible=TOSS.a>.13&&!TOSS.go;if(TOSS.a>TOSS.rel&&!TOSS.go){TOSS.go=true;if(TOSS.k==='bait')btThrow();else hpThrow();it.visible=false}if(TOSS.a>TOSS.end||S.dead){TOSS.a=-1;TKH.hp.visible=TKH.bt.g.visible=false}}
+function tossUpdate(dt){if(TOSS.k==='dome'){if(TOSS.a>=0){TOSS.a+=dt;if(TOSS.a>1.22||S.dead)TOSS.a=-1}return}const it=TOSS.k==='bait'?TKH.bt.g:TKH.hp;if(TOSS.a<0)return;TOSS.a+=dt;it.visible=TOSS.a>.13&&!TOSS.go;if(TOSS.a>TOSS.rel&&!TOSS.go){TOSS.go=true;if(TOSS.k==='bait')btThrow();else hpThrow();it.visible=false}if(TOSS.a>TOSS.end||S.dead){TOSS.a=-1;TKH.hp.visible=TKH.bt.g.visible=false}}
 const _po={};
 function tkAnim(dt,mv,busy,pun){const o=_po;o.cr=o.x=o.y=o.z=o.hx=o.hy=o.hz=o.sh=o.br=o.lu=o.la=o.rx=o.lid=o.fw=o.rt=0;o.lx=PO.lx;o.ly=PO.ly;o.lz=PO.lz;
  const act=busy||TOSS.a>=0||P.mT>0||mv>.12||S.hurtT>0||S.dead;PO.still=act?0:PO.still+dt;
@@ -39,7 +39,7 @@ function tkAnim(dt,mv,busy,pun){const o=_po;o.cr=o.x=o.y=o.z=o.hx=o.hy=o.hz=o.sh
   if(PO.id>=0){PO.it+=dt;const D=IDLE[PO.id],u=PO.it/D.d;if(u>=1||near){PO.id=-1;PO.wait=1.6+Math.random()*2.6}else D.f(u,o)}
   // standing still he shifts his weight from foot to foot
   const s=Math.sin(S.time*.62),k=poS(.2,1.4,PO.still);o.z+=.045*s*k;o.y+=.05*Math.sin(S.time*.41+1)*k;o.hz-=.03*s*k;o.cr+=.012*(1-Math.cos(S.time*1.24))*k}
- if(TOSS.a>=0)tossPose(TOSS.a,o);
+ if(TOSS.a>=0)TOSS.k==='dome'?domePose(TOSS.a,o):tossPose(TOSS.a,o);
  if(pun){const w=Math.max(0,-pun),t=Math.max(0,pun);o.cr+=.10*w+.05*t;o.x+=.06*w-.20*t;o.y+=.30*w-.42*t;o.z+=-.10*w+.06*t;o.fw=.30*t;o.rt=.12*t;o.lu=Math.max(o.lu,t);o.hy+=.16*w-.10*t}
  // springs: quick when he acts, soft when he idles, with a little overshoot at the end of a throw
  const K=act?420:120,C=act?27:20;for(const k of['cr','x','y','z','hx','hy','hz','sh','br','lu','fw','rt'])for(let i=0;i<2;i++){const h=Math.min(dt,.05)/2;PO.v[k]=(PO.v[k]||0)+((o[k]-PO[k])*K-(PO.v[k]||0)*C)*h;PO[k]+=PO.v[k]*h}

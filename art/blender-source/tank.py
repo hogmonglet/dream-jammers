@@ -119,7 +119,8 @@ def bagf(p):
     q=W(p);t=np.clip((q[:,1]+.31)/.62,0,1);w=.275+.105*np.sin(.25+t*2.0);h=.305;d=.118
     r=(np.abs(q[:,0]/w)**3.0+np.abs(q[:,1]/h)**3.0+np.abs(q[:,2]/d)**2.3+1e-9)**(1/3.);return (r-1)*.105-.006*np.sin(q[:,0]*13+.5)*np.sin(q[:,1]*11)
 def zipc(p):q=W(p);x=q[:,0];return q[:,1]-(.178+.062*np.cos(np.clip(x/.30,-1,1)*1.5)-.13*x)
-lens=lambda p:np.maximum(np.abs(zipc(p))-.044*np.sqrt(np.clip(1-(W(p)[:,0]/.272)**2,0,1)),np.abs(W(p)[:,0])-.270)
+ZW=.232                                 # half width of the opening
+lens=lambda p:np.maximum(np.abs(zipc(p))-.050*np.sqrt(np.clip(1-(W(p)[:,0]/(ZW+.002))**2,0,1)),np.abs(W(p)[:,0])-ZW)
 ca,sa_=np.cos(.17),np.sin(.17);CX,CY=-.080,-.085
 def crl(p):q=W(p);x=-(q[:,0]-CX);y=q[:,1]-CY;return x*ca+y*sa_,-x*sa_+y*ca
 def cr(p):u,v=crl(p);return np.minimum(np.maximum(np.abs(u)-.190,np.abs(v)-.088),np.maximum(np.abs(u)-.092,np.abs(v)-.178))
@@ -156,10 +157,32 @@ P('stitch',lambda p:np.min([f(p) for f in _st],0),PK,(-.28,.76,-.64),(.24,1.22,-
 P('torn',lambda p:np.min([f(p) for f in FP],0),GN,(-.30,.78,-.70),(.22,1.22,-.46),.0050,5200,ang=9)
 HS=[slug(c+nn*-.012,nn,r0*.86) for c,nn,u,v,r0,_,_ in HO]
 P('caught',lambda p:np.min([f(p) for f in HS],0),BZ,(-.20,.88,-.64),(.18,1.16,-.42),.0045,900,ang=10)
-P('mouth',lambda p:np.maximum(np.maximum(lens(p),np.abs(bagf(p)-.002)-.012),p[:,2]+.34)-.002,MD,(-.30,1.14,-.62),(.40,1.40,-.33),.0085,1300,fld=[(lambda p:-.009-lens(p),to(IN),.010)],ang=8)
-P('teeth',lambda p:np.min([np.maximum(np.maximum(np.abs(W(p)[:,0]-x)-.0105,np.abs(zipc(p)-(.013 if k%2 else -.013))-.016),np.abs(bagf(p)-.011)-.013) for k,x in enumerate(np.linspace(-.212,.212,15))],0)-.002,LT,(-.28,1.14,-.62),(.36,1.40,-.33),.0065,900,ang=9)
-tb=lambda p:((p-A(-.335,1.300,-.455))@R3(2,-.95)@R3(1,.25))
-P('tab',lambda p:(lambda q:np.maximum(np.maximum(np.minimum(np.hypot(q[:,0],q[:,1]+.085)-.056,np.maximum(np.abs(q[:,0])-(.024+.026*np.clip((.09-q[:,1])/.17,0,1)),np.abs(q[:,1]-.010)-.095)),.024-np.hypot(q[:,0]*1.25,q[:,1]+.090)),np.abs(q[:,2])-.013)-.005)(tb(p)),MD,(-.52,1.14,-.56),(-.20,1.44,-.36),.0085,700,ang=9)
+zy=lambda x:.178+.062*np.cos(np.clip(x/.30,-1,1)*1.5)-.13*x
+def onbag(x,y):v=onto(bagf,[tuple(BC+A(x,y,-.13))])[0];n=grad(bagf,v[None],.004)[0];return v,n/np.linalg.norm(n)
+P('mouth',lambda p:np.maximum(np.maximum(lens(p)-.010,np.abs(bagf(p)-.002)-.012),p[:,2]+.34)-.002,MD,(-.30,1.14,-.62),(.40,1.40,-.33),.0080,1500,fld=[(lambda p:.004+lens(p),to(IN),.009)],ang=8)
+# teeth sit on both lips, bite towards the middle, and close up as they get to the slider
+_zt=[]
+for k,x in enumerate(np.linspace(-ZW+.012,ZW-.016,21)):
+    up_=k%2==0;hh=.050*np.sqrt(max(0,1-(x/(ZW+.002))**2));y=zy(x)+(1 if up_ else -1)*(hh-.006);v,n=onbag(x,y);d_=(zy(x+.004)-zy(x-.004))/.008;tx=A(1,d_,0);tx-=n*(tx@n);tx/=np.linalg.norm(tx);_zt.append((v+n*.022,tx,np.cross(n,tx)*(1 if np.cross(n,tx)[1]>0 else -1)*(-1 if up_ else 1),n))
+for x in(-ZW-.052,-ZW-.066,-ZW-.080):v,n=onbag(x,zy(x));tx=A(1,-.13,0);tx/=np.linalg.norm(tx);_zt.append((v+n*.012,tx*.62,np.cross(n,tx),n))
+def zteeth(p):
+    d=np.full(len(p),9.)
+    for c,t,b,n in _zt:q=p-c;d=np.minimum(d,np.maximum(np.maximum(np.abs(q@t)-.0088,np.abs(q@b-.005)-.0175),np.abs(q@n)-.0140))
+    return d-.0022
+P('teeth',zteeth,LT,(-.36,1.12,-.62),(.36,1.42,-.33),.0058,2600,ang=9)
+# the slider straddles the end of the opening; the loop on top of it carries the tab
+sv,sn=onbag(-ZW-.012,zy(-ZW-.012));st_=A(-1,-(zy(-ZW+.03)-zy(-ZW-.03))/.06,0);st_=st_-sn*(st_@sn);st_/=np.linalg.norm(st_);sb=np.cross(sn,st_)
+def slid(p):
+    q=p-sv-sn*.016;a,b,h=q@st_,q@sb,q@sn;w=.034-.24*a                         # wide where the lips come in, narrow where they leave
+    body=np.maximum(np.maximum(np.abs(a)-.040,np.abs(b)-w),np.abs(h)-.016)-.006;loop=np.maximum(np.hypot(np.hypot(a,h-.018)-.022,b)-.0085,-(h+.002));return np.minimum(body,loop)
+P('slid',slid,MD,(-.34,1.18,-.62),(-.12,1.42,-.36),.0060,1300,fld=[(lambda p:np.maximum(np.abs((p-sv)@sb)-.005,-((p-sv)@sn-.018))+9*(((p-sv)@sn)>.045),to(DS),.007)],ang=9)
+v,n=onbag(ZW+.006,zy(ZW+.006));P('stop',box(tuple(v+n*.010),(.012,.024,.012),.005),MD,tuple(v-.06),tuple(v+.06),.0065,160,ang=10)
+ZP=sv+sn*.052;print('ZTAB pivot',[round(float(x),4) for x in ZP-A(*ORG['sp1'])]);ORG['ztab']=tuple(ZP)
+G('ztab')                                  # hangs from the loop and swings
+def ztab(p):
+    q=p-ZP;x,y,z=q[:,0],q[:,1],q[:,2]+.004;ring=np.maximum(np.abs(np.hypot(x,y+.018)-.021)-.0075,np.abs(z)-.0075);w=.022+.022*np.clip((-y-.03)/.13,0,1)
+    bl=np.maximum(np.maximum(np.minimum(np.hypot(x,y+.150)-.047,np.maximum(np.abs(x)-w,np.abs(y+.092)-.056)),.021-np.hypot(x*1.2,y+.154)),np.abs(z)-.0105)-.004;return np.minimum(ring,bl)
+P('tab',ztab,MD,tuple(ZP-A(.08,.24,.05)),tuple(ZP+A(.08,.04,.05)),.0062,1100,ang=9)
 # ---- head: hood, tufts, face, horns
 G('head')
 hood=E_(hood_c,(.305,.236,.290))
@@ -317,8 +340,8 @@ def pcr(p,s_=1):
     x=p[:,0]*s_;y=p[:,1]+.040;x,y=x*.985+y*.17,-x*.17+y*.985;return np.minimum(np.maximum(np.abs(x)-.086,np.abs(y)-.034),np.maximum(np.abs(x)-.034,np.abs(y)-.086))
 P('pouch',pk,PK,(-.25,-.19,-.12),(.25,.19,.12),.0085,1900,fld=[(lambda p:p[:,1]+.085-.008*np.sin(p[:,0]*30),lambda l:np.full_like(l,sd(PK)),.012)],ang=8)
 P('crs',lambda p:np.maximum(np.minimum(np.maximum(pcr(p),p[:,2]),np.maximum(pcr(p,-1),-p[:,2])),np.abs(pk(p)-.004)-.011)-.003,GN,(-.12,-.15,-.13),(.12,.07,.13),.0058,1500,fld=[(lambda p:-.007-np.minimum(pcr(p)+9*(p[:,2]>0),pcr(p,-1)+9*(p[:,2]<=0)),lambda l:np.full_like(l,GN*3+2),.006)],ang=9)
-P('mouth',lambda p:np.maximum(np.maximum(plens(p),np.abs(pk(p)-.002)-.009),p[:,2])-.002,MD,(-.17,.02,-.13),(.17,.17,.0),.0056,700,fld=[(lambda p:-.007-plens(p),to(IN),.007)],ang=9)
-P('teeth',lambda p:np.min([np.maximum(np.maximum(np.abs(p[:,0]-x)-.0095,np.abs(pzip(p)-(.008 if k_%2 else -.008))-.0105),np.maximum(np.abs(pk(p)-.009)-.010,p[:,2])) for k_,x in enumerate(np.linspace(-.105,.105,9))],0)-.0018,LT,(-.14,.02,-.13),(.14,.17,.0),.0048,700,ang=10)
+P('mouth',lambda p:np.maximum(np.maximum(plens(p),np.abs(pk(p)-.002)-.009),p[:,2])-.004,MD,(-.17,.02,-.13),(.17,.17,.0),.0056,800,fld=[(lambda p:.001+plens(p),to(IN),.007)],ang=9)
+P('teeth',lambda p:np.min([np.maximum(np.maximum(np.abs(p[:,0]-x)-.0095,np.abs(pzip(p)-(1 if k_%2 else -1)*(.026*np.sqrt(max(0,1-(x/.145)**2))-.004))-.0105),np.maximum(np.abs(pk(p)-.013)-.010,p[:,2])) for k_,x in enumerate(np.linspace(-.118,.118,13))],0)-.0018,LT,(-.14,.02,-.13),(.14,.17,.0),.0048,700,ang=10)
 P('strap',tube([(-.120,.130,0),(-.095,.205,0),(0,.232,0),(.095,.205,0),(.120,.130,0)],[.020,.020,.022,.020,.020],26,.004),GN,(-.16,.09,-.04),(.16,.27,.04),.0068,420,ang=10)
 # ---- legs: wide shorts, thin green shins with a knob at the knee and calf, flip-flops
 for s,t in((1,'R'),(-1,'L')):
