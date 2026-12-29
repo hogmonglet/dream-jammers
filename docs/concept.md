@@ -290,4 +290,7 @@ Models are now sculpted in Blender from Colin's sketches and descriptions. Enemy
 - **The Tank is in the game (Dec 29):** first class modeled from the character sheet, replacing the gray mannequin. Colin: "We can touch up later."
 - **Tank touch-ups (Dec 29):** Colin asked for more attention where the zipper meets the fur hood, bullet holes with torn fabric that has real dimension instead of outlines, and proportions closer to his sketch (broader shoulders, wider upper torso, less stiff and regular). Rebuilt from measurements of his drawing. He squares up to aim and uses both hands to reload.
 - **Tank holds guns one-handed (Dec 29):** approved. Colin: "Since he's such a big guy I like how it looks for him to use one hand." The Siphon, toasters, slingshot and Root Bow stay two-handed.
-- **Tank's free left hand (Dec 29):** open and long like the character sheet, at Colin's OK. It closes for reloads and two-handed weapons.
+- **Tank's free left hand (Dec 29):** the full-size open hand from the character sheet was "way too big, it's distracting". Now much smaller, and it wears the Bubble Slappers.
+- **Bubble Slappers model (Dec 29):** Colin's sketch, `bubble-slappers-sketch-2026-12-29.jpg`: brass knuckles, one long finger slot, a bubble on each of the four knuckles.
+- **Slappers stay in his free hand (Dec 29):** Colin: he can melee with them while still holding a weapon in the other hand.
+- **Bubble Slappers rules as built (Dec 29, Claude's numbers, not reviewed):** each punch that lands pops one bubble; with all four popped, the next one that lands is a blast (about 5 m, knocks zombies back about 4 m); then the bubbles refill one at a time over about 3 seconds. Popped bubbles hold their charge until used. The upgraded version is not built.

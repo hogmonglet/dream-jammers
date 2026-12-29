@@ -7,7 +7,7 @@ Written Dec 29, 2026, so a new chat or project can pick this up cold. Read this,
 - **Model viewer:** `prototype/viewer/index.html`, old shapes next to new models.
 - **HUD test:** `prototype/hud-test/index.html`. Top corners and bottom left are done from Colin's sketches. It is not in the game yet, and bottom right is still to be drawn.
 - **Blender file:** `art/dream-jammers-models.blend`, every remodeled enemy and weapon plus the Tank.
-- **Playable class:** the Tank replaces the gray mannequin. Only his look is in; his melee, abilities and ultimate are not built.
+- **Playable class:** the Tank replaces the gray mannequin. His look and his melee (Bubble Slappers, `blslgame.js`) are in; his abilities and ultimate are not built.
 
 ## Live artifacts (Colin's Claude account)
 - Game: https://claude.ai/artifact/EBW646qKcxMWX9qzKbZhYN
@@ -37,4 +37,4 @@ Colin works from his phone and does not playtest, so everything is checked headl
 - Tank: second pass after Colin's notes on the zipper, bullet holes and proportions. His back is invented; the sheet only shows the front.
 - Other classes to model from `class-character-sheet.png`: Psychic, Engineer, Warrior.
 - HUD bottom right, then moving the new HUD into the game.
-- Tank kit: Bubble Slappers, health pack toss, bait toss, bubble dome, defibrillator ultimate.
+- Tank kit: Bubble Slappers upgrade, health pack toss, bait toss, bubble dome, defibrillator ultimate.

@@ -1,10 +1,10 @@
 # ================= THE TANK, from Colin's class sheet. Sculpted in metres in a bind pose, cut into the player rig's joints =================
 exec(open('/home/claude/bl/whead.py').read())
-BL,LV,SK,YL,PK,GN,SA,OR,WH,BR=range(5,15)
+BL,LV,SK,YL,PK,GN,SA,OR,WH,BR,BZ,FM=range(5,17)
 S=.4                                   # worked at weapon scale, so the shading distances suit
 AX=.61;SY=1.61;A1=.50;A2=.47;LX=.125
 K=.002454;im=lambda x,y,z=0:(-(x-525)*K,(905-y)*K,z)          # his drawing's pixels to metres
-ORG=dict(pel=(0,1.02,0),sp1=(0,1.10,0),chest=(0,1.26,0),head=(0,1.71,0),lid=(0,1.752,-.215),pull=(0,1.600,-.372),upR=(AX,SY,0),loR=(AX,SY-A1,0),hdR=(AX,SY-A1-A2,0),upL=(-AX,SY,0),loL=(-AX,SY-A1,0),hdL=(-AX,SY-A1-A2,0),opL=(-AX,SY-A1-A2,0),fgL=(-AX,SY-A1-A2-.195,0),thR=(LX,.98,0),thL=(-LX,.98,0),shR=(LX,.52,0),shL=(-LX,.52,0),ftR=(LX,.07,0),ftL=(-LX,.07,0))
+ORG=dict(pel=(0,1.02,0),sp1=(0,1.10,0),chest=(0,1.26,0),head=(0,1.71,0),lid=(0,1.752,-.215),pull=(0,1.600,-.372),upR=(AX,SY,0),loR=(AX,SY-A1,0),hdR=(AX,SY-A1-A2,0),upL=(-AX,SY,0),loL=(-AX,SY-A1,0),hdL=(-AX,SY-A1-A2,0),opL=(-AX,SY-A1-A2,0),fgL=(-AX,SY-A1-A2-.117,0),fsL=(-AX,SY-A1-A2,0),slap=(0,0,0),limp=(0,0,0),thR=(LX,.98,0),thL=(-LX,.98,0),shR=(LX,.52,0),shL=(-LX,.52,0),ftR=(LX,.07,0),ftL=(-LX,.07,0))
 OF=None
 def G(n):
     global OF;grp(n);OF=A(*ORG[n])
@@ -78,8 +78,8 @@ def crl(p):q=W(p);x=-(q[:,0]-CX);y=q[:,1]-CY;return x*ca+y*sa_,-x*sa_+y*ca
 def cr(p):u,v=crl(p);return np.minimum(np.maximum(np.abs(u)-.190,np.abs(v)-.088),np.maximum(np.abs(u)-.092,np.abs(v)-.178))
 rim=lambda f:(lambda p:np.maximum(f(p),p[:,2]+.40))
 # two bullet holes: real openings, cloth torn outwards into curling points
-HL=[(-.086,-.070,.030,8,3),(.066,.058,.026,7,9)];HO=[]
-for cx,cy,r0,n,sdn in HL:
+HLN=[(-.086,-.070,.030,8,3),(.066,.058,.026,7,9)];HO=[]
+for cx,cy,r0,n,sdn in HLN:
     x,y=cx*ca-cy*sa_,cx*sa_+cy*ca;c=onto(bagf,[tuple(BC+A(CX-x,CY+y,-.13))])[0];nn=grad(bagf,c[None],.004)[0];nn/=np.linalg.norm(nn);u=np.cross(A(0,1,0),nn);u/=np.linalg.norm(u);HO.append((c+nn*.027,nn,u,np.cross(nn,u),r0,n,np.random.RandomState(sdn)))
 def shaft(p,g=0):return np.min([np.maximum(np.hypot((p-c)@u,(p-c)@v)-r0-g,np.abs((p-c)@nn+.035)-.066) for c,nn,u,v,r0,_,_ in HO],0)
 def flaps():
@@ -178,15 +178,48 @@ def hand(t,palm,F):
     P('claws',mn(*[tube([a(q) for q in c],[.0135*1.45,.0105*1.45,.002],10,.002) for _,_,c in F]),OR,tuple(o-.21),tuple(o+.21),.0072,700,ang=9)
 hand('R',[((.022,-.045,.026),(.042,.058,.042)),((.0,.0,.01),(.036,.040,.036))],[([(.045,y,.012),(.050,y-.004,-.030),(.018,y-.006,-.056),(-.026,y-.004,-.046)],[.021,.019,.017,.015],[(-.022,y-.004,-.048),(-.050,y-.002,-.026),(-.058,y,.006)]) for y in(-.012,-.050,-.088)]+[([(.010,.000,.040),(-.030,.012,.030),(-.046,.010,-.012)],[.021,.019,.015],[(-.044,.010,-.008),(-.050,.008,-.036),(-.042,.004,-.062)])])
 hand('L',[((0,-.056,.004),(.046,.036,.056)),((-.012,-.040,.030),(.036,.036,.036))],[([(.018,-.062,z),(.052,-.046,z-.004),(.058,-.006,z-.008),(.044,.028,z-.010)],[.021,.019,.017,.015],[(.046,.024,z-.010),(.030,.048,z-.010),(.006,.058,z-.008)]) for z in(-.044,-.006,.032)]+[([(-.026,-.052,.016),(-.054,-.026,-.004),(-.054,.012,-.018)],[.022,.019,.015],[(-.054,.008,-.016),(-.046,.034,-.022),(-.026,.050,-.026)])])
-# ---- his free left hand, open and long as drawn: palm and thumb, then the fingers on their own hinge so they can sway
-def fing(o,Q,R_):return tube([tuple(o+A(*q)) for q in Q],R_,30,.005)
+# ---- his free left hand: open and relaxed, kept small. Palm and thumb, then the fingers on their own hinge
+HWD,HLN=.86,.60                                   # width and length against the drawing (Colin: full size was far too big)
+hq=lambda q:A(q[0]*HWD,q[1]*HLN,-q[2]*.8)          # curls towards the palm (+z); the back of the hand is -z
+def fing(o,Q,R_):return tube([tuple(o+hq(q)) for q in Q],[r*.86 for r in R_],30,.004)
 G('opL');o=OF
-P('palm',sm(.030,E_(tuple(o+A(-.002,-.142,-.003)),(.080,.128,.046)),fing(o,[(0,.02,0),(0,-.06,0)],[.048,.052]),fing(o,[(.030,-.085,-.006),(.092,-.135,-.016),(.112,-.205,-.028),(.104,-.275,-.038)],[.038,.031,.030,.022])),SK,tuple(o+A(-.12,-.34,-.10)),tuple(o+A(.18,.08,.09)),.0085,1500,ang=8)
-P('claw',fing(o,[(.106,-.262,-.040),(.104,-.305,-.050),(.088,-.355,-.046)],[.0205,.0165,.002]),OR,tuple(o+A(.04,-.39,-.10)),tuple(o+A(.16,-.23,.0)),.0065,300,ang=9)
+P('palm',sm(.022,E_(tuple(o+hq((-.002,-.142,-.003))),(.080*HWD,.128*HLN,.042)),tube([tuple(o+A(0,.02,0)),tuple(o+A(0,-.05,0))],[.050,.046],8,.004),fing(o,[(.030,-.055,-.002),(.098,-.085,-.016),(.136,-.128,-.034),(.146,-.172,-.052)],[.038,.032,.030,.024])),SK,tuple(o+A(-.11,-.22,-.09)),tuple(o+A(.16,.08,.10)),.0072,1300,ang=8)
+P('claw',fing(o,[(.146,-.164,-.050),(.147,-.194,-.062),(.136,-.226,-.074)],[.0205,.0165,.002]),OR,tuple(o+A(.06,-.18,-.04)),tuple(o+A(.18,-.05,.12)),.0052,240,ang=9)
 G('fgL');o=OF
-FQ=[([(-.044,.020,.002),(-.066,-.080,-.012),(-.062,-.180,-.040),(-.040,-.272,-.074)],1.0),([(-.002,.020,-.002),(-.010,-.090,-.020),(-.010,-.205,-.052),(-.004,-.318,-.094)],1.08),([(.040,.022,.002),(.044,-.075,-.012),(.034,-.170,-.038),(.024,-.250,-.066)],.96)]
-P('fing',lambda p:np.min([f(p) for f in[U(chain([tuple(o+A(*q)) for q in crv(Q,24)],[k*(.0300+.0045*np.cos(t*2*np.pi*2.0)-.007*t)*min(1,.62+t*2.6) for t in np.linspace(0,1,len(crv(Q,24)))]),.004) for Q,k in FQ]],0),SK,tuple(o+A(-.12,-.37,-.15)),tuple(o+A(.10,.07,.06)),.0080,2400,ang=8)
-P('claws',mn(*[fing(o,[A(*Q[-1])*1.0+A(0,.012,.004),A(*Q[-1])+A(.002,-.040,-.020),A(*Q[-1])+A(.012,-.098,-.022)],[.0205*k,.0165*k,.002]) for Q,k in FQ]),OR,tuple(o+A(-.10,-.45,-.16)),tuple(o+A(.09,-.20,.0)),.0068,900,ang=9)
+FQ=[([(-.044,.020,.002),(-.066,-.080,-.012),(-.062,-.180,-.040),(-.040,-.272,-.074)],1.0),([(-.002,.020,-.002),(-.010,-.090,-.020),(-.010,-.205,-.052),(-.004,-.318,-.094)],1.05),([(.040,.022,.002),(.044,-.075,-.012),(.034,-.170,-.038),(.024,-.250,-.066)],.96)]
+P('fing',lambda p,o=o:np.min([f(p) for f in[U(chain([tuple(o+hq(q)) for q in crv(Q,24)],[.88*k*(.0300+.0045*np.cos(t*2*np.pi*2.0)-.006*t)*min(1,.62+t*2.6) for t in np.linspace(0,1,len(crv(Q,24)))]),.004) for Q,k in FQ]],0),SK,tuple(o+A(-.12,-.24,-.07)),tuple(o+A(.10,.06,.13)),.0066,2000,ang=8)
+P('claws',mn(*[fing(o,[A(*Q[-1])*1.0+A(0,.012,.004),A(*Q[-1])+A(.002,-.034,-.018),A(*Q[-1])+A(.010,-.078,-.020)],[.0215*k,.0175*k,.002]) for Q,k in FQ]),OR,tuple(o+A(-.10,-.29,-.03)),tuple(o+A(.09,-.10,.14)),.0054,700,ang=9)
+# a real fist for the slappers: knuckles lead (-y), fingers curl under to the palm side (+z), thumb across them
+G('fsL');o=OF
+FF=[[(x*.92,-.085,-.030),(x,-.140,-.024),(x*1.02,-.162,.020),(x*1.0,-.142,.070),(x*.95,-.100,.080),(x*.92,-.078,.052)] for x in(-.057,0,.057)]
+fz_=lambda q:tube([tuple(o+A(*p_)) for p_ in q],[.031,.035,.034,.031,.028,.024],26,.004)
+P('hand',sm(.012,E_(tuple(o+A(0,-.075,.002)),(.084,.070,.046)),tube([tuple(o+A(0,.02,0)),tuple(o+A(0,-.05,0))],[.050,.052],8,.004),*[fz_(q) for q in FF]),SK,tuple(o+A(-.12,-.21,-.08)),tuple(o+A(.12,.08,.13)),.0078,2600,ang=9)
+P('thumb',tube([tuple(o+A(*q)) for q in[(.066,-.035,.010),(.098,-.075,.050),(.066,-.112,.104),(.012,-.118,.116)]],[.032,.031,.028,.024],24,.004),SK,tuple(o+A(-.03,-.16,-.04)),tuple(o+A(.15,.01,.16)),.0072,700,ang=9)
+P('claw',tube([tuple(o+A(*q)) for q in[(.022,-.118,.117),(-.012,-.119,.120),(-.044,-.114,.112)]],[.0195,.0155,.002],12,.002),OR,tuple(o+A(-.07,-.15,.08)),tuple(o+A(.05,-.08,.15)),.0055,240,ang=9)
+# ---- BUBBLE SLAPPERS, from Colin's sketch: one thick brass band with a single long finger slot, four shallow cups, V notches between.
+# drawn flat: x along the knuckles, y towards the bubbles, z through the band. Units are his drawing's pixels, straightened by 13 degrees
+BK=.00040;SBC=[(-275,230,98),(-88,251,85),(90,269,100),(289,215,108)]
+G('slap')
+OUTL=[(-208,-190),(-60,-214),(120,-203),(255,-150),(338,-68),(352,4),(334,54),(304,72),(306,96),(330,122),(318,150),(240,150),(214,176),(190,140),(166,176),(140,196),(40,196),(22,176),(2,136),(-20,172),(-40,190),(-130,190),(-152,172),(-176,124),(-198,152),(-220,160),(-318,156),(-322,126),(-290,96),(-292,74),(-330,50),(-360,0),(-340,-80),(-285,-150)]
+OUTL=OUTL[7:-5]
+OUTL=[tuple(q[:2]) for q in crv([(-292,74,0),(-330,50,0),(-360,0,0),(-340,-80,0),(-285,-150,0),(-208,-190,0),(-60,-214,0),(120,-203,0),(255,-150,0),(338,-68,0),(352,4,0),(334,54,0),(304,72,0)],48)]+OUTL[1:]
+slp=poly2(OUTL);SHZ=66
+def band(p):
+    q=p/BK;u,v,w=q[:,0],q[:,1],q[:,2];e=slp(u,v)+16;h=np.abs(w)-(SHZ-16)-.0*u
+    d=np.hypot(np.maximum(e,0),np.maximum(h,0))+np.minimum(np.maximum(e,h),0)-16
+    sx=np.maximum(np.abs(u-4)-186,0);sl=np.hypot(sx,v+12-.05*u)-82+np.maximum(0,SHZ-24-np.abs(w)).clip(0,0)
+    d=np.maximum(d,-sl)
+    for x,y,r in SBC:d=np.maximum(d,-(np.sqrt((u-x)**2+(v-y)**2+w**2)-r-3))
+    return d*BK
+def lip(p):
+    q=p/BK;u,v,w=q[:,0],q[:,1],q[:,2];sx=np.maximum(np.abs(u-4)-186,0);return (np.hypot(sx,v+12-.05*u)-96)*BK
+P('band',band,BZ,(-.18,-.12,-.05),(.18,.11,.05),.0044,4200,fld=[(lip,lambda l:np.where(l%3==2,l,sd(BZ)),.008)],ang=9)
+# a popped bubble: a limp torn skirt of film left in the cup (unit = one bubble radius of 100 px)
+G('limp')
+def limp(p):
+    q=p/BK;a=np.arctan2(q[:,2],q[:,0]);r=np.linalg.norm(q,axis=1);top=-46+15*np.cos(3*a+.6)+11*np.cos(7*a);R=95+5*np.cos(9*a)
+    return np.maximum(np.abs(r-R)-5,q[:,1]-top)*BK
+P('limp',limp,FM,(-.05,-.05,-.05),(.05,.01,.05),.0032,700,ang=12)
 # ---- legs: wide shorts, thin green shins with a knob at the knee and calf, flip-flops
 for s,t in((1,'R'),(-1,'L')):
     x=s*LX;G('th'+t)
@@ -201,5 +234,5 @@ for s,t in((1,'R'),(-1,'L')):
     P('sole',lambda p,x=x:np.maximum(so(p[:,0]-x,p[:,2]),np.abs(p[:,1]-.000)-.012)-.007,OR,(x-.09,-.03,-.26),(x+.09,.03,.15),.0085,600,ang=9)
     P('foot',sm(.016,E_((x,.058,.045),(.046,.052,.058)),E_((x,.042,-.060),(.050,.034,.105)),*[E_((x+dx,.032,-.165+abs(dx-s*.012)*.55),(.0155,.017,.028)) for dx in(-.040,-.013,.013,.040)]),SK,(x-.08,-.0,-.24),(x+.08,.13,.13),.0085,1300,ang=9)
     P('thong',mn(tube([(x-.056,.030,-.040),(x-.036,.078,-.080),(x-.004,.070,-.125),(x-.002,.030,-.150)],[.011]*4,20,.003),tube([(x+.056,.030,-.040),(x+.036,.078,-.080),(x+.004,.070,-.125),(x-.002,.030,-.150)],[.011]*4,20,.003)),LV,(x-.09,.0,-.19),(x+.09,.12,.0),.0070,420,ang=10)
-NAME='tk';HIM=(LV,YL);SMO={}
+NAME='tk';HIM=(LV,YL,BZ);SMO={}
 exec(open('/home/claude/bl/wtail.py').read())
