@@ -31,7 +31,7 @@ artwork. Original IP — no Earthbound assets or characters.
 ## Status
 
 Playable three.js prototype in an art pass: enemies and most weapons are
-remodeled. Still on a placeholder model: Anti-Paint AR.
+remodeled. The Tank is the first class in the game. Start with `docs/handoff.md`.
 Final build target undecided (Godot or Unity). The older modules in
 `src/modules/` are the first sketches of those pieces.
 

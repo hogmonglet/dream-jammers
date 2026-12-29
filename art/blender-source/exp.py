@@ -236,8 +236,11 @@ for i,q_ in enumerate(pt_):
     bpy.ops.mesh.primitive_uv_sphere_add(segments=16,ring_count=10,radius=.0222,location=(0,0,0));b_=bpy.context.object;v_=q_+GO+A(0,.172,-.040);b_.location=(v_[0],-v_[2],v_[1]);b_.name='Gumball ball %d'%(i+1);b_.data.materials.append(GB_[i%8]);bpy.ops.object.shade_smooth()
     for cc in list(b_.users_collection):cc.objects.unlink(b_)
     c.objects.link(b_)
+c=C('The Tank');TKM=QM('Tank',['d2d6e0','8f93a6','f0f3f8','9a9ab8','64648a','c6c6dc','858a9b','54586d','a9afbd','4b4a5a','2e2d3b','67677a','1d1c26','16151d','1d1c26','7c80ff','5350cc','a3a8ff','dedcff','aaa4e2','ffffff','c4f7b8','84cd9c','e6ffdc','fff06a','d8a63e','ffffb4','ffd2cc','d99bb0','ffece8','8fe676','4fae62','b8f8a0','e69678','ac5a52','f6b89c','f47a42','b8482f','ffa470','ffffff','c6c6e4','ffffff','8a5a52','5e3a3c','8a5a52'])
+TKO=dict(pel=(0,1.02,0),sp1=(0,1.10,0),chest=(0,1.26,0),head=(0,1.71,0),lid=(0,1.765,-.165),upR=(.43,1.53,0),loR=(.43,1.11,0),hdR=(.43,.69,0),upL=(-.43,1.53,0),loL=(-.43,1.11,0),hdL=(-.43,.69,0),thR=(.145,.98,0),thL=(-.145,.98,0),shR=(.145,.52,0),shL=(-.145,.52,0),ftR=(.145,.07,0),ftL=(-.145,.07,0))
+for g_,n,t,l in pickle.load(open('tk.pkl','rb')):ob('Tank %s %s'%(g_,n),t,l,TKM,c,lambda p,g_=g_:np.asarray(p)*2.5+A(*TKO[g_])+A(-3.2,0.03,0))
 bpy.context.scene.render.engine='CYCLES'
 bpy.ops.wm.save_as_mainfile(filepath='/mnt/user-data/outputs/blender-test/dream-jammers-models.blend',compress=True)
 bpy.ops.export_scene.gltf(filepath='/tmp/chk.glb');print('objects',len(bpy.data.objects))
-sc=bpy.context.scene;cd=bpy.data.cameras.new('c');cd.type='ORTHO';cd.ortho_scale=63;co=bpy.data.objects.new('c',cd);sc.collection.objects.link(co);co.location=(27.4,-10,1.6);co.rotation_euler=(np.pi/2,0,0);sc.camera=co
+sc=bpy.context.scene;cd=bpy.data.cameras.new('c');cd.type='ORTHO';cd.ortho_scale=66;co=bpy.data.objects.new('c',cd);sc.collection.objects.link(co);co.location=(26.0,-10,1.6);co.rotation_euler=(np.pi/2,0,0);sc.camera=co
 w=bpy.data.worlds.new('w');sc.world=w;w.use_nodes=True;w.node_tree.nodes['Background'].inputs[0].default_value=(1,1,1,1);sc.cycles.samples=8;sc.render.resolution_x=1200;sc.render.resolution_y=640;sc.view_settings.view_transform='Standard';sc.render.filepath='/tmp/blend.png';bpy.ops.render.render(write_still=True)

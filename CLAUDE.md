@@ -5,6 +5,9 @@ hold every design decision Colin has made; treat them as source of truth
 and don't re-litigate settled calls (they're marked as decided, with
 rejected alternatives noted).
 
+For current status, how the build works and open threads, read
+`docs/handoff.md`.
+
 ## The game in one paragraph
 
 Four-player class-based horde game. The team invades dreams; each

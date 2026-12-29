@@ -1,0 +1,40 @@
+# Handoff: where the project stands
+
+Written Dec 29, 2026, so a new chat or project can pick this up cold. Read this, then `concept.md` (all decisions, newest at the bottom) and `class-kits.md`.
+
+## What exists
+- **The game:** `prototype/dream-jammers.html`. One self-contained three.js file. Cul-de-sac, INKCO, graveyard, carnival, octopus boss, credits.
+- **Model viewer:** `prototype/viewer/index.html`, old shapes next to new models.
+- **HUD test:** `prototype/hud-test/index.html`. Top corners and bottom left are done from Colin's sketches. It is not in the game yet, and bottom right is still to be drawn.
+- **Blender file:** `art/dream-jammers-models.blend`, every remodeled enemy and weapon plus the Tank.
+- **Playable class:** the Tank replaces the gray mannequin. Only his look is in; his melee, abilities and ultimate are not built.
+
+## Live artifacts (Colin's Claude account)
+- Game: https://claude.ai/artifact/EBW646qKcxMWX9qzKbZhYN
+- Viewer: https://claude.ai/artifact/7UFM5xfq1dyWNQHLU3qJui
+- HUD test: https://claude.ai/artifact/XqefAX8zTnSBrq4gC7Sdj4
+
+## How a model gets made
+1. A Python script in `art/blender-source/` sculpts it from distance fields and writes a JSON mesh with painted light and shadow (`bow.py`, `fire.py`, `tank.py` are the newest examples). It needs the `bpy` package.
+2. A `bl*.js` file turns the JSON into a three.js object with a `tick()` for its animation.
+3. `game.py` patches everything onto `base-build.html.gz` (unzip it first) and writes the finished game. Each patch must match exactly once.
+4. `exp.py` collects the models into the `.blend`. It reads `.pkl` files the sculpt scripts produce; those are too big for the repo, so re-run the scripts first.
+
+Paths inside the scripts are `/home/claude/bl` and `/home/claude/branch`. Recreate those folders or change the paths.
+
+## How it gets tested
+Colin works from his phone and does not playtest, so everything is checked headlessly with the files in `art/tests/`: a syntax check, one check per weapon, playtest bots, and scripts that take pictures and clips. Send him pictures and clips.
+
+## Working rules
+- His sketches are the visual authority. Flag anything invented.
+- Fewer, thicker shapes. He rejected the first Root Bow as too busy and wireframe-like.
+- Enemy breakdown stays intact on every remodel, and chunks are organic.
+- Already-decided enemy tuning must not regress. "Pressure, not punishment."
+- Lore text needs his own words.
+
+## Open threads
+- Root Bow: "looking better", may want more touch-up. "Root Canal" is a placeholder upgrade name.
+- Tank: first pass, touch-ups expected. His back is invented; the sheet only shows the front.
+- Other classes to model from `class-character-sheet.png`: Psychic, Engineer, Warrior.
+- HUD bottom right, then moving the new HUD into the game.
+- Tank kit: Bubble Slappers, health pack toss, bait toss, bubble dome, defibrillator ultimate.
