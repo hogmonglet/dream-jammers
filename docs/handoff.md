@@ -71,3 +71,5 @@ Taken zombie and crawler: `neuro.py` writes `n.json`; `blneuro.js` has `buildPup
 Ground height: INKCO is 10 m up, so world effects must use `tH(x,z)`, never a fixed height. The last block of `game.py` ("nothing may assume the ground is at height 0") rewrites the old fixed heights; `hbAt(zo)` is an enemy's hit centre. Test `art/tests/hillgun.js` fires every gun on the street, the hill and inside.
 
 Sky color: `vivid()` in the sky shader, patched in `game.py` ("the sky comes back to life"). `SKY.v` is how far along it is, `SKY.force` pins it for testing, and the settings panel has a slider. Test `art/tests/skt.js`.
+
+Tendril and Dragger motion (Dec 30): in `blt2.js`, `stilt` draws where a braid wants to be and `whip` makes every point follow on its own spring; `dangle` swings the zombie's own limbs. `rig.sever` turns a shot-off part into loose rope (`d.rag` on the debris piece). In `blneuro.js`, `jawRide` keeps the Dragger's jaw on the road. Tests: `art/tests/sev.js` (every part shot off), `art/tests/jaw.js` (lowest point of the jaw).

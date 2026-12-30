@@ -419,6 +419,12 @@ r("vec3 pc=mix(vec3(1.,.93,.66),vec3(1.,.45,.75),uBoss);","vec3 pc=mix(vec3(1.,.
 r("U.uTime.value=SKY.t;","U.uTime.value=SKY.t;{const g=SKY.force!==undefined?SKY.force:clamp(.55*ZN.eff+.15*(Z2.eff+Z3.eff+Z4.eff),0,1)*SKY.vib;SKY.v=(SKY.v||0)+(g-(SKY.v||0))*Math.min(1,dt*.9);U.uVib.value=SKY.v}")
 r("idle:.3,fx:1,acc:0,wave:null};","idle:.3,fx:1,acc:0,wave:null,vib:1};")
 r("['sky brightness',()=>SKY.bright,","['sky color as the map is restored',()=>SKY.vib,v=>SKY.vib=v,0,1,.05],['sky brightness',()=>SKY.bright,")
+# ---- shot-off braids go limp (Colin, Dec 30): a piece can carry its own ragdoll
+r("debris.push({ g, v, w, t: 0, bounced: false });","{ const d = { g, v, w, t: 0, bounced: false }; debris.push(d); const RG = group.userData.rig; if (RG && RG.sever) RG.sever(name, d); }")
+r("      bx.setFromObject(g);\n","      if (d.rag) { bx.makeEmpty(); g.updateMatrixWorld(true); g.traverse(o => { if (o.isMesh && !o.userData.tube) bx.expandByObject(o); }); if (bx.isEmpty()) bx.min.y = 1e9; } else bx.setFromObject(g);\n")
+r("      if (d.t > 1.3) { const o = Math.max(0, 1 - (d.t - 1.3) / 0.7);","      if (d.rag) d.rag(dt); const dL = d.L || 1.3;\n      if (d.t > dL) { const o = Math.max(0, 1 - (d.t - dL) / 0.7);")
+r("      if (d.t > 2.0) {","      if (d.t > dL + 0.7) {")
+
 # ---- nothing may assume the ground is at height 0: INKCO stands on a 10 m hill
 import re
 s,n1=re.subn(r'\bzo\.hbY\|\|zo\.cy\|\|(1\.\d|1)(?!\d)',r'hbAt(zo,\1)',s)
