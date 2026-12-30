@@ -53,3 +53,5 @@ Real houses: `blhouse.js`. `bhSpec(i)` turns a house on (only 0, the split-level
 Crawling: `blcrawl.js`. `crPose` solves arms and legs to points planted in the world, on top of the normal zombie pose; `crDoor` does the steps (`CRF` = footfalls); `crLegless` is the crawl for zombies with no legs. Test `art/tests/crj.js` (checks for pops between poses and sliding hands).
 
 Upgrade fountain: `blfount.js` (`ftBuild`, `ftUpdate`), replaces `psiBuild`. Test `art/tests/ftt.js` runs every weapon through it.
+
+The other six houses and cars: `blhouses.js`. `bhSpec` = lots, solid parts, cars; `bhSix` = the houses; `bhCar`; `bhMixMesh`/`bhPack` fold all plain parts of a house into one draw that slides from drained to colored (7 houses now cost fewer draws than 1 did). New exits in `bhCrawl`: `sill` (climb out and drop, optional `roof` to slide down) and `hatch`. Test `art/tests/bhx.js` runs all 15 exits. The game's render target now has 24-bit depth.

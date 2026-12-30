@@ -75,12 +75,12 @@ function crLeg(p,i,qH,tg,ft){const sd=i?1:-1,lg=i?p.legR:p.legL,kn=lg.userData.k
  const kk=_crv[5].copy(hj).addScaledVector(d,CR.LT*ca).addScaledVector(pl,CR.LT*Math.sqrt(1-ca*ca)),th=_crv[6].copy(kk).sub(hj).normalize(),sn=_crv[7].copy(hj).addScaledVector(d,L).sub(kk).normalize();
  const qA=crAim(CR.v0.th,'th',th,_crX,_crq[4]);lg.quaternion.copy(_crq[5].copy(qH).invert().multiply(qA));const qB=crAim(CR.v0.sh,'sh',sn,_crX,_crq[6]);kn.quaternion.copy(_crq[5].copy(qA).invert().multiply(qB));const qC=crAim(CR.v0.ft,'ft',ft,_crX,_crq[7]);an.quaternion.copy(_crq[5].copy(qB).invert().multiply(qC))}
 // shouldering the door and stumbling down the steps: one foot per tread, dropping his weight on each
-const CRF=[[-.95,0],[-.55,0],[-.15,0],[.28,0],[.68,0],[1.06,0],[1.40,1],[1.70,2],[2.0,3],[2.3,4],[2.6,5],[2.9,6],[3.28,7],[3.72,7],[4.1,7]],crFy=n=>1.3*(1-n/7);
-function crDoor(zo,s,dt,t){const m=zo.m,p=m.parts,g=m.group,S_=g.scale.x,F=CRF,k=m.moveMul<.2?.12:1;if(s.n===undefined){s.n=1;s.f=0;s.dv=0;s.dp=0;s.lead=Math.random()<.5?1:0}
- const st=F[s.n+1][1]>0&&F[s.n+1][1]<7,T=(st?.235:.20)*(s.n===2?1.5:1)/(s.v||(s.v=.9+Math.random()*.25));s.f+=dt*k/T;while(s.f>=1&&s.n<F.length-2){s.f-=1;s.n++;s.dv-=st?1.5:.7;if(s.D){_bhv.set(s.O.x,crFy(F[s.n][1]),s.O.z+F[s.n][0]);s.D.g.localToWorld(_bhv);const d=Math.hypot(P.x-_bhv.x,P.z-_bhv.z);if(d<16)sfx('cr_hand',clamp(1-d/16,.05,1)*.7,0,.05)}}
+const CRF=[[-.95,0],[-.55,0],[-.15,0],[.28,0],[.68,0],[1.06,0],[1.40,1],[1.70,2],[2.0,3],[2.3,4],[2.6,5],[2.9,6],[3.28,7],[3.72,7],[4.1,7]].map(([z,n])=>[z,1.3*(1-n/7)]),crFy=y=>y;
+function crDoor(zo,s,dt,t){const m=zo.m,p=m.parts,g=m.group,S_=g.scale.x,F=s.O.foot||CRF,k=m.moveMul<.2?.12:1;if(s.n===undefined){s.n=1;s.f=0;s.dv=0;s.dp=0;s.lead=Math.random()<.5?1:0}
+ const st=F[s.n+1][1]!==F[s.n][1]&&F[s.n+1][1]>0,T=(st?.235:.20)*(s.n===2?1.5:1)/(s.v||(s.v=.9+Math.random()*.25));s.f+=dt*k/T;while(s.f>=1&&s.n<F.length-2){s.f-=1;s.n++;s.dv-=st?1.5:.7;if(s.D){_bhv.set(s.O.x,crFy(F[s.n][1]),s.O.z+F[s.n][0]);s.D.g.localToWorld(_bhv);const d=Math.hypot(P.x-_bhv.x,P.z-_bhv.z);if(d<16)sfx('cr_hand',clamp(1-d/16,.05,1)*.7,0,.05)}}
  const f=Math.min(1,s.f),a=F[s.n-1],b=F[s.n],c=F[s.n+1],e=f*f*(3-2*f);s.dv+=(-210*s.dp-17*s.dv)*dt;s.dp+=s.dv*dt;
  // hips sit over the planted foot, then tip past it and fall onto the next one
- const hz=crL((a[0]+b[0])/2,(b[0]+c[0])/2,crL(f,f*f,st?.45:.15)),h0=crFy(Math.max(a[1],b[1])),h1=crFy(Math.max(b[1],c[1])),hy=crL(h0,h1,Math.pow(f,st?2.2:1))+.455+s.dp*.5+.02*Math.sin(Math.PI*f);
+ const hz=crL((a[0]+b[0])/2,(b[0]+c[0])/2,crL(f,f*f,st?.45:.15)),h0=crFy(Math.min(a[1],b[1])),h1=crFy(Math.min(b[1],c[1])),hy=crL(h0,h1,Math.pow(f,st?2.2:1))+.455+s.dp*.5+.02*Math.sin(Math.PI*f);
  crClean(zo);_bhv.set(s.O.x+s.jx,0,s.O.z+hz);s.D.g.localToWorld(_bhv);g.position.set(_bhv.x,s.D.g.position.y,_bhv.z);zo.x=_bhv.x;zo.z=_bhv.z;zo.rot=s.D.rot;g.rotation.set(0,zo.rot,0);m.setFrantic(1);m.setSpeed(0);m.update(t,dt,'walk');
  p.root.position.y=0;const pl=(s.n+s.lead)%2,sd=pl?1:-1,bash=crS(hz,-.8,-.25)*(1-crS(hz,.05,.5)),lean=(st?.30:.12)+.18*Math.sin(Math.PI*f)-s.dp*1.6;
  const qH=_crq[0].setFromEuler(_cre.set(.10+lean*.3,-sd*.16*Math.cos(Math.PI*f),sd*.09*Math.sin(Math.PI*f)));p.hips.quaternion.copy(qH);p.hips.position.set(sd*.035*Math.sin(Math.PI*f),hy/S_,0);
