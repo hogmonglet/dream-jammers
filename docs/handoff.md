@@ -8,7 +8,7 @@ Written Dec 29, 2026, so a new chat or project can pick this up cold. Read this,
 - **HUD test:** `prototype/hud-test/index.html`. Top corners and bottom left are done from Colin's sketches. It is not in the game yet, and bottom right is still to be drawn.
 - **Blender file:** `art/dream-jammers-models.blend`, every remodeled enemy and weapon plus the Tank.
 - **Playable class:** the Tank replaces the gray mannequin. His look, his melee (the Bubble Slap, `blslgame.js`), health pack toss (`blhpgame.js`), bait toss (`blbtgame.js`), bubble dome (`bldmgame.js`), defibrillator ultimate (`blultgame.js`) and body animation and idles (`blanim.js`) are in. His kit is complete except the Bubble Slap upgrade.
-- **Second class:** the Warrior cat (`cat.py`, `blct.js`, `ct.json`); `blclass.js` swaps classes with `setClass('tank'|'cat')`, key I. His body, speed, health, training sword and idles (`blcatgame.js`) and dash-slash (`blcatdash.js`, key F) are in. Roaring Meow, seed spit and Catpple Tree are not built.
+- **Second class:** the Warrior cat (`cat.py`, `blct.js`, `ct.json`); `blclass.js` swaps classes with `setClass('tank'|'cat')`, key I. His body, speed, health, training sword and idles (`blcatgame.js`) and dash-slash (`blcatdash.js`, key F) are in. Roaring Meow (`blcatmeow.js`, key G) is in. Seed spit and Catpple Tree are not built. `blshow.js` holds the weapon-in-view poses and aim camera; `HPS` in `game.py` holds zombie health scaling.
 
 ## Live artifacts (Colin's Claude account)
 - Game: https://claude.ai/artifact/EBW646qKcxMWX9qzKbZhYN

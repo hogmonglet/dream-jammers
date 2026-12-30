@@ -1,0 +1,27 @@
+
+// ================= ROARING MEOW (the cat's second ability). G: an enormous breath, the tiniest mew, one beat of nothing, and then it hits =================
+const MW={a:-1,mew:.27,hit:.42,end:1.75,cd:16,cdT:0,R:10,cone:.34,dmg:.5,uses:0,n:0,done:false,said:false,x:0,z:0,fx:0,fz:0,r:[],rt:9,k:0};
+Object.assign(SFXG,{mw_in:2.2,mw_mew:2.2,mw_boom:2.6,mw_ready:1});
+SFX.mw_in=t=>{nz('weapons',t,.24,'bandpass',500,2400,1.6,.4);tn('weapons',t,.24,'sine',180,420,.12)};
+SFX.mw_mew=t=>{tn('weapons',t,.05,'triangle',880,1420,.34);tn('weapons',t+.05,.09,'triangle',1420,980,.30);tn('weapons',t,.13,'sine',1760,1960,.08)};
+SFX.mw_boom=t=>{tn('weapons',t,.9,'sine',130,20,2.0,true);tn('weapons',t,.35,'sawtooth',210,38,.5);nz('weapons',t,.09,'highpass',900,3000,.8,1.0);nz('weapons',t,.75,'lowpass',2600,110,.9,1.3,true);for(let i=0;i<4;i++)nz('weapons',t+.10+i*.09,.10,'bandpass',R_(300,900),200,2,.5-.09*i)};
+SFX.mw_ready=t=>{tn('ui',t,.08,'triangle',990,1320,.18);tn('ui',t+.08,.14,'triangle',1320,1040,.16)};
+if(BLZ.on){const g=new THREE.RingGeometry(.80,1,48,1);for(let i=0;i<6;i++){const m=new THREE.Mesh(g,new THREE.MeshBasicMaterial({color:0xfff2c4,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide}));m.visible=false;m.raycast=()=>{};m.frustumCulled=false;scene.add(m);MW.r.push(m)}}
+function mwTry(){if(!catOn()||S.dead||PERCH.on||RND.phase==='fin')return false;if(MW.cdT>0||MW.a>=0&&MW.a<.8||dshBusy()){sfx('boxDeny',0,0,.3);return false}
+ MW.a=0;MW.cdT=MW.cd;MW.done=MW.said=false;MW.uses++;SWD.a=-1;SWD.q=false;SWD.k=0;SWD.out=0;SWD.put=-1;SWD.sy=0;DSH.a=-1;CTH.sword(false);sfx('mw_in');return true}
+function mwBlast(){const fx=-Math.sin(P.yaw),fz=-Math.cos(P.yaw);MW.x=P.x;MW.z=P.z;MW.y=(P.y||0)+1.25;MW.fx=fx;MW.fz=fz;MW.rt=0;let n=0;
+ for(const o of ZS.slice()){if(o.dead||o.gone||o.sp&&o.sp.k)continue;const dx=o.x-P.x,dz=o.z-P.z,d=Math.hypot(dx,dz)||.01,al=(dx*fx+dz*fz)/d;if(d>MW.R||al<(d<2.4?-.2:MW.cone))continue;if(segHitsWall(P.x,1.2+P.y,P.z,o.x,1.2+P.y,o.z))continue;n++;const f=1-d/MW.R,ux=dx/d*.55+fx*.45,uz=dz/d*.55+fz*.45,l=Math.hypot(ux,uz)||1,dir=new THREE.Vector3(ux/l,.2,uz/l);o.wind=0;o.m.cancelAttack&&o.m.cancelAttack();o.cool=Math.max(o.cool||0,1.4);
+  const y=o.fl?(o.cy||2.5):1.1+tH(o.x,o.z);o.m.group.updateMatrixWorld(true);o.m.damage('torso',MEL.dmg*MW.dmg*melR()*GT.dmgMul,new THREE.Vector3(o.x,y,o.z),dir,{carve:true,kind:'bullet',weapon:'melee'});if(o.dead)continue;if(o.fl||o.pt)knock(o,dir,o.pt?9:16);else launch(o,dir.x,dir.z,3.4+4.6*f,4.4+2.6*f)}
+ for(let i=0;i<46;i++){const a=(Math.random()-.5)*2.3,c=Math.cos(a),s=Math.sin(a),ux=fx*c-fz*s,uz=fz*c+fx*s,v=7+Math.random()*13,h=.62+Math.random()*.25;ppEmit(P.x+ux*.9,P.y+.12+Math.random()*.5,P.z+uz*.9,ux*v,.5+Math.random()*2.2,uz*v,h,h*.96,h*.86,.45+Math.random()*.4)}
+ tgtNear(P.x+fx*3,1.6+P.y,P.z+fz*3,3,MEL.dmg*MW.dmg*melR());MW.n+=n;sfx('mw_boom');P.shake=1;M.fovK=Math.max(M.fovK,.85);S.hitT=n?.16:S.hitT;M.vx-=fx*7.5;M.vz-=fz*7.5}
+function mwPose(o,dt){const a=MW.a,i=poB(0,.20,.25,.30,a),w=poB(.25,.29,.37,.42,a),b=poB(.41,.46,.62,.95,a),e=poB(.86,1.02,1.45,1.74,a);
+ o.x=.34*i-.20*w+.50*b-.05*e;o.cr=-.05*i+.03*w+.24*b;o.sh=.085*i+.03*b;o.hx=.30*i-.02*w-.30*b;o.br=.10*i;o.lu=.9*b;o.ear=.6*i-.2*w+1.0*b;o.tail=1.0*i-.3*w+1.1*b;
+ // a paw cupped to his mouth to call; afterwards the same paw goes over his mouth, and he checks whether anyone saw
+ o.la=poB(.02,.14,.40,.46,a)+e;o.lx=e>.01?-.06:-.30;o.ly=e>.01?.60:.60;o.lz=e>.01?-.42:-.44;o.eo=.6*Math.min(1,o.la);o.hy=.55*poB(1.10,1.18,1.26,1.34,a)-.55*poB(1.32,1.40,1.50,1.62,a);MW.k=i}
+function mwUpdate(dt){if(!BLZ.on)return;const c0=MW.cdT;MW.cdT=Math.max(0,MW.cdT-dt);if(c0>0&&MW.cdT<=0&&CTH)sfx('mw_ready',0,0,.2);
+ if(MW.a>=0){if(S.dead||!CTH)MW.a=-1;else{MW.a+=dt;if(!MW.said&&MW.a>=MW.mew){MW.said=true;sfx('mw_mew');FLOATS.push({p:new THREE.Vector3(P.x-Math.sin(P.yaw)*.7+Math.cos(P.yaw)*.55,1.75+(P.y||0),P.z-Math.cos(P.yaw)*.7-Math.sin(P.yaw)*.55),s:'mew',t:.12})}if(!MW.done&&MW.a>=MW.hit){MW.done=true;mwBlast()}
+   if(MW.a>.80&&(mouseDown||keys.w||keys.a||keys.s||keys.d||SWD.a>=0||DSH.a>=0)||MW.a>=MW.end)MW.a=-1}
+  const hs=CLASSES.cat.head,p=MW.a<0?0:poB(0,.18,.26,.30,MW.a),q=MW.a<0?0:poB(.25,.28,.36,.42,MW.a);if(CTH)CH.head.scale.set(hs*(1+.17*p-.06*q),hs*(1-.03*p+.03*q),hs*(1+.12*p-.03*q))}
+ MW.rt+=dt;MW.r.forEach((m,i)=>{const u=(MW.rt-i*.045)/.42;m.visible=u>0&&u<1;if(!m.visible)return;const e=1-(1-u)*(1-u),d=.5+e*8.5;m.position.set(MW.x+MW.fx*d,MW.y+e*.5,MW.z+MW.fz*d);m.lookAt(MW.x+MW.fx*(d+5),MW.y+e*.5,MW.z+MW.fz*(d+5));const s=.18+e*4.2;m.scale.set(s*1.25,s*.72,1);m.material.opacity=(1-u)*(1-u)*.85})}
+function mwReset(){MW.a=-1;MW.cdT=0;MW.rt=9;for(const m of MW.r)m.visible=false}
+{const d0=drawSinkHUD;drawSinkHUD=function(){d0();if(S.dead||!catOn())return;const x=hx,u=VH/720,cx=VW/2-104*u,cy=VH-58*u,r=18*u,ok=MW.cdT<=0,f=ok?1:1-MW.cdT/MW.cd,c=ok?'#ffb86b':'#aeb4cc';x.save();x.lineWidth=5*u;x.strokeStyle='rgba(0,0,0,.55)';x.beginPath();x.arc(cx,cy,r,0,6.283);x.stroke();x.strokeStyle=ok?'#ffb86b':'#7d8298';x.beginPath();x.arc(cx,cy,r,-1.5708,-1.5708+6.283*f);x.stroke();x.strokeStyle=c;x.fillStyle=c;x.lineWidth=2.4*u;x.lineCap='round';x.beginPath();x.arc(cx-7*u,cy,2.6*u,0,6.283);x.fill();for(let i=0;i<3;i++){x.beginPath();x.arc(cx-7*u,cy,(6.5+4.5*i)*u,-.75,.75);x.stroke()}x.font='700 '+11*u+'px sans-serif';x.textAlign='center';x.fillText(ok?'G':Math.ceil(MW.cdT)+'',cx,cy+33*u);x.restore()}}

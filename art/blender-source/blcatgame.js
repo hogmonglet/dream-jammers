@@ -26,7 +26,7 @@ function swHit(){const D=SWD.K[SWD.k],fx=-Math.sin(P.yaw),fz=-Math.cos(P.yaw);le
   if(!o.dead){if(SWD.k===3)launch(o,dir.x,dir.z,2.8,3.4);else{const s=SWD.k===1?1:-1;knock(o,new THREE.Vector3(dir.x*.8-dir.z*s*.6,0,dir.z*.8+dir.x*s*.6),7)}}
   for(let i=0;i<7;i++)flk(o.x,y,o.z,(Math.random()-.5)*4+dir.x*2,Math.random()*3,(Math.random()-.5)*4+dir.z*2,i%3?0xffffff:0xffe95c,.018+Math.random()*.018,.30,0)}
  tgtNear(P.x+fx*1.6,1.4+(P.y||0),P.z+fz*1.6,1.6,MEL.dmg*D.dmg*melR()*OC.dmg());SWD.hits+=n;if(n){sfx('sw_hit',0,0,.02);P.shake=Math.min(1,P.shake+(SWD.k===3?.42:.24)*GT.shake);S.hitT=.12}return n}
-{const m0=meleeAttack;if(BLZ.on)meleeAttack=function(){if(!catOn())return m0();if(S.dead)return;if(SWD.a>=0||P.mCd>0||SWD.cool>0){SWD.q=true;return}swGo()}}
+{const m0=meleeAttack;if(BLZ.on)meleeAttack=function(){if(!catOn())return m0();if(S.dead)return;if(MW.a>=0&&MW.a<.7)return;if(SWD.a>=0||P.mCd>0||SWD.cool>0){SWD.q=true;return}swGo()}}
 // the arc the blade leaves behind
 if(BLZ.on){const N=44,g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(N*2*3),3));g.setAttribute('color',new THREE.BufferAttribute(new Float32Array(N*2*3),3));const ix=[];for(let i=0;i<N-1;i++)ix.push(i*2,i*2+1,i*2+2,i*2+1,i*2+3,i*2+2);g.setIndex(ix);const m=new THREE.Mesh(g,new THREE.MeshBasicMaterial({vertexColors:true,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide}));m.visible=false;m.frustumCulled=false;m.raycast=()=>{};scene.add(m);SWD.m=m;SWD.N=N}
 function swTrail(dt){const m=SWD.m;if(!m||!catOn())return;for(const q of SWD.T)q.t+=dt;while(SWD.T.length&&SWD.T[0].t>.13)SWD.T.shift();const D=SWD.K[SWD.k],on=SWD.a>=0&&SWD.a>(SWD.k===3?.08:.07)&&SWD.a<(SWD.k===3?.44:.21)||DSH.a>.07&&DSH.a<.34;
@@ -42,8 +42,8 @@ const CIDLE=[
 const CO={id:-1,it:0,wait:3,still:0,last:-1,ev:-1,n:0,tail:0,ear:0};
 const _co={};
 function catAnim(dt,mv,busy){const o=_co;for(const k of['cr','x','y','z','hx','hy','hz','sh','br','lu','la','rx','tail','ear','eo'])o[k]=0;o.lx=PO.lx;o.ly=PO.ly;o.lz=PO.lz;SWD.cool=Math.max(0,SWD.cool-dt);SWD.w=0;SWD.sy=0;
- const sw=SWD.a>=0||SWD.out>0||SWD.put>=0,act=busy||sw||mv>.12||S.hurtT>0||S.dead;CO.still=act?0:CO.still+dt;
- if(DSH.a>=0)dshPose(o,dt);else if(SWD.a>=0){const D=SWD.K[SWD.k],a0=SWD.a,sp=SWD.k===1&&!SWD.first?.03:0;SWD.a+=dt;const a=SWD.a;if(!SWD.hit&&a>=D.at-sp){SWD.hit=true;swHit()}skAt(SK[SWD.k],Math.min(a+sp,D.d),_sk);o.la=1;o.lx=_sk[0];o.ly=_sk[1];o.lz=_sk[2];SWD.B.set(_sk[3],_sk[4],_sk[5]);SWD.w=1;o.eo=.6;
+ const sw=MW.a>=0||SWD.a>=0||SWD.out>0||SWD.put>=0,act=busy||sw||mv>.12||S.hurtT>0||S.dead;CO.still=act?0:CO.still+dt;
+ if(DSH.a>=0)dshPose(o,dt);else if(MW.a>=0)mwPose(o,dt);else if(SWD.a>=0){const D=SWD.K[SWD.k],a0=SWD.a,sp=SWD.k===1&&!SWD.first?.03:0;SWD.a+=dt;const a=SWD.a;if(!SWD.hit&&a>=D.at-sp){SWD.hit=true;swHit()}skAt(SK[SWD.k],Math.min(a+sp,D.d),_sk);o.la=1;o.lx=_sk[0];o.ly=_sk[1];o.lz=_sk[2];SWD.B.set(_sk[3],_sk[4],_sk[5]);SWD.w=1;o.eo=.6;
   if(SWD.k===1){const w=poB(0,.05,.09,.13,a+sp),c=poB(.10,.15,.24,.36,a+sp);o.y+=.42*w-.55*c;o.x+=.14*w-.30*c;o.cr+=-.03*w+.12*c;o.z+=-.10*w+.08*c;o.lu=c;o.hy+=-.25*w+.30*c}
   else if(SWD.k===2){const c=poB(.05,.12,.20,.34,a);o.y+=-.40*(1-poS(.04,.11,a))+.55*c;o.x+=-.18*c;o.cr+=.10*c;o.z+=-.10*c;o.lu=c;o.hy+=-.34*c}
   else{const u=poS(.09,.42,a);SWD.sy=u>=1?0:u*Math.PI*2;const c=poB(.03,.12,.38,.54,a);o.cr+=.17*c;o.x+=-.12*c;o.z+=.12*c;o.lu=.6*c;o.sh+=.03*c}
@@ -53,9 +53,9 @@ function catAnim(dt,mv,busy){const o=_co;for(const k of['cr','x','y','z','hx','h
  else if(act){CO.id=-1;CO.wait=1.2+Math.random()*1.4}
  else{const near=CO.still>1.1&&ZS.some(z=>!z.dead&&!z.gone&&Math.hypot(z.x-P.x,z.z-P.z)<9);o.rx=poS(1.4,2.2,CO.still)*(near?0:1);if(CO.id<0){CO.wait-=dt;if(CO.wait<=0&&CO.still>2&&!near){let k;do{k=Math.floor(Math.random()*CIDLE.length)}while(k===CO.last);if(CO.n===0)k=0;CO.n++;CO.id=CO.last=k;CO.it=0;CO.ev=-1}}
   if(CO.id>=0){CO.it+=dt;const D=CIDLE[CO.id],u=CO.it/D.d;if(u>=1||near){CO.id=-1;CO.wait=1.4+Math.random()*2.2}else D.f(u,o)}const k=poS(.2,1.2,CO.still);o.z+=.035*Math.sin(S.time*.8)*k;o.y+=.04*Math.sin(S.time*.5+1)*k}
- const K=DSH.a>=0?1300:SWD.a>=0?900:act?380:130,C=DSH.a>=0?56:SWD.a>=0?46:act?28:20;for(const k of['cr','x','y','z','hx','hy','hz','sh','br','lu'])for(let i=0;i<2;i++){const h=Math.min(dt,.05)/2;PO.v[k]=(PO.v[k]||0)+((o[k]-PO[k])*K-(PO.v[k]||0)*C)*h;PO[k]+=PO.v[k]*h}
+ const K=DSH.a>=0||MW.a>=0?1300:SWD.a>=0?900:act?380:130,C=DSH.a>=0||MW.a>=0?56:SWD.a>=0?46:act?28:20;for(const k of['cr','x','y','z','hx','hy','hz','sh','br','lu'])for(let i=0;i<2;i++){const h=Math.min(dt,.05)/2;PO.v[k]=(PO.v[k]||0)+((o[k]-PO[k])*K-(PO.v[k]||0)*C)*h;PO[k]+=PO.v[k]*h}
  PO.la+=(o.la-PO.la)*Math.min(1,dt*(sw?45:9));PO.eo+=(o.eo-PO.eo)*Math.min(1,dt*20);PO.rx+=(o.rx-PO.rx)*Math.min(1,dt*(act?16:3));if(o.la>0){const q=DSH.a>=0?Math.min(1,dt*32):SWD.a>=0?1:Math.min(1,dt*(sw?18:9));PO.lx+=(o.lx-PO.lx)*q;PO.ly+=(o.ly-PO.ly)*q;PO.lz+=(o.lz-PO.lz)*q}else if(PO.la<.02){PO.lx=-.6;PO.ly=-.1;PO.lz=-.2}
  CO.tail+=(o.tail-CO.tail)*Math.min(1,dt*6);CTH.tailUp=CO.tail;CTH.ear=o.ear}
 // turn the paw so the blade points along SWD.B (in his own space)
 function swTurn(hd){if(SWD.w<=0||!CTH.sH.g.visible)return;const R=CH.R;_cat1.copy(SWD.B).normalize().transformDirection(R.matrixWorld);hd.getWorldPosition(_cat2);hd.parent.getWorldPosition(_cat3);_cat2.sub(_cat3).normalize();const d=_cat2.dot(_cat1);_cat2.addScaledVector(_cat1,-d);if(_cat2.lengthSq()<1e-4)_cat2.set(0,-1,0).addScaledVector(_cat1,_cat1.y);_cat2.normalize().negate();_cat1.negate();_cat3.crossVectors(_cat2,_cat1).normalize();_catm.makeBasis(_cat3,_cat2,_cat1);_catq.setFromRotationMatrix(_catm);hd.parent.getWorldQuaternion(_catr).invert().multiply(_catq);hd.quaternion.slerp(_catr,SWD.w)}
-function swReset(){dshReset();SWD.a=-1;SWD.out=0;SWD.put=-1;SWD.k=0;SWD.q=false;SWD.cool=0;SWD.sy=0;SWD.w=0;SWD.T.length=0;if(SWD.m)SWD.m.visible=false;if(CLASSES.cat&&CLASSES.cat.h)CLASSES.cat.h.sword(false)}
+function swReset(){dshReset();mwReset();SWD.a=-1;SWD.out=0;SWD.put=-1;SWD.k=0;SWD.q=false;SWD.cool=0;SWD.sy=0;SWD.w=0;SWD.T.length=0;if(SWD.m)SWD.m.visible=false;if(CLASSES.cat&&CLASSES.cat.h)CLASSES.cat.h.sword(false)}
