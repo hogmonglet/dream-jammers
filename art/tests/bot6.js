@@ -32,6 +32,7 @@ function BOT(A){
     if(RND.phase==='active'&&S.zLeft<=2&&RND.spawned>=S.zTotal){const e=ZS.filter(z=>!z.dead&&!z.gone).sort((a,b)=>dist(a)-dist(b))[0];if(e&&(dist(e)>9||!navLOS(P.x,P.z,e.x,e.z))){goal={k:'hunt',x:e.x,z:e.z,r:e.fl?5:3};return}}
   const gun=own.some(i=>i>0&&i!==11&&wOK(i));
   if(typeof ultTry==='function'&&ULT.chg>=100&&!S.dead&&ZS.filter(z=>!z.dead&&!z.gone&&Math.hypot(z.x-P.x,z.z-P.z)<5).length>=3)ultTry();
+  if(typeof dshTry==='function'&&CLS==='cat'&&DSH.cdT<=0&&!S.dead&&P.pitch<.3){const fx=-Math.sin(P.yaw),fz=-Math.cos(P.yaw);if(ZS.filter(z=>{if(z.dead||z.gone||z.fl)return false;const dx=z.x-P.x,dz=z.z-P.z,al=dx*fx+dz*fz;return al>.5&&al<9&&Math.abs(dx*fz-dz*fx)<1.4}).length>=2)dshTry()}
   if(typeof dmTry==='function'&&DOM.cdT<=0&&!S.dead&&S.hp<110&&ZS.filter(z=>!z.dead&&!z.gone&&Math.hypot(z.x-P.x,z.z-P.z)<5).length>=3)dmTry();
   if(typeof btTry==='function'&&BAI.cdT<=0&&!S.dead&&ZS.filter(z=>!z.dead&&!z.gone&&!z.fl&&!z.pt&&Math.hypot(z.x-P.x,z.z-P.z)<7).length>=4)btTry();
   if(typeof hpTry==='function'&&S.hp<S.hpMax-50&&HPK.cdT<=0&&!S.dead)hpTry(true);
