@@ -41,3 +41,5 @@ Colin works from his phone and does not playtest, so everything is checked headl
 - Tank kit: Bubble Slap upgrade.
 
 Low gravity round: `bllowg.js` (`LG`), test `art/tests/lgt.js`. `LG.first` and `LG.every` set which rounds.
+
+Lights Out round: `blhaze.js` (`LO`), test `art/tests/lot.js`. It runs last before the render and overrides fog, light and sky brightness while it is on.
