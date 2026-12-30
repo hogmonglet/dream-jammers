@@ -373,3 +373,4 @@ Models are now sculpted in Blender from Colin's sketches and descriptions. Enemy
 - **Built for the two notes above (Dec 30, Claude's choices, not reviewed):** each Tendril braid unwinds into three gripping toes with glowing nerve-ending tips and a contact shadow; the body hangs limp and sways late, joint by joint, while the braids slowly writhe. The Dragger's weak point moved from the removed dots to the one big eyeball.
 - **Tendril (Dec 30):** Colin on the limp sway: "Perfect", locked. Toes go longer, with "the root look".
 - **Dragger head (Dec 30):** Colin: the texturing "looks a little stretched... makes him look like an almond or something lol".
+- **Dragger look (Dec 30):** Colin: "he looks alright for now! We'll see if I've got notes later". Leave the smooth snout as is.
