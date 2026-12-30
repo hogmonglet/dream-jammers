@@ -43,3 +43,5 @@ Colin works from his phone and does not playtest, so everything is checked headl
 Low gravity round: `bllowg.js` (`LG`), test `art/tests/lgt.js`. `LG.first` and `LG.every` set which rounds.
 
 Lights Out round: `blhaze.js` (`LO`), test `art/tests/lot.js`. It runs last before the render and overrides fog, light and sky brightness while it is on.
+
+Going back to the color: `blhome.js` (`HOME`: house stems `HMV`, carried light), test `art/tests/hmt.js`. `art/tests/haudio.cjs tour|solo|walk` renders the real game music to a file. Open: a memory for each house, in Colin's words.
