@@ -39,3 +39,5 @@ Colin works from his phone and does not playtest, so everything is checked headl
 - Other classes to model from `class-character-sheet.png`: Psychic, Engineer, Warrior.
 - HUD bottom right, then moving the new HUD into the game.
 - Tank kit: Bubble Slap upgrade.
+
+Low gravity round: `bllowg.js` (`LG`), test `art/tests/lgt.js`. `LG.first` and `LG.every` set which rounds.
