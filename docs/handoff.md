@@ -47,3 +47,5 @@ Lights Out round: `blhaze.js` (`LO`), test `art/tests/lot.js`. It runs last befo
 Going back to the color: `blhome.js` (`HOME`: house stems `HMV`, carried light), test `art/tests/hmt.js`. `art/tests/haudio.cjs tour|solo|walk` renders the real game music to a file. Open: a memory for each house, in Colin's words.
 
 TV house memory: `blmem.js` (`MEM`), test `art/tests/tvt.js`; `haudio.cjs tv` renders its sound. Open: a real laughing recording, and memories for the other houses.
+
+Real houses: `blhouse.js`. `bhSpec(i)` turns a house on (only 0, the split-level, so far); `bhBuild` makes it; `D.ops` lists its exits as paths (time, forward, hip height, lean); `bhAnim` plays them; `bhLawn` is the feathered yard; `bhWagon` the car. Test `art/tests/bht.js`. Next: the other six houses (ranch roof angular), then INKCO on its hill. Watch draw calls: this one house cost about 60.
