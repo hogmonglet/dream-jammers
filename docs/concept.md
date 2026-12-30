@@ -374,3 +374,6 @@ Models are now sculpted in Blender from Colin's sketches and descriptions. Enemy
 - **Tendril (Dec 30):** Colin on the limp sway: "Perfect", locked. Toes go longer, with "the root look".
 - **Dragger head (Dec 30):** Colin: the texturing "looks a little stretched... makes him look like an almond or something lol".
 - **Dragger look (Dec 30):** Colin: "he looks alright for now! We'll see if I've got notes later". Leave the smooth snout as is.
+- **Roaring Meow (Dec 30):** Colin isn't a fan of the look-around after the roar: "It just looks like he was shaking his head". Remove it.
+- **Apple seed spit built (Dec 30, Claude's numbers, not reviewed):** B. Flips an apple over his head, one bite, chews, spits nine seeds in a line toward the crosshair. Seeds sprout into snares for 7 seconds, 12 second cooldown, a seed that hits a zombie hurts a little and snares it.
+- **Catpple Tree built (Dec 30, Claude's numbers, not reviewed; the Dec 18 sketch file is not in the repo, so it was made from the written notes):** Z, charged by kills and damage taken like the Tank's. Hold to aim the shadow, let go to plant. He spits one giant seed. 10 seconds of apples inside the shadow, each leaves snaring sprouts. Claude's additions: the tree wakes, blinks and glares; cat ears in the leaves and the shadow; cat faces on the apples, from his crest.

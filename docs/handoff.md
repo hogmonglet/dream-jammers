@@ -8,7 +8,7 @@ Written Dec 29, 2026, so a new chat or project can pick this up cold. Read this,
 - **HUD test:** `prototype/hud-test/index.html`. Top corners and bottom left are done from Colin's sketches. It is not in the game yet, and bottom right is still to be drawn.
 - **Blender file:** `art/dream-jammers-models.blend`, every remodeled enemy and weapon plus the Tank.
 - **Playable class:** the Tank replaces the gray mannequin. His look, his melee (the Bubble Slap, `blslgame.js`), health pack toss (`blhpgame.js`), bait toss (`blbtgame.js`), bubble dome (`bldmgame.js`), defibrillator ultimate (`blultgame.js`) and body animation and idles (`blanim.js`) are in. His kit is complete except the Bubble Slap upgrade.
-- **Second class:** the Warrior cat (`cat.py`, `blct.js`, `ct.json`); `blclass.js` swaps classes with `setClass('tank'|'cat')`, key I. His body, speed, health, training sword and idles (`blcatgame.js`) and dash-slash (`blcatdash.js`, key F) are in. Roaring Meow (`blcatmeow.js`, key G) is in. Seed spit and Catpple Tree are not built. `blshow.js` holds the weapon-in-view poses and aim camera; `HPS` in `game.py` holds zombie health scaling.
+- **Second class:** the Warrior cat (`cat.py`, `blct.js`, `ct.json`); `blclass.js` swaps classes with `setClass('tank'|'cat')`, key I. His body, speed, health, training sword and idles (`blcatgame.js`) and dash-slash (`blcatdash.js`, key F) are in. Roaring Meow (`blcatmeow.js`, key G) is in. Seed spit (key B) and Catpple Tree (key Z, hold and release) are in `blcattree.js`; the tree is sculpted by `tree.py` into `tr.json`, and `tview.cjs` renders it alone. `blshow.js` holds the weapon-in-view poses and aim camera; `HPS` in `game.py` holds zombie health scaling.
 
 ## Live artifacts (Colin's Claude account)
 - Game: https://claude.ai/artifact/EBW646qKcxMWX9qzKbZhYN
@@ -79,3 +79,5 @@ Tendril walk, second pass (Dec 30): replaces the springy version above. `gait` t
 Tendril feet and sway (Dec 30): `clawMesh`/`claw`/`clawLimp` in `blt2.js` are the toes; `SW`, `s1`, `s2` in the puppet pose are the limp sway (one sway per walk cycle). Tests: `toe.js` (toes never stretch, even when the enemy is moved), `eye.js` (Dragger weak point).
 
 Tendril roots (Dec 30): `claw` in `blt2.js` now draws three long roots with a side rootlet each; `seedRoots` gives every root its own length and curl, `f.gl` is how far it has crept out. Dragger's folds are carved in `neuro.py` (`g3`, `cw`, `jw`); rerun it to rebuild `n.json`.
+
+Camera on hills (Dec 30): the camera and the gun's aim point now follow the ground under the player (`tH`), so INKCO is no longer seen from shin height. Test: `art/tests/camh.js`; the cat's new abilities: `art/tests/cattest.js`.

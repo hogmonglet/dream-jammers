@@ -183,9 +183,9 @@ r("mel=P.mT>0?Math.sin((1-P.mT/.28)*Math.PI):0;","pun=slCurve(),puA=Math.abs(pun
 r("if(TKH){C.chest.rotation.x-=.07;","if(TKH){C.chest.rotation.x-=.07+.10*Math.max(0,pun);C.chest.rotation.y-=pun>0?.62*pun:.42*pun;")
 r("_tw.lerp(_tw2,wA)}\n","_tw.lerp(_tw2,wA*(1-puA))}\n if(puA>0){if(pun<0)chWorld(-1.15,pelWY+.52,.10,_cv.e);else chWorld(SLP.tx,pelWY+(SLP.big?.98:.90),SLP.tz,_cv.e);_tw.lerp(_cv.e,puA)}\n")
 r("_cv.c.set(-rx*.45-fx*.35,-.6+.2*A,-rz*.45-fz*.35);if(gm&&gm.bow","_cv.c.set(-rx*.45-fx*.35,-.6+.2*A,-rz*.45-fz*.35);{const ep=Math.max(puA,TKH?PO.eo:0);if(ep>0)_cv.c.lerp(_b3.set(-rx*.9-fx*.3,-.25+(TKH?.75*PO.pr:0),-rz*.9-fz*.3),ep)}if(gm&&gm.bow")
-r("flkUpdate(dt)}","slUpdate(dt);if(TKH)tossUpdate(dt);hpUpdate(dt);btUpdate(dt);dmUpdate(dt);ultUpdate(dt);dshUpdate(dt);mwUpdate(dt);swTrail(dt);flkUpdate(dt)}")
+r("flkUpdate(dt)}","slUpdate(dt);if(TKH)tossUpdate(dt);hpUpdate(dt);btUpdate(dt);dmUpdate(dt);ultUpdate(dt);dshUpdate(dt);mwUpdate(dt);spUpdate(dt);swTrail(dt);flkUpdate(dt)}")
 r("function w3Reset(){","function w3Reset(){slReset();hpReset();btReset();dmReset();ultReset();swReset();")
-r("{const r1=wpnReset;wpnReset=function(){r1();kxReset();if(BLZ.on){rkReset();lwReset();w3Reset()}}}",open('blslgame.js').read()+open('blanim.js').read()+open('blhpgame.js').read()+open('blbtgame.js').read()+open('bldmgame.js').read()+open('blultgame.js').read()+open('blclass.js').read()+open('blshow.js').read()+open('blcatgame.js').read()+open('blcatdash.js').read()+open('blcatmeow.js').read()+open('bllowg.js').read()+open('blhaze.js').read()+open('blhome.js').read()+open('blmem.js').read()+open('blcrawl.js').read()+open('bllimb.js').read()+open('blneuro.js').read()+'NEU.d='+open('n.json').read()+';\n'+open('blpaint.js').read()+open('blinkco.js').read()+open('blhouse.js').read()+open('blhouses.js').read()+open('blfount.js').read()+"\n{const r1=wpnReset;wpnReset=function(){r1();kxReset();if(BLZ.on){rkReset();lwReset();w3Reset()}}}")
+r("{const r1=wpnReset;wpnReset=function(){r1();kxReset();if(BLZ.on){rkReset();lwReset();w3Reset()}}}",open('blslgame.js').read()+open('blanim.js').read()+open('blhpgame.js').read()+open('blbtgame.js').read()+open('bldmgame.js').read()+open('blultgame.js').read()+open('blclass.js').read()+open('blshow.js').read()+open('blcatgame.js').read()+open('blcatdash.js').read()+open('blcatmeow.js').read()+open('blcattree.js').read().replace('const BTR={d:null','const BTR={d:'+open('tr.json').read())+open('bllowg.js').read()+open('blhaze.js').read()+open('blhome.js').read()+open('blmem.js').read()+open('blcrawl.js').read()+open('bllimb.js').read()+open('blneuro.js').read()+'NEU.d='+open('n.json').read()+';\n'+open('blpaint.js').read()+open('blinkco.js').read()+open('blhouse.js').read()+open('blhouses.js').read()+open('blfount.js').read()+"\n{const r1=wpnReset;wpnReset=function(){r1();kxReset();if(BLZ.on){rkReset();lwReset();w3Reset()}}}")
 r("if(k==='f')PERF.show=!PERF.show;","if(k==='o')PERF.show=!PERF.show;if(k==='f'&&!e.repeat)hpTry();")
 r("_tw.lerp(_cv.e,puA)}\n","_tw.lerp(_cv.e,puA)}\n if(TKH&&PO.la>.002&&puA<.01){chWorld(PO.lx,pelWY+PO.ly,PO.lz,_cv.e);_tw.lerp(_cv.e,PO.la)}if(TKH&&PO.pr>.002)_tw.lerp(dmPalm(_cv.e),PO.pr);\n")
 r(" pelY=Math.max(.34,pelY);"," if(TKH){tkAnim(dt,mv,CHA.hold>0||rel>0||ADSS.v>.05||mouseDown||slK>.05||dK>.05||air>.3||crK>.1,pun);pelY-=PO.cr;pelY=Math.max(.34,pelY)+Math.max(0,PO.hop)}else pelY=Math.max(.34,pelY);")
@@ -424,6 +424,15 @@ r("debris.push({ g, v, w, t: 0, bounced: false });","{ const d = { g, v, w, t: 0
 r("      bx.setFromObject(g);\n","      if (d.chain) bx.min.y = 1e9; else if (d.rag) { bx.makeEmpty(); g.updateMatrixWorld(true); g.traverse(o => { if (o.isMesh && !o.userData.tube) bx.expandByObject(o); }); if (bx.isEmpty()) bx.min.y = 1e9; } else bx.setFromObject(g);\n")
 r("      if (d.t > 1.3) { const o = Math.max(0, 1 - (d.t - 1.3) / 0.7);","      if (d.rag) d.rag(dt); const dL = d.L || 1.3;\n      if (d.t > dL) { const o = Math.max(0, 1 - (d.t - dL) / 0.7);")
 r("      if (d.t > 2.0) {","      if (d.t > dL + 0.7) {")
+
+# ---- the rest of the cat's kit (Dec 30): B seeds, Z tree
+r("if(k==='b'&&!e.repeat)dmTry();","if(k==='b'&&!e.repeat)CTH?spTry():dmTry();")
+r("if(k==='z'&&!e.repeat)ultTry();","if(k==='z'&&!e.repeat)CTH?trTry():ultTry();")
+r("ultCharge(100)}if(k==='g'","ultCharge(100);trCharge(100)}if(k==='g'")
+
+# ---- the camera climbs hills with him (Dec 30). Only the jump part of his height is softened, never the ground under him
+r("cam.position.set(cp.x,ah_+P.y*(.85+(BLZ.on?.22*LG.k:0))-moveCamDip(),cp.z);","const cgy=tH(P.x,P.z),cjy=P.y-cgy;cam.position.set(cp.x,Math.max(ah_+cgy+cjy*(.85+(BLZ.on?.22*LG.k:0))-moveCamDip(),tH(cp.x,cp.z)+.45),cp.z);")
+assert s.count("1.0+P.y*.5-moveCamDip()*.6+Math.tan(pit)*20")==2;s=s.replace("1.0+P.y*.5-moveCamDip()*.6+Math.tan(pit)*20","1.0+tH(P.x,P.z)*.5+P.y*.5-moveCamDip()*.6+Math.tan(pit)*20")   # the gun aims at the same point the camera looks at
 
 # ---- nothing may assume the ground is at height 0: INKCO stands on a 10 m hill
 import re
