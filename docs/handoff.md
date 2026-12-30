@@ -49,3 +49,5 @@ Going back to the color: `blhome.js` (`HOME`: house stems `HMV`, carried light),
 TV house memory: `blmem.js` (`MEM`), test `art/tests/tvt.js`; `haudio.cjs tv` renders its sound. Open: a real laughing recording, and memories for the other houses.
 
 Real houses: `blhouse.js`. `bhSpec(i)` turns a house on (only 0, the split-level, so far); `bhBuild` makes it; `D.ops` lists its exits as paths (time, forward, hip height, lean); `bhAnim` plays them; `bhLawn` is the feathered yard; `bhWagon` the car. Test `art/tests/bht.js`. Next: the other six houses (ranch roof angular), then INKCO on its hill. Watch draw calls: this one house cost about 60.
+
+Crawling: `blcrawl.js`. `crPose` solves arms and legs to points planted in the world, on top of the normal zombie pose; `crDoor` does the steps (`CRF` = footfalls); `crLegless` is the crawl for zombies with no legs. Test `art/tests/crj.js` (checks for pops between poses and sliding hands).
