@@ -72,8 +72,8 @@ function bhBuild(i,C){const{g,u,it,grp}=C,T=bhTex(C),S=bhSpec(i);for(const c of 
  for(const[l,m]of[[P,M.leaf],[A,M.flA],[B,M.flB]])grp.add(new THREE.Mesh(C.merge(l),m));
  // ---- where they come out. Points are in the house's own space; the walk starts at the last key
  // [time 0..1, forward from the opening, hip height above the ground there, lean]
- D.ops=[{n:'garage',cr:1,x:gcx+.75,z:gz,jx:.55,z0:-1.75,z1:1.05,sp:1.05,up:1.35,s:'bh_gar'},
-  {n:'window',cr:1,x:bw.x,z:zF,jx:.05,z0:-1.10,z1:.95,sp:.80,up:1.35,s:'bh_win'},
+ D.ops=[{n:'garage',cr:1,x:gcx+.75,z:gz,jx:.55,z0:-1.75,z1:1.05,sp:1.05,up:.98,s:'bh_gar'},
+  {n:'window',cr:1,x:bw.x,z:zF,jx:.05,z0:-1.10,z1:.95,sp:.80,up:.98,s:'bh_win'},
   {n:'door',x:dx,z:zF,jx:.12,dur:2.2,K:[[0,-.75,yb+.95,.05],[.22,.10,yb+.95,.22],[.42,1.15,yb+.95,.05],[.62,1.9,yb*.62+.93,-.06],[1,3.45,.95,.05]],s:'bh_door'}];
  const f=g.rotation.y;D.rot=f;D.close=0}
 // ---- they come out of the house
