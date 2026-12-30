@@ -37,7 +37,6 @@ lipU=U([cr([(s*.165,float(mz(-.19))+.012,-.19),(s*.195,float(mz(.0))+.012,.0),(s
 core=U([lambda p:np.maximum(up(p),(mz(p[:,2])-p[:,1])),lipU],.018)
 col1=lambda p:np.abs(p[:,2]+.375)-.011;col2=lambda p:np.abs(p[:,2]+.500)-.010
 core=sub(core,ell((0,.045,.345),(.104,.104,.104)),.018)
-for s in(-1,1):core=sub(core,ell((s*.205,.045,.085),(.05,.056,.062)),.014)
 coreG=lambda p:core(p)+.012*(1-g2(p,.3))*np.clip((.16-p[:,2])/.10,0,1)*np.clip((p[:,1]-mz(p[:,2])-.05)/.05,0,1)*np.clip((p[:,2]+.36)/.08,0,1)+.010*np.maximum(np.exp(-((p[:,2]+.375)/.012)**2),np.exp(-((p[:,2]+.500)/.011)**2))
 foldw=lambda p:(p[:,2]<.13)&(p[:,1]>mz(p[:,2])+.055)&(p[:,2]>-.345)
 under=lambda p:np.where(p[:,2]>-.24,(p[:,1]-mz(p[:,2])-.004),.05)

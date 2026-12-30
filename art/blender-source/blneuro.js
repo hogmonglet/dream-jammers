@@ -1,7 +1,7 @@
 // ---------- neural matter: the taken zombie (Tendril) and the one-armed neuron (Dragger, working name) ----------
 const NEU={d:null,g:{},sk:[0xcb749f,0x8e4c76,0xf0e2cc,0xb39b9e,0xffe6a2,0xdcae62]};
 function neuGeo(n,pick){const k=n+(pick||'');if(NEU.g[k])return NEU.g[k];if(!NEU.pal)NEU.pal=[...BLT.pal.slice(0,22),...NEU.sk.map(c=>new THREE.Color(c))];const d=NEU.d,m=d.m[n],b=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),q=new Int16Array(b(m[0]).buffer),l=b(m[1]),P=[],C=[],yel=pick==='yel';
- for(let i=0;i<l.length;i++){const inn=l[i]===20;if(pick==='in'?!inn:pick==='out'?inn:false)continue;const c=yel?BLT.yel[l[i]]:NEU.pal[l[i]],f=yel?1:2;for(let j=0;j<3;j++){P.push(q[i*9+j*3]/d.q,q[i*9+j*3+1]/d.q,q[i*9+j*3+2]/d.q);C.push(c.r*f,c.g*f,c.b*f)}}
+ for(let i=0;i<l.length;i++){const inn=l[i]===20;if(pick==='in'?!inn:pick==='out'?inn:false)continue;const c=yel?BLT.yel[l[i]]:NEU.pal[l[i]],f=yel||pick==='eye'?1:2;for(let j=0;j<3;j++){P.push(q[i*9+j*3]/d.q,q[i*9+j*3+1]/d.q,q[i*9+j*3+2]/d.q);C.push(c.r*f,c.g*f,c.b*f)}}
  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('color',new THREE.Float32BufferAttribute(C,3));g.computeVertexNormals();g.computeBoundingSphere();return NEU.g[k]=g}
 function neuKit(c){const{M,tag}=c;return{strip:g=>{for(const o of g.children.slice())if(o.isMesh)g.remove(o)},add:(par,part,n,pick)=>{const m=tag(new THREE.Mesh(neuGeo(n,pick),M('half',part)),part);m.material.vertexColors=true;m.userData.key='bl';par.add(m);return m},
  gem:(par,part,geo,p,kind)=>{const m=tag(new THREE.Mesh(geo,M('gemW',part+'G'+kind)),part);m.material.vertexColors=true;m.userData.key='gem';m.userData.gem=kind;m.position.set(...p);par.add(m);return m}}}
@@ -20,8 +20,9 @@ function buildDragger(c){const{chunksT,chunksH,torso,head,shorts,upperArmL,upper
  for(const g of[torso,head,shorts,upperArmL,upperArmR,forearmHandL,forearmHandR,legL,legR]){strip(g)}for(const l of[legL,legR])for(const j of[l.userData.knee,l.userData.ankle])for(const o of j.children.slice())if(o.isMesh||o.isGroup&&j===l.userData.ankle)j.remove(o);
  while(chunksH.length)head.remove(chunksH.pop().g);while(chunksT.length>NEU.d.kc.length)torso.remove(chunksT.pop().g);
  const RT=['chestL','chestR','ribsL','ribsR','chestL','chestR','ribsL','ribsR'];chunksT.forEach((ch,i)=>{const g=ch.g;for(const o of g.children.slice())g.remove(o);g.position.set(...NEU.d.kc[i]);ch.region=RT[i];ch.body=add(g,'torso','kc'+i,'out');ch.disc=add(g,'torso','kc'+i,'in');ch.body.userData.ch=ch.disc.userData.ch=ch});add(torso,'torso','kfl');
- torso.position.set(0,0,0);head.position.set(0,-.075,-.18);const j=add(head,'head','k_jaw');j.position.set(0,.075,.18);const e=add(torso,'torso','k_eye');e.position.set(0,.045,.345);
- for(const s of[-1,1]){const m=gem(torso,'torso',neuGeo('gemB','yel'),[s*.185,.045,.085],'flank');m.rotation.y=s*1.35}
+ torso.position.set(0,0,0);head.position.set(0,-.075,-.18);const j=add(head,'head','k_jaw');j.position.set(0,.075,.18);
+ // the one big eyeball is the weak point (Colin: no yellow dots)
+ gem(torso,'torso',neuGeo('k_eye','eye'),[0,.045,.345],'eye');
  upperArmR.position.set(.205,.115,.02);forearmHandR.position.set(0,-DRG.L1,0);add(upperArmR,'upperArmR','k_bone');add(forearmHandR,'forearmHandR','k_fore');{const h=forearmHandR.children.find(o=>o.userData.hand);for(const o of h.children.slice())h.remove(o);h.userData.fingers=[];h.position.set(0,-DRG.L2,0);add(h,'forearmHandR','k_hand')}
  {const h=forearmHandL.children.find(o=>o.userData.hand);for(const o of h.children.slice())h.remove(o);h.userData.fingers=[]}upperArmL.position.set(0,.17,-.10);forearmHandL.position.set(0,0,0);legL.position.set(0,.035,-.62);
  group.scale.setScalar(1.28);group.userData.rig=draggerRig(Object.assign({root:c.parts.root,hips:c.parts.hips},c))}
