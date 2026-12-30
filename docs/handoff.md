@@ -73,3 +73,5 @@ Ground height: INKCO is 10 m up, so world effects must use `tH(x,z)`, never a fi
 Sky color: `vivid()` in the sky shader, patched in `game.py` ("the sky comes back to life"). `SKY.v` is how far along it is, `SKY.force` pins it for testing, and the settings panel has a slider. Test `art/tests/skt.js`.
 
 Tendril and Dragger motion (Dec 30): in `blt2.js`, `stilt` draws where a braid wants to be and `whip` makes every point follow on its own spring; `dangle` swings the zombie's own limbs. `rig.sever` turns a shot-off part into loose rope (`d.rag` on the debris piece). In `blneuro.js`, `jawRide` keeps the Dragger's jaw on the road. Tests: `art/tests/sev.js` (every part shot off), `art/tests/jaw.js` (lowest point of the jaw).
+
+Tendril walk, second pass (Dec 30): replaces the springy version above. `gait` times the six braids in pairs, `stilt` draws reach / hang / stab, `follow` chases without overshoot. Shot-off arms and legs on every zombie use `limbRag` in `bllimb.js`. Dragger's arm is held out by `DRG.side` and `clear`. Tests: `art/tests/arm.js` (arm through body), `lvl.js` (how level he rides), `limbs.js` (limbs through the road).

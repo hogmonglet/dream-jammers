@@ -139,48 +139,46 @@ function tendrilRig(c){const PU=!!c.pup;const{group,root,hips,torso,head,upperAr
  const HB={p:new V(),v:new V(),a:new V(),on:false,f:0,s:0},LM=[[legL,-1,.30],[legR,1,.55],[upperArmL,-1,.22]].map(([g,s,b])=>({g,s,b,x:0,vx:0,z:0,vz:0,k:b,vk:0,ph:Math.random()*6}));
  // his own limbs are dead weight: two-part pendulums thrown about by however hard the hips get yanked
  function dangle(D){hips.getWorldPosition(_a);if(HB.on&&D>0&&_a.distanceTo(HB.p)<1){_b.copy(_a).sub(HB.p).multiplyScalar(1/D);_c.copy(_b).sub(HB.v).multiplyScalar(1/D).clampLength(0,34);HB.v.copy(_b);HB.a.lerp(_c,Math.min(1,D*16))}else HB.v.set(0,0,0);HB.p.copy(_a);HB.on=true;const s=Math.sin(group.rotation.y),c0=Math.cos(group.rotation.y);HB.f=HB.a.x*s+HB.a.z*c0;HB.s=HB.a.x*c0-HB.a.z*s;const lf=clamp(1+HB.a.y/11,.25,2.2);
-  for(const L of LM){const w=(L.g===upperArmL?26:17)*lf;for(let q=0;q<2;q++){const h=D/2;L.vx+=(-w*(L.x-.05)+HB.f*1.55-1.25*L.vx)*h;L.x=clamp(L.x+L.vx*h,-1.15,1.15);L.vz+=(-w*(L.z-L.s*.05)-HB.s*1.55-1.25*L.vz)*h;L.z+=L.vz*h;if(L.z*L.s<-.16){L.z=-.16*L.s;L.vz*=-.3}L.z=clamp(L.z,-.8,.8);L.vk+=(-34*(L.k-L.b)-2.0*L.vk-L.vx*7.5+Math.abs(HB.a.y)*.35)*h;L.k+=L.vk*h;if(L.k<.04){L.k=.04;L.vk*=-.35}if(L.k>1.9){L.k=1.9;L.vk*=-.3}}}}
+  for(const L of LM){const w=(L.g===upperArmL?26:17)*lf;for(let q=0;q<2;q++){const h=D/2;L.vx+=(-w*(L.x-.05)+HB.f*.62-5.2*L.vx)*h;L.x=clamp(L.x+L.vx*h,-1.15,1.15);L.vz+=(-w*(L.z-L.s*.05)-HB.s*.55-5.2*L.vz)*h;L.z+=L.vz*h;if(L.z*L.s<-.16){L.z=-.16*L.s;L.vz*=-.3}L.z=clamp(L.z,-.8,.8);L.vk+=(-34*(L.k-L.b)-8.0*L.vk-L.vx*5)*h;L.k+=L.vk*h;if(L.k<.04){L.k=.04;L.vk*=-.35}if(L.k>1.9){L.k=1.9;L.vk*=-.3}}}}
  const PD={x:0,vx:0,z:0,vz:0,ly:0,lv:0,y:0,vy:0,aw:0,tw:0,tt:2,low:0,rise:.64,roll:0,sx:0};rig.PD=PD;rig.lowT=0;
- if(PU)rig.pose=function(dt,x){rig.mode=x.mode;T0+=dt;const sp_=Math.min(1.4,rig.spd),at=x.atk,A=x.ATK,D=Math.min(dt,.033);kick*=Math.exp(-dt*3.2);
+ if(PU)rig.pose=function(dt,x){rig.mode=x.mode;T0+=dt;const sp_=Math.min(1.4,rig.spd),at=x.atk,A=x.ATK,D=Math.min(dt,.033);kick*=Math.exp(-dt*5);
   let tw=0,tl=0;if(at){const u=at.t;tw=u<A.wind?.55*sm(u/A.wind):u<A.wind+A.swipe?.55-1.35*sm((u-A.wind)/A.swipe):-.80*(1-sm((u-A.wind-A.swipe)/A.follow));tl=u<A.wind?-.22*sm(u/A.wind):.34*(1-sm((u-A.wind-A.swipe)/A.follow))}
   rig.lowT-=dt;PD.low+=((rig.lowT>0?1:0)-PD.low)*Math.min(1,dt*3.2);const crawl=x.mode==='crawl',one=x.mode==='hop'?(gone(legL)?-1:1):0;
   // he is a weight on a string: whatever the braids do, he follows late and swings past
-  dangle(D);const ax=-vel.length()*.13*(1+kick*1.6)-tl*.5;PD.vx+=(-20*(PD.x-ax)-1.35*PD.vx)*D;PD.x+=PD.vx*D;let lean=0,np=0;for(const f of TN)if(f.sw<0&&!gone(f.leg)){lean+=f.sd;np++}lean=np?lean/np:0;PD.vz+=(-17*(PD.z-lean*.20-.09*Math.sin(T0*1.05))-1.5*PD.vz)*D;PD.z=clamp(PD.z,-.55,.55);PD.x=clamp(PD.x,-.6,.6);PD.z+=PD.vz*D;
-  const want=(crawl?-.34:PD.rise*(1-PD.low)-(one?.30:0))+.045*Math.sin(T0*1.9)-.13*kick;PD.vy+=(-52*(PD.y-want)-4.2*PD.vy)*D;PD.y+=PD.vy*D;PD.roll+=(one*.42-PD.roll)*Math.min(1,dt*4);
+  dangle(D);const ax=-vel.length()*.07-tl*.5;PD.vx+=(-20*(PD.x-ax)-7.5*PD.vx)*D;PD.x+=PD.vx*D;let lean=0,np=0;for(const f of TN)if(f.sw<0&&!gone(f.leg)){lean+=f.sd;np++}lean=np?lean/np:0;PD.vz+=(-17*(PD.z-lean*.11-.03*Math.sin(T0*.9))-7*PD.vz)*D;PD.z=clamp(PD.z,-.55,.55);PD.x=clamp(PD.x,-.6,.6);PD.z+=PD.vz*D;
+  const want=(crawl?-.34:PD.rise*(1-PD.low)-(one?.30:0))+.018*Math.sin(T0*1.5)-.035*kick;PD.vy+=(-52*(PD.y-want)-12.5*PD.vy)*D;PD.y+=PD.vy*D;PD.roll+=(one*.42-PD.roll)*Math.min(1,dt*4);
   PD.aw+=((at||rig.grab?1:0)-PD.aw)*Math.min(1,dt*(at||rig.grab?9:1.6));PD.tt-=dt;if(PD.tt<0){PD.tt=1.2+Math.random()*3.4;PD.tw=1}PD.tw*=Math.exp(-dt*7);const j=PD.tw*Math.sin(T0*47),W=PD.aw,sw=Math.sin(T0*1.15);
   if(crawl){hips.position.set(0,.17,0);torso.rotation.set(1.15,.1*sw,.08*sw);head.rotation.set(-.7,.2*sw,.3);return}
-  hips.position.set(PD.z*.50,.51+PD.y,PD.x*-.22);hips.rotation.set(.04+PD.x*.6,.16*Math.sin(T0*.83)-PD.z*.5,-PD.z*.60+PD.roll*.6);
+  hips.position.set(PD.z*.50,.51+PD.y,PD.x*-.22);hips.rotation.set(.04+PD.x*.6,.06*Math.sin(T0*.7)-PD.z*.5,-PD.z*.60+PD.roll*.6);
   torso.rotation.set(.20+PD.x*.5+tl*.8,.10*sw+tw*.7+PD.z*.3,PD.z*.35+PD.roll*.3);
   head.rotation.set((.44-PD.x*1.1)*(1-W)-.12*W+.10*j,.20*(1-W)*Math.sin(T0*.7)-tw*.4+.12*j,(.34+PD.z*1.4)*(1-W)+.10*W*Math.sin(T0*23)+.16*j);
   if(!gone(upperArmL)){upperArmL.rotation.set(LM[2].x-.1+W*-.25+.20*j,0,-.10+LM[2].z);if(!gone(forearmHandL))forearmHandL.rotation.set(-LM[2].k*.9-.5*PD.tw,0,.05)}
   for(const L of LM.slice(0,2)){const l=L.g;if(gone(l))continue;const k=1-PD.low*.7;l.rotation.set((L.x-hips.rotation.x*.7)*k-.12*PD.low,0,L.s*.03+L.z*k-hips.rotation.z*.5);l.userData.knee.rotation.x=L.k*k+.35*PD.tw*(L.s<0?1:0);l.userData.ankle.rotation.x=(.45+clamp(L.vk*.05,-.35,.5))*k}};
  let T0=Math.random()*9;
- // one carrying braid: up out of his back, over a high knee, down to a tip that grips. Three hold while three move
- function stilt(f,dt,sp_){const SC=group.scale.x,gy=group.position.y,lo=PD.low;hub(f,_a);const ca=Math.cos(group.rotation.y),sa=Math.sin(group.rotation.y),RR=f.R*(1-.62*lo)*SC,lx=Math.sin(f.a)*RR,lz=Math.cos(f.a)*RR-.04*SC;_o.set(pos.x+lx*ca+lz*sa,0,pos.z-lx*sa+lz*ca);
-  if(!f.ready||Math.hypot(f.tip.x-_o.x,f.tip.z-_o.z)>2.2*SC){f.tip.copy(_o);f.tip.y=tH(_o.x,_o.z);f.ready=true;f.sw=-1}
-  f.st+=dt;f.land=Math.max(0,f.land-dt*3);const thr=.66*SC,mvg=sp_>.05;
-  if(f.sw<0){const dev=Math.hypot(f.tip.x-_o.x,f.tip.z-_o.z);if(dev>thr*(mvg?.8:.55)){let ok=true;for(const o of TN)if(o!==f&&o.tri!==f.tri&&o.sw>=0&&!gone(o.leg))ok=false;if(ok&&f.st>.10||dev>thr*2.6){f.sw=0;f.from.copy(f.tip)}}}
-  let lift=0;if(f.sw>=0){f.sw+=dt/((.50+.05*(f.i%3))/(1+.5*sp_));_b.copy(vel);_b.y=0;const vl=_b.length();if(vl>.03)_b.multiplyScalar(thr*1.05/vl);else _b.set(0,0,0);f.to.copy(_o).add(_b);f.to.y=tH(f.to.x,f.to.z);const u=Math.min(1,f.sw),e=sm((u-.12)/.80);f.tip.lerpVectors(f.from,f.to,e);lift=Math.sin(Math.PI*Math.pow(u,.85))*(1-.7*lo);{const k=lift*(1-lo)*SC;f.tip.x+=k*.50*(f.tip.x-pos.x)/SC;f.tip.z+=k*.50*(f.tip.z-pos.z)/SC}f.kn=Math.sin(Math.PI*Math.pow(u,.62))*(1-.7*lo);
-   if(f.sw>=1){f.sw=-1;f.tip.copy(f.to);f.st=0;f.land=1;if(mvg){kick=Math.min(1,kick+.45);PD.vy-=.95;PD.vz+=f.sd*(.80+.35*sp_);PD.vx+=.6+.4*sp_;const d=Math.hypot(P.x-f.tip.x,P.z-f.tip.z);if(d<14&&!rig.quiet)sfx('cr_hand',clamp(1-d/14,.05,1)*.55,0,.06)}}}
-  const tx=f.tip.x,tz=f.tip.z,ty=f.tip.y+.045*SC+lift*.95*SC,dx=tx-_a.x,dz=tz-_a.z,d=Math.hypot(dx,dz)||1e-3,ux=dx/d,uz=dz/d,h=Math.max(.2,_a.y-ty),kn=(.62-.42*lo)*SC+(f.sw>=0?f.kn:0)*.95*SC,nm=NR-5;
-  const bx=_a.x+ux*(.20*SC+d*.18),bz=_a.z+uz*(.20*SC+d*.18),by=_a.y+kn,cx=tx+ux*(.05*SC+.10*lift),cz=tz+uz*(.05*SC+.10*lift),cy=ty+h*.78;
-  for(let i=0;i<nm;i++){const u=i/(nm-1),v=1-u,a=v*v*v,b=3*v*v*u,c=3*v*u*u,e=u*u*u,o=i*3,w=Math.sin(Math.PI*u)*(.016+.030*(f.sw>=0?1:0)+.03*f.land)*SC*Math.sin(u*9-T*6+f.ph);f.P[o]=a*_a.x+b*bx+c*cx+e*tx-uz*w;f.P[o+1]=a*_a.y+b*by+c*cy+e*ty;f.P[o+2]=a*_a.z+b*bz+c*cz+e*tz+ux*w}
-  // the toe: lies flat and hooks into the road when it grips, trails when it is in the air
-  let X=tx,Y=ty,Z=tz,pit=f.sw>=0?-.95:-.10,yaw=Math.atan2(uz,ux);const hk=f.sw>=0?.0:f.sd*(.22+.10*Math.sin(T*1.3+f.ph));for(let i=0;i<5;i++){pit+=f.sw>=0?-.08:.10;yaw+=hk;const s=.062*SC;X+=Math.cos(yaw)*Math.cos(pit)*s;Z+=Math.sin(yaw)*Math.cos(pit)*s;Y=Math.max(tH(X,Z)+.026*SC,Y+Math.sin(pit)*s-(f.sw<0?.012*SC:0));const o=(nm+i)*3;f.P[o]=X;f.P[o+1]=Y;f.P[o+2]=Z}
-  whip(f,dt,ux,uz);
-  _r.set(-uz,0,ux);const st=f.st;f.t.write(f.X,NR,_r,f.sw>=0?null:u=>1+.30*Math.exp(-Math.pow((u-(1-st*2.6))/.09,2)))}
- // every point of a braid is its own weight on its own spring. Firm where it leaves his back, slack toward the tip while it swings (so the end trails and then cracks down), pinned once it grips (so the middle keeps ringing)
- function whip(f,dt,ux,uz){const P=f.P,SC=group.scale.x,n=NR*3;if(!f.X){f.X=new Float32Array(P);f.V=new Float32Array(n);f.sl=0}const X=f.X,W=f.V;
-  if(Math.hypot(X[0]-P[0],X[1]-P[1],X[2]-P[2])>1.5){X.set(P);W.fill(0)}
-  const air=f.sw>=0,late=air?sm((f.sw-.74)/.24):0,grip=air?0:Math.min(1,f.st/.07),D=Math.min(dt,.04),S=2,h=D/S;
-  if(f.land===1)for(let i=0;i<NR;i++){const u=i/(NR-1),b=Math.sin(Math.PI*u)*SC,o=i*3;W[o]+=ux*b*1.5;W[o+1]-=b*2.6;W[o+2]+=uz*b*1.5}else if(!air&&kick>f.k0+.2)for(let i=0;i<NR;i++){const b=Math.sin(Math.PI*i/(NR-1))*SC,o=i*3;W[o+1]-=b*.9;W[o]+=-uz*b*.7*f.sd;W[o+2]+=ux*b*.7*f.sd}
-  f.k0=kick;
-  for(let q=0;q<S;q++)for(let i=0;i<NR;i++){const u=i/(NR-1),rt_=Math.exp(-u*u/.012),wa=27-19*Math.pow(u,.7)+36*late*u,wg=10+48*grip*sm((u-.70)/.2),w=(air?wa:wg)*(1+PD.low)+46*rt_,z=(air?.42:.13)+.6*rt_+.5*grip*sm((u-.70)/.2),a=1/(1+2*z*w*h+w*w*h*h),o=i*3;for(let k=0;k<3;k++){W[o+k]=(W[o+k]+w*w*(P[o+k]-X[o+k])*h)*a;X[o+k]+=W[o+k]*h}}
-  // length holds: pull the stretch out from the back toward the tip
-  for(let i=1;i<NR;i++){const o=i*3,l=Math.hypot(P[o]-P[o-3],P[o+1]-P[o-2],P[o+2]-P[o-1])*1.12+.004,dx=X[o]-X[o-3],dy=X[o+1]-X[o-2],dz=X[o+2]-X[o-1],d=Math.hypot(dx,dy,dz)||1e-6;if(d>l){const e=(l-d)/d*(1-grip*sm((i/(NR-1)-.6)/.2))*.6;X[o]+=dx*e;X[o+1]+=dy*e;X[o+2]+=dz*e}}
-  for(let i=0;i<3;i++){const e=[1,.55,.2][i];for(let k=0;k<3;k++)X[i*3+k]+=(P[i*3+k]-X[i*3+k])*e}
-  if(grip)for(let i=NR-6;i<NR;i++)for(let k=0;k<3;k++)X[i*3+k]+=(P[i*3+k]-X[i*3+k])*grip*.8;
-  for(let i=0;i<NR;i++){const o=i*3,y=tH(X[o],X[o+2])+.026*SC;if(X[o+1]<y){X[o+1]=y;if(W[o+1]<0)W[o+1]*=-.15}}}
+ // ---- the walk (Colin: like Doc Ock). Strong arms, not springs. Two of the six move at a time: coil up, reach over, hang for a beat, stab straight down. The other four are pillars and the body glides between them
+ const GP=[0,.70,.36,.04,.67,.33];let GT_=Math.random(),cyc=1.3,gm=false;
+ function gait(dt,sp_){const v=vel.length();gm=sp_>.05;cyc=clamp(2.0*group.scale.x/Math.max(.05,v),.70,1.75);const g0=GT_;if(gm)GT_=(GT_+dt/cyc)%1;for(const f of TN){const a=(g0+1-GP[f.i])%1,b=(GT_+1-GP[f.i])%1;f.due=gm&&b<a}}
+ function stilt(f,dt,sp_){const SC=group.scale.x,lo=PD.low;hub(f,_a);const ca=Math.cos(group.rotation.y),sa=Math.sin(group.rotation.y),RR=f.R*1.18*(1-.66*lo)*SC,lx=Math.sin(f.a)*RR,lz=Math.cos(f.a)*RR*1.30+(.06*(1-lo))*SC;_o.set(pos.x+lx*ca+lz*sa,0,pos.z-lx*sa+lz*ca);
+  if(!f.ready||Math.hypot(f.tip.x-_o.x,f.tip.z-_o.z)>2.6*SC){f.tip.copy(_o);f.tip.y=tH(_o.x,_o.z);f.ready=true;f.sw=-1}
+  f.st+=dt;f.land=Math.max(0,f.land-dt*4);
+  if(f.sw<0){const dev=Math.hypot(f.tip.x-_o.x,f.tip.z-_o.z);let n=0;for(const o of TN)if(o!==f&&o.sw>=0&&!gone(o.leg))n++;if(f.due||dev>1.25*SC||!gm&&dev>.40*SC&&n<2&&f.st>.15){f.sw=0;f.dur=gm?clamp(cyc*.38,.28,.62):.5;f.from.copy(f.tip);f.to.copy(_o)}}
+  let lift=0,cock=0;if(f.sw>=0){f.sw+=dt/f.dur;const u=Math.min(1,f.sw);
+   if(u<.74){f.to.copy(_o);if(gm)f.to.addScaledVector(vel,(1-u)*f.dur+.30*cyc);_b.copy(f.to).sub(_o);_b.y=0;_b.clampLength(0,.95*SC);f.to.copy(_o).add(_b);f.to.y=tH(f.to.x,f.to.z)}
+   const e=sm((u-.08)/.66);f.tip.lerpVectors(f.from,f.to,e);lift=(u<.72?sm(u/.40):1-Math.pow((u-.72)/.28,1.9))*(1-.72*lo);cock=sm(u/.3)*(1-sm((u-.70)/.2));
+   if(u>=1){f.sw=-1;f.tip.copy(f.to);f.st=0;f.land=1;lift=0;cock=0;if(gm){kick=Math.min(1,kick+.45);const d=Math.hypot(P.x-f.tip.x,P.z-f.tip.z);if(d<14&&!rig.quiet)sfx('cr_hand',clamp(1-d/14,.05,1)*.55,0,.06)}}}
+  f.lf=lift;f.ck=cock;const air=f.sw>=0,tx=f.tip.x,tz=f.tip.z,ty=f.tip.y+.045*SC+lift*.95*SC,dx=tx-_a.x,dz=tz-_a.z,d=Math.hypot(dx,dz)||1e-3,ux=dx/d,uz=dz/d,h=Math.max(.1,_a.y-ty),kn=(.80-.58*lo)*SC+lift*.42*SC,nm=NR-5;
+  // up and out of the back, a hard high elbow, then a straight pillar to the ground. In the air the end hooks over like a striking snake
+  const bx=_a.x+ux*(.10*SC+d*.34),bz=_a.z+uz*(.10*SC+d*.34),by=_a.y+kn,oc=.16*SC+.26*cock*SC,cx=tx+ux*oc,cz=tz+uz*oc,cy=ty+h*(.98-.25*cock)+.30*cock*SC;
+  for(let i=0;i<nm;i++){const u=i/(nm-1),v=1-u,a=v*v*v,b=3*v*v*u,c=3*v*u*u,e=u*u*u,o=i*3,w=Math.sin(Math.PI*u)*.013*SC*Math.sin(u*8-T*2.2+f.ph);f.P[o]=a*_a.x+b*bx+c*cx+e*tx-uz*w;f.P[o+1]=a*_a.y+b*by+c*cy+e*ty;f.P[o+2]=a*_a.z+b*bz+c*cz+e*tz+ux*w}
+  let X=tx,Y=ty,Z=tz,pit=air?-1.35+.55*cock:-.10,yaw=Math.atan2(uz,ux);const hk=air?0:f.sd*.20*Math.min(1,f.st*7);for(let i=0;i<5;i++){pit+=air?-.16*cock:.08;yaw+=hk;const s=.062*SC*(air?1:.55+.45*Math.min(1,f.st*8));X+=Math.cos(yaw)*Math.cos(pit)*s;Z+=Math.sin(yaw)*Math.cos(pit)*s;Y=Math.max(tH(X,Z)+.026*SC,Y+Math.sin(pit)*s-(air?0:.012*SC));const o=(nm+i)*3;f.P[o]=X;f.P[o+1]=Y;f.P[o+2]=Z}
+  follow(f,dt);_r.set(-uz,0,ux);const st=f.st;f.t.write(f.X,NR,_r,air?null:u=>1+.20*Math.exp(-Math.pow((u-(1-st*2.6))/.09,2)))}
+ // muscle, not elastic: each point chases its place and stops there. The far end is a touch later than the root while it reaches, and that is all the looseness there is
+ function follow(f,dt){const P=f.P,SC=group.scale.x,n=NR*3;if(!f.X){f.X=new Float32Array(P);f.V=new Float32Array(n);f.O=new Float32Array(P)}const X=f.X,air=f.sw>=0;if(Math.hypot(X[0]-P[0],X[1]-P[1],X[2]-P[2])>1.5)X.set(P);f.O.set(X);
+  const strike=air?sm((f.sw-.66)/.2):1;for(let i=0;i<NR;i++){const u=i/(NR-1),k=1-Math.exp(-dt*(60-(air?42:22)*(1-strike)*u-(air?0:26*Math.sin(Math.PI*u)*Math.exp(-f.st*6)))),o=i*3;for(let c=0;c<3;c++)X[o+c]+=(P[o+c]-X[o+c])*k}
+  for(let i=0;i<4;i++){const e=1-i/4;for(let c=0;c<3;c++)X[i*3+c]+=(P[i*3+c]-X[i*3+c])*e}
+  if(!air)for(let i=NR-6;i<NR;i++)for(let c=0;c<3;c++)X[i*3+c]=P[i*3+c];
+  for(let i=0;i<NR;i++){const o=i*3,y=tH(X[o],X[o+2])+.026*SC;if(X[o+1]<y)X[o+1]=y}
+  if(dt>1e-4)for(let i=0;i<n;i++)f.V[i]=clamp((X[i]-f.O[i])/dt,-6,6)}
  // ---- shot off: whatever was cut becomes loose rope, thrashes for a second, then lies where it fell
  const freeCol=(p,i,q)=>{const y=tH(p[i],p[i+2])+.03;if(p[i+1]<y){p[i+1]=y;q[i]+=(p[i]-q[i])*.22;q[i+2]+=(p[i+2]-q[i+2])*.22;q[i+1]=y}};
  function loose(P,n,v0,v1,W0){let L=0;for(let i=1;i<n;i++)L+=Math.hypot(P[i*3]-P[i*3-3],P[i*3+1]-P[i*3-2],P[i*3+2]-P[i*3-1]);const R=rigRope(n,L),W=new Float32Array(n*3),ph=Math.random()*6,dr=Math.random()<.5?-1:1,b=Math.random()*6.28;for(let i=0;i<n;i++){const u=i/(n-1),o=i*3;for(let k=0;k<3;k++)W[o+k]=v0.getComponent(k)*(1-u)+v1.getComponent(k)*u+(W0?W0[o+k]*.6:0)}R.seed(P,W,1/60/TRG.sub);let t=0;
@@ -188,17 +186,15 @@ function tendrilRig(c){const PU=!!c.pup;const{group,root,hips,torso,head,upperAr
  rig.sever=function(name,d){d.L=2.9;const v0=new V().copy(d.v).multiplyScalar(.8),v1=new V(),jobs=[],SC=group.scale.x;pos.copy(group.position);
   for(const f of TN)if(f.leg.name===name&&f.ready){const src=f.X||f.P;v1.set(Math.sin(Math.random()*6.28)*1.6,1.2+Math.random()*2,Math.cos(Math.random()*6.28)*1.6);const ya=group.rotation.y+f.a+(Math.random()-.5)*.5,sp=3.6+Math.random()*2.2;_o.set(Math.sin(ya)*sp,1.2+Math.random()*1.6,Math.cos(ya)*sp).addScaledVector(d.v,.12);v1.set(Math.sin(ya)*.9-Math.cos(ya)*f.sd*1.3,.5+Math.random(),Math.cos(ya)*.9+Math.sin(ya)*f.sd*1.3);const R=loose(src,NR,_o,v1,f.V);jobs.push(dt=>{R.go(dt);_r.set(.2,1,.1).normalize();f.t.write(R.p,NR,_r,null)})}
   for(const A of AM)if(A.on&&(A.u.name===name||A.f.name===name)){const cut=A.u.name===name?1:2,o0=cut===2?EL:0,n=N-o0;A.fg=cut===1&&gone(A.f);const Q=new Float32Array(A.P),R=loose(Q.slice(o0*3),n,v0,v1.set(0,2.5,0));jobs.push(dt=>{R.go(dt);Q.set(R.p,o0*3);_r.set(0,1,.3).normalize();dress(A,dt,Q,cut)})}
-  // his own leg folds at the knee and ankle as it tumbles
-  const g=d.g,kn=g.userData.knee,an=g.userData.ankle;if(kn){let k=kn.rotation.x,vk=9+Math.random()*6,a=an.rotation.x,va=-8;jobs.push(dt=>{const D=Math.min(dt,.033);vk+=(-46*(k-.55)-2.4*vk)*D;k=clamp(k+vk*D,.02,2.1);va+=(-60*(a-.3)-2.6*va)*D;a=clamp(a+va*D,-.5,1);kn.rotation.x=k;an.rotation.x=a})}
   if(jobs.length)d.rag=dt=>{for(const j of jobs)j(dt)};
-  if(PU&&(name==='legL'||name==='legR')){const sd=name==='legL'?-1:1;PD.vz+=sd*3.4;PD.vy-=2.6;PD.vx-=1.6;kick=1;for(const L of LM){L.vx+=(Math.random()-.5)*7;L.vz+=(Math.random()-.5)*5;L.vk+=5}for(const f of TN)if(f.leg.name!==name&&f.V)for(let i=0;i<NR;i++){const b=Math.sin(Math.PI*i/(NR-1))*2.6;f.V[i*3]+=(Math.random()-.5)*b;f.V[i*3+1]-=b;f.V[i*3+2]+=(Math.random()-.5)*b}}};
+  if(PU&&(name==='legL'||name==='legR')){const sd=name==='legL'?-1:1;PD.vz+=sd*3.2;PD.vy-=3.2;PD.vx-=1.6;kick=1;for(const L of LM){L.vx+=(Math.random()-.5)*7;L.vz+=(Math.random()-.5)*5;L.vk+=5}}};
  rig.step=function(dt,x){group.updateMatrixWorld(true);pos.copy(group.position);fwd.set(Math.sin(group.rotation.y),0,Math.cos(group.rotation.y));T+=dt;
   const SC=group.scale.x,want=x.walk?Math.max(0,x.speed):0;if(first){last.copy(pos);first=false}_a.copy(pos).sub(last);_a.y=0;last.copy(pos);const mv=_a.length(),ex=want*dt;
   if(dt>0){if(ex>1e-5&&mv<ex*.2){for(const f of TN)f.tip.addScaledVector(fwd,-ex);_b.copy(fwd).multiplyScalar(want)}else if(mv<1)_b.copy(_a).multiplyScalar(1/dt);else _b.set(0,0,0);vel.lerp(_b,Math.min(1,dt*8))}   // on a turntable the ground slides instead
   rig.spd+=((x.mode==='crawl'?0:vel.length()/SC)-rig.spd)*Math.min(1,dt*6);const sp_=Math.min(1.6,rig.spd);
   root.position.y=0;group.updateMatrixWorld(true);
-  const raw=.50+1.0*kick;avg+=(raw-avg)*Math.min(1,dt*.8);rig.surge=clamp(raw/Math.max(.3,avg),.45,1.9);
-  rig.planted=0;for(const f of TN){if(gone(f.leg))continue;(PU?stilt:tentacle)(f,dt,sp_);if(f.sw<0)rig.planted++}for(const A of AM)arm(A,dt,x)};
+  const raw=PU?.85+.35*kick:.50+1.0*kick;avg+=(raw-avg)*Math.min(1,dt*.8);rig.surge=clamp(raw/Math.max(.3,avg),.45,1.9);
+  rig.planted=0;if(PU)gait(dt,sp_);for(const f of TN){if(gone(f.leg))continue;(PU?stilt:tentacle)(f,dt,sp_);if(f.sw<0)rig.planted++}for(const A of AM)arm(A,dt,x)};
  // dead: every curve becomes a rope and falls with the body
  rig.limp=function(dt){if(!group.parent)return;group.updateMatrixWorld(true);pos.copy(group.position);const SC=group.scale.x,gy=group.position.y,fl=(p,i,q)=>{const y=gy+.03;if(p[i+1]<y){p[i+1]=y;q[i]+=(p[i]-q[i])*.35;q[i+2]+=(p[i+2]-q[i+2])*.35}};
   for(const f of TN){if(gone(f.leg)||!f.ready)continue;if(!f.rope){let L=f.L*SC;const Z=f.X||f.P;if(PU){L=0;for(let i=3;i<NR*3;i+=3)L+=Math.hypot(Z[i]-Z[i-3],Z[i+1]-Z[i-2],Z[i+2]-Z[i-1])}f.rope=rigRope(NR,L);if(f.V)for(let i=0;i<NR;i++){const b=Math.sin(Math.PI*i/(NR-1))*2.4;f.V[i*3]+=(Math.random()-.5)*b;f.V[i*3+1]+=b*Math.random();f.V[i*3+2]+=(Math.random()-.5)*b}f.rope.seed(Z,f.V,1/60/TRG.sub)}if(PU)hub(f,_a);else _a.set(Math.sin(f.a)*.084,.015,Math.cos(f.a)*.076).applyMatrix4(hips.matrixWorld);f.rope.step(dt,_a,null,fl,TRG.grav);_r.set(0,1,.2).normalize();f.t.write(f.rope.p,NR,_r,null)}
