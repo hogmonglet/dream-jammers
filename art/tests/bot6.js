@@ -24,7 +24,7 @@ function BOT(A){
   if(FIN.st==='fight'){const wi=own.find(i=>!WS[i].free&&(i<4||i>6)&&WS[i].reserve<WS[i].magMax),B=CRATES.find(q=>q.Z===Z6);if(wi!==undefined&&amt>=B.ammo&&BOS.br.k===0){goal={k:'crate',B,wi,x:B.x,z:B.z,r:2};return}goal={k:'boss',x:AR.x+(Math.floor(T/5)%2?3:-3),z:AR.z+2,r:2};return}
   if(FIN.st!=='off'&&FIN.st!=='done'){goal=null;return}
   if(Z4.gateOpen&&!Z5.done&&(RND.phase!=='active'||S.hp>70)){const wi=own.find(i=>!WS[i].free&&(i<4||i>6)),lowG=wi!==undefined&&WS[wi].reserve<WS[wi].magMax*2&&amt>=300&&zCur()!==Z5&&zCur()!==ZN;if(!lowG){const s=Z5.st.filter(q=>!q.done).sort((a,b)=>Math.hypot(a.x-P.x,a.z-P.z)-Math.hypot(b.x-P.x,b.z-P.z))[0];const k=navFree(s.x,s.z);goal={k:'ink',s,x:NAV.x0+((k%NAV.w)+.5)*NAV.c,z:NAV.z0+(Math.floor(k/NAV.w)+.5)*NAV.c,r:1.2};return}}
-  if(zCur()===Z5){goal={k:'idle',x:-6+(Math.floor(T/4)%2?6:-6),z:-59,r:1};return}
+  if(zCur()===Z5){goal={k:'idle',x:-6+(Math.floor(T/4)%2?6:-6),z:-91,r:1};return}
   const ZO=[ZN].concat(typeof ZL==='undefined'?[Z2]:ZL),gOpen=Z=>Z===ZN?CDS.gateOpen:Z.gateOpen,bon=Z=>Z===ZN?CDS.bonus:Z.bonus,cur=zCur();
   let tz=ZO.find(Z=>!gOpen(Z));if(!tz){const near=ZO.filter(Z=>!bon(Z)&&!Z._skip);tz=near.includes(cur)?cur:near[near.length-1]||cur}
   if(A.stay7&&!CDS.bonus)tz=ZN;const ENT={culdesac:[0,-34],strip:[0,14],grave:[-13,80],carnival:[-48,50]};

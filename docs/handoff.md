@@ -59,3 +59,9 @@ The other six houses and cars: `blhouses.js`. `bhSpec` = lots, solid parts, cars
 Neuron tendril: `tendril2.py` (mesh, writes `t2.json`), `blt2.js` (rig; `rigTube` takes a twist, `cord`/`pal` make the braid), `bllash2.js` (grab). The older bark version is `tendril.py`/`blt.js`/`bllash.js`. Test `art/tests/tdt.js`.
 
 Painter animation: `blpaint.js`. `paintAnim` sets a target per joint for each state and springs do the rest; `kick(joint, speed)` is a jolt; `stance` is where the feet want to be, and they step there. `paHit` is his flinch, `paFall` a walking footfall. It only moves the body: state timings stay in `updatePainter`. Test `art/tests/pat.js`.
+
+INKCO hill: `blinkco.js`. `ikH(x,z)` is the hill height (used by `tH`), `ikRoad` the road's points, `ikRegs` the walkable strips along it, `ikPlant` the factory's roof and stacks. Everything INKCO moved by `IZ` (-32) and up by `INKCO.y` (10). Test `art/tests/ink.js` walks the player from the street to a station and shuts it down.
+
+Window exits: `art/tests/clip.js` checks every triangle of a zombie that crosses a wall against the window opening. `art/tests/spb.js` lists yard objects in the way of an exit. `art/tests/nan.js` sends a tendril out of every exit (they used to vanish at front doors and leave the round stuck).
+
+Painter's can hand: `painter_hand.py` writes `p2.json`; `blp2.js` puts the can in it.

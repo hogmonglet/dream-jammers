@@ -52,7 +52,7 @@ function paintAnim(zo,dt,t,o){const m=zo.m,p=m.parts,R=zo.R,Z=zo.pa||(zo.pa=paNe
  // ---- put it on the body
  paUndo(Z,p);paBase(Z,p);
  if(ok('upperArmR'))p.upperArmR.rotation.set(S_.ax.x,S_.ay.x,S_.az.x);if(ok('forearmHandR'))p.forearmHandR.rotation.x=S_.ae.x;if(ok('upperArmL'))p.upperArmL.rotation.set(S_.bx.x,S_.by.x,S_.bz.x);if(ok('forearmHandL'))p.forearmHandL.rotation.x=S_.be.x;
- if(R.cq)R.can.quaternion.premultiply(_paq[0].setFromAxisAngle(_paX,S_.cw.x));if(R.bq)R.brush.quaternion.premultiply(_paq[0].setFromAxisAngle(_paX,S_.wr.x));
+ if(R.chand)R.chand.rotation.set(clamp(R.chand.rotation.x*.35+S_.cw.x-.06,-.9,.7),0,R.chand.rotation.z*.4);if(R.bq)R.brush.quaternion.premultiply(_paq[0].setFromAxisAngle(_paX,S_.wr.x));
  p.torso.rotation.x+=S_.tp.x;p.torso.rotation.y+=S_.tw.x;p.torso.rotation.z+=S_.tr.x;p.head.rotation.x+=S_.np.x;p.head.rotation.y+=S_.nw.x;p.head.rotation.z+=S_.nr.x;
  if(m.mode!=='normal'||!ok('legL')||!ok('legR')){for(const f of Z.feet)f.on=false;paDone(Z);return}
  // ---- legs: where the walk put each ankle, before the hips move

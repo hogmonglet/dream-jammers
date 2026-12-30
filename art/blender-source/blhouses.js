@@ -54,7 +54,7 @@ function bhSix(i,C){const{g,u,it,grp}=C,T=bhTex(C),S=bhSpec(i),Q=bhCol(i),V3=THR
   door(0,yb,F,2.46,true);const FT=steps(0,yb,F,2.9,1.42,2,.34);for(const s of[-1,1]){box('trim',.24,2.72,.24,s*1.22,yb+1.36,F+1.18);box('trim',.36,.14,.36,s*1.22,yb+.07,F+1.18);box('trim',.36,.14,.36,s*1.22,yb+2.70,F+1.18);box('trim',.16,2.72,.10,s*1.22,yb+1.36,F+.05)}box('trim',2.96,.30,1.46,0,yb+2.92,F+.70);
   add('trim',[[-1.62,yb+3.06,F+1.46],[1.62,yb+3.06,F+1.46],[0,yb+3.72,F+1.46]]);slab('roof','trim',[1.72,yb+3.02,F+1.56],[1.72,yb+3.02,F],[0,yb+3.80,F],[0,yb+3.80,F+1.56],.10);slab('roof','trim',[-1.72,yb+3.02,F],[-1.72,yb+3.02,F+1.56],[0,yb+3.80,F+1.56],[0,yb+3.80,F],.10);
   bush(-2.6,F+.75,.55);bush(2.5,F+.75,.55);bush(4.6,F+.7,.48);bush(-5.2,F+.7,.44);hedge(X+.6,F-.6,B+1,.5);flowers(1.7,5.4,F+1.4,10);
-  D.ops=[{n:'door',x:0,z:F,jx:.10,foot:FT,s:'bh_door'},{n:'sill',cr:1,x:4.55,z:F,jx:.05,y:4.12,z0:-1.10,sp:.85,up:1.0,s:'bh_win'}]}
+  D.ops=[{n:'door',x:0,z:F,jx:.10,foot:FT,s:'bh_door'},{n:'sill',cr:1,x:4.55,z:F,jx:.05,y:4.12,w:W1,h:1.72,z0:-1.10,sp:.85,up:1.0,s:'bh_win'}]}
  if(i===2){const x0=-3.0,x1=6.9,ye=3.5,yr=5.35,EZ=F+.85,xa=-7.95,xb=7.85,ya=3.32,ra=-4.4,rb=4.3,u=.22;ring('wall',x0,x1,F,B,0,ye);found(x0,x1,F,B);for(const x of[x0,x1])for(const z of[F,B])corner(x,z,ye);
   // flat planes only: a hip roof that runs on over the carport
   const p=(x,y,z)=>[x,y+u,z];slab('roof','trim',p(xa,ya,EZ),p(xb,ya,EZ),p(rb,yr,0),p(ra,yr,0),.24);slab('roof','trim',p(xb,ya,-EZ),p(xa,ya,-EZ),p(ra,yr,0),p(rb,yr,0),.24);for(const[x,r]of[[xb,rb],[xa,ra]]){const a=p(x,ya,EZ),b=p(x,ya,-EZ),c=p(r,yr,0);add('roof',x>0?[a,b,c]:[b,a,c]);const dn=q=>[q[0],q[1]-.24,q[2]];add('trim',x>0?[dn(a),dn(b),b,a]:[dn(b),dn(a),a,b])}
@@ -66,7 +66,7 @@ function bhSix(i,C){const{g,u,it,grp}=C,T=bhTex(C),S=bhSpec(i),Q=bhCol(i),V3=THR
   // carport
   box('conc',4.7,.5,9.0,-5.35,-.21,.1);for(const z of[F+.35,0,-F-.35]){box('trim',.17,3.3,.17,-7.35,1.65,z)}for(const z of[F+.35,-F-.35])box('trim',4.4,.20,.17,-5.2,3.30,z);box('trim',.17,.20,F*2+.9,-7.35,3.30,0);box('hat',1.9,1.5,.7,-5.3,.79,-F+.2);box('cap',.42,.9,.42,-6.6,.49,-F+.5);
   bush(3.2,F+.75,.48);bush(5.9,F+.75,.5);hedge(x1+.6,F-.6,B+1,.5);flowers(2.2,6.6,F+1.35,9);
-  D.ops=[{n:'door',x:.15,z:F+.14,jx:.10,foot:FT,s:'bh_door'},{n:'sill',cr:1,x:4.35,z:F,jx:.95,y:1.42,z0:-1.10,sp:.95,up:.98,s:'bh_win'}]}
+  D.ops=[{n:'door',x:.15,z:F+.14,jx:.10,foot:FT,s:'bh_door'},{n:'sill',cr:1,x:4.35,z:F,jx:.95,y:1.42,w:3.70,h:1.58,lip:.35,z0:-1.10,sp:.95,up:.98,s:'bh_win'}]}
  if(i===3){const x0=-5.45,xm=-1.25,x1=5.5,zM=2.4,ye=5.9,yr=8.7,yw=6.25,yp=9.1,yb=.45,cx=(x0+xm)/2;ring('wall',xm,x1,zM,B,0,ye);found(xm,x1,zM,B);add('wall',[[x1,ye,zM],[x1,ye,B],[x1,yr,(zM+B)/2]]);for(const z of[zM,B])corner(x1,z,ye);gabX(xm-1.2,x1,B,zM,ye,yr,.55,.42);
   // front gable
   ring('wall',x0,xm,F,B+.5,0,yw);found(x0,xm,F,B+.5);add('wall',[[x0,yw,F],[xm,yw,F],[cx,yp,F]]);add('wall',[[xm,yw,B+.5],[x0,yw,B+.5],[cx,yp,B+.5]]);for(const x of[x0,xm])corner(x,F,yw);const sl=(yp-yw)/(xm-cx),o=.62,U=.22;prof([[cx,yp+U],[xm+o,yw-o*sl+U]],F+.6,B);{const a=[x0-o,yw-o*sl+U],b=[cx,yp+U];slab('roof','trim',[a[0],a[1],B],[a[0],a[1],F+.6],[b[0],b[1],F+.6],[b[0],b[1],B],.20)}box('trim',xm-x0+.1,.16,.10,cx,yw-.1,F+.02);
@@ -89,19 +89,19 @@ function bhSix(i,C){const{g,u,it,grp}=C,T=bhTex(C),S=bhSpec(i),Q=bhCol(i),V3=THR
   for(let q=0;q<5;q++){const a=Math.PI*(.14+.72*q/5),b=Math.PI*(.14+.72*(q+1)/5),P_=(t,z)=>[-Math.cos(t)*1.28,yb+2.52+Math.sin(t)*.52,z];slab('trim','trim',P_(a,F+.85),P_(b,F+.85),P_(b,F),P_(a,F),.09)}
   for(const s of[2,-2])for(const z of[-2.2,1.4])win(z,1.95,s>0?X:-X,W1,1.5,s,{});for(const x of[-1.7,1.7]){win(-x,1.95,B,W1,1.5,-1,{});win(-x,4.88,B,W1,1.4,-1,{})}chim(X-.62,-1.2,.80,.85,3.2,9.5);
   bush(-2.6,F+.75,.60);bush(2.6,F+.75,.60);hedge(-X-.6,F-.6,B+1,.5);flowers(-3.6,-1.2,F+1.4,7);
-  D.ops=[{n:'door',x:0,z:F,jx:.10,foot:FT,s:'bh_door'},{n:'sill',cr:1,x:-1.5,z:F,jx:.05,y:4.13,z0:-1.10,sp:.85,up:1.0,s:'bh_win'}]}
+  D.ops=[{n:'door',x:0,z:F,jx:.10,foot:FT,s:'bh_door'},{n:'sill',cr:1,x:-1.5,z:F,jx:.05,y:4.13,w:W1,h:1.5,z0:-1.10,sp:.85,up:1.0,s:'bh_win'}]}
  if(i===5){const X=5.55,ye=3.5,yr=7.7,yb=.24,oh=.75,sl=(yr-ye)/F;ring('wall',-X,X,F,B,0,ye);found(-X,X,F,B);for(const s of[-1,1])add('wall',s>0?[[X,ye,F],[X,ye,B],[X,yr,0]]:[[-X,ye,B],[-X,ye,F],[-X,yr,0]]);for(const s of[-1,1])for(const z of[F,B])corner(s*X,z,ye);gabX(-X,X,B,F,ye,yr,oh,.45);box('trim',X*2+.1,.20,.12,0,ye-.42,F+.04);
   const ry=z=>ye+(F-z)*sl+.22,dz=3.05,dt=5.78,dp=6.75;for(const s of[-1,1]){const x=s*2.78,w=1.0,y0=ry(dz)-.12,zt=F-(dt-.22-ye)/sl;add('wall',[[x-w,y0,dz],[x+w,y0,dz],[x+w,dt,dz],[x,dp-.12,dz],[x-w,dt,dz]]);for(const e of[-1,1]){const f=[[x+e*w,y0,dz],[x+e*w,dt,zt],[x+e*w,dt,dz]];add('wall',e>0?f:f.reverse());box('trim',.13,dt-y0,.13,x+e*w,(dt+y0)/2,dz+.01);const zr=F-(dp-.22-ye)/sl,q=(X_,Y,Z)=>[x+e*X_,Y,Z],a=q(w+.28,dt-.18,dz+.38),b=q(w+.28,dt-.18,zt+.1),c=q(0,dp+.10,zr-.2),d=q(0,dp+.10,dz+.38);e>0?slab('roof','trim',a,b,c,d,.14):slab('roof','trim',b,a,d,c,.14)}
-   if(s>0)win(x,5.02,dz,1.10,1.34,1,{})}smash(-2.78,5.02,dz,1.10,1.34,1,1);
+   if(s>0)win(x,5.31,dz,1.10,.84,1,{my:0})}smash(-2.78,5.31,dz,1.10,.84,1,0);
   for(const s of[-1,1]){win(s*3.35,1.92,F,2.20,1.60,1,{mx:2,my:1});fbox(s*3.35,1.02,F+.10,2.1)}door(0,yb,F,2.42,true);const FT=steps(0,yb,F,2.1,.72,0,.3);for(const s of[2,-2])for(const z of[-2.2,1.6])win(z,1.95,s>0?X:-X,W1,1.5,s,{});for(const s of[2,-2])win(0,5.0,s>0?X:-X,W1,1.4,s,{});for(const x of[-3.4,0,3.4])win(-x,1.95,B,1.4,1.4,-1,{});chim(0,-.1,1.0,.9,7.2,9.9);
   bush(-5.3,F+.7,.52);bush(5.35,F+.7,.50);bush(-1.55,F+.6,.36);hedge(-X-.6,F-1,B+1,.5);
-  D.ops=[{n:'door',x:0,z:F,jx:.10,foot:FT,s:'bh_door'},{n:'sill',cr:1,x:-2.78,z:dz,jx:.05,y:4.36,z0:-1.10,sp:.85,up:1.0,s:'bh_win',roof:{y:ry(dz)-.02,s:sl,z:F+oh-dz}}]}
+  D.ops=[{n:'door',x:0,z:F,jx:.10,foot:FT,s:'bh_door'},{n:'sill',cr:1,x:-2.78,z:dz,jx:.05,y:4.89,w:1.10,h:.84,z0:-1.10,sp:.85,up:1.0,s:'bh_win',roof:{y:4.87,s:sl,z:F+oh-dz}}]}
  if(i===6){const x0=-4.75,x1=4.75,yl=7.2,px=-2.35,yp=9.7,yr=2.5,yb=.24,sR=(yp-yr)/(x1-px),sL=(yp-yl)/(px-x0);const face=(z,r)=>{const f=[[x0,0,z],[x1,0,z],[x1,yr,z],[px,yp,z],[x0,yl,z]];add('wall',r?f.reverse():f)};face(F);face(B,1);wal('wall',x1,F,x1,B,0,yr);wal('wall',x0,B,x0,F,0,yl);found(x0,x1,F,B);for(const z of[F,B]){corner(x0,z,yl);corner(x1,z,yr)}
   const u=.22,o=.62,a=[px,yp+u],b=[x1+.72,yr-.72*sR+u],c=[x0-o,yl-o*sL+u];prof([a,b],F+.6,B-.5);slab('roof','trim',[c[0],c[1],B-.5],[c[0],c[1],F+.6],[a[0],a[1],F+.6],[a[0],a[1],B-.5],.20);box('roof',.34,.10,S.d+1.1,px,yp+u+.03,.05);box('gut',.14,.13,S.d+1.1,x1+.78,b[1]-.12,.05);box('trim',4.85,.16,.12,x0+2.42,3.56,F+.04);
   win(-2.35,7.42,F,1.22,1.40,1,{});for(const x of[-3.55,-1.15])win(x,4.95,F,1.02,1.62,1,{sh:1});win(1.5,1.98,F,1.2,1.5,1,{});win(3.45,1.72,F,1.05,1.12,1,{my:0});smash(-.95,1.98,F,1.16,1.5,1,1);door(-2.99,yb,F,2.42,true);const FT=steps(-2.99,yb,F,1.9,.72,0,.3);slab('roof','trim',[-4.3,2.98,F+.95],[-1.68,2.98,F+.95],[-1.98,3.46,F],[-4.0,3.46,F],.13);
   for(const y of[1.98,4.95])for(const z of[-2.2,1.6])win(z,y,x0,W1,1.5,-2,{});for(const x of[-3,-.4,2.4])win(-x,1.98,B,1.15,1.4,-1,{});for(const x of[3.2,1.2])win(-x,4.95,B,1.1,1.4,-1,{});for(const z of[-2,1.5])win(-z,1.32,x1,1.0,.8,2,{my:0});chim(-1.0,-1.4,.9,.9,7.0,11.4);
   bush(1.35,F+.72,.46);bush(4.2,F+.72,.56);bush(-4.7,F+.65,.36);hedge(x0-.6,F-.6,B+1,.5);flowers(.6,4.2,F+1.4,8);
-  D.ops=[{n:'door',x:-2.99,z:F,jx:.10,foot:FT,s:'bh_door'},{n:'sill',cr:1,x:-.95,z:F,jx:.05,y:1.23,z0:-1.10,sp:.90,up:.98,s:'bh_win'}]}
+  D.ops=[{n:'door',x:-2.99,z:F,jx:.10,foot:FT,s:'bh_door'},{n:'sill',cr:1,x:-.95,z:F,jx:.05,y:1.23,w:1.16,h:1.5,z0:-1.10,sp:.90,up:.98,s:'bh_win'}]}
  flush(k,grp,GE);grp.add(bhMixMesh(GE,it));D.rot=g.rotation.y}
 // ---- cars. Side profiles from the sheet; the nose points at the house (+z)
 function bhCar(g,kind,hex,it){const k=bhKit(),{add,box}=k,W=kind==='van'?.96:.92,DF={body:[0x6a6e7c,hex],low:[0x50535f,new THREE.Color(hex).multiplyScalar(.72).getHex()],wood:[0x5a5e6c,0xa8683e],frame:[0x82879a,0xfff4e2],chrome:[0x9aa0b2,0xe4e9f2],win:[0x252b40,0x33466a],tire:[0x14161d,0x1b1826],lamp:[0x9a9eae,0xfff3b0],tail:[0x5a5866,0xe0484a],wall:[0xb9bccb,0xf6f1e6],bed:[0x2b2e39,0x2c3550]};

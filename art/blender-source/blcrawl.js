@@ -23,7 +23,7 @@ function crPose(zo,C,dt,o){const m=zo.m,p=m.parts,g=m.group,S_=g.scale.x,hp=m.hp
  C.dv+=(-190*C.dip-17*C.dv)*dt;C.dip+=C.dv*dt;
  const hy=(u>0?crK([[0,o.hy],[.16,o.hy-.015],[.36,.36],[.60,.455],[.78,.515],[1,.50]],u):o.hy)+.018*Math.sin(cy*2+.6)*alive,sy=o.sy+C.dip+.022*Math.sin(cy*2-.4),P0=Math.acos(clamp((sy-hy)/.70,-.6,1));
  const pit=q=>u>0?crK([[0,P0],[.30,1.62],[.50,1.45],[.74,.62],[.90,.02],[1,.07]],q):P0;
- const pH=clamp(pit(u>0?Math.min(1,u+.05):0)-.10*alive*(o.legs?1:.2),0,1.75),pT=pit(Math.max(0,u-.05))+.10*alive*(o.legs?1:.2);
+ const pH=clamp(pit(u>0?Math.min(1,u+.05):0)-.10*alive*(o.legs?1:.2),0,o.dive?2.3:1.75),pT=pit(Math.max(0,u-.05))+.10*alive*(o.legs?1:.2);
  hips.position.set(.018*Math.sin(cy)*alive,hy,0);root.position.y=0;
  const qH=_crq[0].setFromEuler(_cre.set(pH,.10*Math.sin(cy+1.1)*alive,(.15+(o.legs?0:.16))*sw*alive));hips.quaternion.copy(qH);
  const qT=_crq[1].setFromEuler(_cre.set(pT,.15*Math.cos(cy-5.03)*alive+.05*Math.sin(T*2.1)*(1-alive),-.21*sw*alive));torso.quaternion.copy(_crq[2].copy(qH).invert().multiply(qT));
@@ -34,15 +34,15 @@ function crPose(zo,C,dt,o){const m=zo.m,p=m.parts,g=m.group,S_=g.scale.x,hp=m.hp
  // ---- arms
  for(let i=0;i<2;i++){const sd=i?1:-1,up=i?p.upperArmR:p.upperArmL,fo=i?p.forearmHandR:p.forearmHandL,H=C.H[i];if(!(hp[up.name]>0))continue;const ha=crHand(fo);
   const sh=_crv[2].copy(up.position).applyQuaternion(qT).add(pT0),ph=(((C.ph+i*.5)%1)+1)%1,wide=crL(.36,.25,o.tuck||0);let sg=0,cl=.35,flat=1,rel=0;
-  if(H.on<0){wor(sh.x*.6+sd*.10,sh.z+(ph<CR.st?.33-.52*ph/CR.st:.05),H.w);H.w.y=o.G(H.w)+.035*S_;H.on=ph<CR.st?1:0;H.a.copy(H.w)}
+  if(H.on<0){wor(sh.x*.6+sd*.10,sh.z+(ph<CR.st?.33-.52*ph/CR.st:.05),H.w);if(o.lim)o.lim(H.w);H.w.y=o.G(H.w)+.035*S_;H.on=ph<CR.st?1:0;H.a.copy(H.w)}
   const free=u>0?crS(u,i?.40:.48,i?.62:.68):0;
   if(u>0){// getting up: whatever was in the air slaps down and both push, then let go
    if(H.on===0){H.k=Math.min(1,(H.k||0)+dt*7);wor(sd*.30,sh.z+.16,H.b);H.b.y=o.G(H.b)+.035*S_;H.w.lerp(H.b,Math.min(1,dt*16));H.w.y=Math.max(H.w.y,o.G(H.w)+.035*S_);if(H.k>=1)H.on=1}}
   else if(ph<CR.st){if(H.on===0){H.on=1;C.dv-=.55;H.w.copy(H.b);if(o.slap)o.slap(H.w)}cl=.30+.55*crS(ph,.05,.35)}
   else{const q=(ph-CR.st)/(1-CR.st);if(H.on===1){H.on=0;H.a.copy(H.w)}
-   if(q<.72){const ahead=(1-q)*(1-CR.st)*o.v/Math.max(.05,o.v)*(o.stride||CR.stride)*.9;wor(sd*wide,sh.z+(o.reach||.33)+ahead/S_,H.b);H.b.y=o.G(H.b)+.035*S_}
+   if(q<.72){const ahead=(1-q)*(1-CR.st)*o.v/Math.max(.05,o.v)*(o.stride||CR.stride)*.9;wor(sd*wide,sh.z+(o.reach||.33)+ahead/S_,H.b);if(o.lim)o.lim(H.b);H.b.y=o.G(H.b)+.035*S_}
    // peel off slowly, swing out and over, slap down fast
-   const e=Math.pow(q,1.5)*(1+.5*(1-q)),lift=Math.sin(Math.PI*Math.pow(q,.8))*(.17+.10*(o.lift||0));H.w.lerpVectors(H.a,H.b,Math.min(1,e));H.w.y=Math.max(crL(H.a.y,H.b.y,crS(q,.25,1)),0)+lift*S_;const out=Math.sin(Math.PI*q)*.12*sd*(1-(o.tuck||0));H.w.x+=out*c*S_;H.w.z-=out*s*S_;sg=Math.sin(Math.PI*q);cl=-.25*sg+.2;flat=1-.85*Math.sin(Math.PI*Math.min(1,q*1.15))}
+   const e=Math.pow(q,1.5)*(1+.5*(1-q)),lift=Math.sin(Math.PI*Math.pow(q,.8))*(.17+.10*(o.lift||0));H.w.lerpVectors(H.a,H.b,Math.min(1,e));H.w.y=Math.max(crL(H.a.y,H.b.y,crS(q,.25,1)),0)+lift*S_;const out=Math.sin(Math.PI*q)*.12*sd*(1-(o.tuck||0))*(o.lim?0:1);H.w.x+=out*c*S_;H.w.z-=out*s*S_;sg=Math.sin(Math.PI*q);cl=-.25*sg+.2;flat=1-.85*Math.sin(Math.PI*Math.min(1,q*1.15))}
   const t=loc(H.w,_crv[3]);if(free>0){t.lerp(_crv[4].set(sh.x+sd*.10,sh.y-(CR.A.u+CR.A.f)*.95+.02*Math.sin(T*3+i),sh.z+.10),free);flat=1-free;cl=crL(cl,.25,free)}
   const a=CR.A.u,b=CR.A.f,d=_crv[5].copy(t).sub(sh);let L=d.length();const mx=(a+b)*.995;if(L>mx){t.copy(sh).addScaledVector(d,mx/L);L=mx}L=Math.max(L,Math.abs(a-b)+.03);d.normalize();
   const ca=clamp((a*a+L*L-b*b)/(2*a*L),-1,1),pole=_crv[6].set(sd*crL(1,.45,o.tuck||0),crL(.62,.95,o.tuck||0),-.45).lerp(_crv[7].set(sd*.35,-.1,-1),free);pole.addScaledVector(d,-pole.dot(d)).normalize();
@@ -55,7 +55,7 @@ function crPose(zo,C,dt,o){const m=zo.m,p=m.parts,g=m.group,S_=g.scale.x,hp=m.hp
   // on his knees: each knee slides up under him opposite the reaching hand, shin and the top of the foot dragging behind
   const q=(((C.ph+(i?0:.5)+.06)%1)+1)%1,kz=q<.62?crL(.13,-.13,q/.62):crL(-.13,.13,crS(q,.62,1)),li=q<.62?0:Math.sin(Math.PI*(q-.62)/.38)*.035,gk=(o.G(wor(hj.x,hj.z+kz,_crv[6]))-g.position.y)/S_+.036+li,dy=clamp(hj.y-gk,.02,CR.LT*.995),dz=Math.sqrt(Math.max(0,CR.LT*CR.LT-dy*dy))*(kz<-.03?-1:1)*(Math.abs(kz)>.02?1:.3);
   th.set(sd*.10,-dy,crL(kz,dz,.35)).normalize();const kp=_crv[7].copy(hj).addScaledVector(th,CR.LT);sn.set(-sd*.05,clamp((gk+.02-kp.y)/CR.LS,-.7,.5)-.02+li*1.5,-1).normalize();ft.set(sd*.12,-.22,-1).normalize();
-  const D=o.drag||0;if(D>0){const k=Math.sin(cy*2+i*3.14);th.lerp(_crv[8].set(sd*.16,-.20+.22*k,-1).normalize(),D).normalize();sn.lerp(_crv[8].set(sd*.05,-.10+.42*Math.max(0,-k),-1).normalize(),D).normalize();ft.lerp(_crv[8].set(sd*.1,-.5,-1).normalize(),D).normalize()}
+  const D=o.drag||0;if(D>0){const k=Math.sin(cy*2+i*3.14);const U=o.lu||0;th.lerp(_crv[8].set(sd*(o.lim?.06:.16),(-.20+.22*k)*(1-Math.min(1,U*3))+U+.10*k*U,-1).normalize(),D).normalize();sn.lerp(_crv[8].set(sd*.05,-.10*(1-Math.min(1,U*3))+U+.42*Math.max(0,-k),-1).normalize(),D).normalize();ft.lerp(_crv[8].set(sd*.1,-.5,-1).normalize(),D).normalize()}
   // getting up: this foot comes through and takes the floor
   if(u>0){const a0=i?.04:.30,a1=i?.28:.54,w=crS(u,a0,a1);if(!F.on){F.on=1;wor(sd*.13,(i?.17:.11)+.18,F.w);F.w.y=o.G(F.w)}if(w>0){const tg=loc(F.w,_crv[8]);tg.y+=.093+.10*Math.sin(Math.PI*w);const kp0=_crv[9].copy(hj).addScaledVector(th,CR.LT).addScaledVector(sn,CR.LS);tg.lerpVectors(kp0,_crv[10].copy(tg),w);
     const d=_crv[11].copy(tg).sub(hj);let L=clamp(d.length(),.06,(CR.LT+CR.LS)*.998);d.normalize();const ca=clamp((CR.LT*CR.LT+L*L-CR.LS*CR.LS)/(2*CR.LT*L),-1,1),pl=_crv[10].set(sd*.35,.25,1);pl.addScaledVector(d,-pl.dot(d)).normalize();

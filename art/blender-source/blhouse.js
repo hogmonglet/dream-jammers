@@ -72,7 +72,7 @@ function bhSplit(i,C){const{g,u,it,grp}=C,T=bhTex(C),S=bhSpec(i);for(const c of 
  // ---- where they come out. Points are in the house's own space; the walk starts at the last key
  // [time 0..1, forward from the opening, hip height above the ground there, lean]
  D.ops=[{n:'garage',cr:1,x:gcx+.75,z:gz,jx:.55,z0:-1.75,z1:1.05,sp:1.05,up:.98,s:'bh_gar'},
-  {n:'window',cr:1,x:bw.x,z:zF,jx:.05,z0:-1.10,z1:.95,sp:.80,up:.98,s:'bh_win'},
+  {n:'window',cr:1,x:bw.x,z:zF,jx:.03,yb:.31,w:bw.w,h:bw.h,z0:-1.10,z1:1.08,sp:.88,up:.98,s:'bh_win'},
   {n:'door',x:dx,z:zF,jx:.12,dur:2.2,K:[[0,-.75,yb+.95,.05],[.22,.10,yb+.95,.22],[.42,1.15,yb+.95,.05],[.62,1.9,yb*.62+.93,-.06],[1,3.45,.95,.05]],s:'bh_door'}];
  const f=g.rotation.y;D.rot=f;D.close=0}
 // ---- they come out of the house
@@ -82,26 +82,34 @@ SFX.bh_gar=t=>{for(let i=0;i<7;i++){nz('zombie',t+i*.09+Math.random()*.03,.05,'b
 SFX.bh_win=t=>{for(let i=0;i<6;i++){tn('zombie',t+i*.035+Math.random()*.03,.16,'triangle',R_(1900,4200),R_(1500,2600),.14)}nz('zombie',t,.12,'highpass',3200,2400,.8,.5);nz('zombie',t+.5,.7,'bandpass',600,300,1.2,.25)};
 SFX.bh_door=t=>{tn('zombie',t,.18,'sine',150,46,1.0);nz('zombie',t,.08,'lowpass',1600,300,1,1.0);tn('zombie',t+.12,.32,'sawtooth',210,330,.06)};
 SFX.bh_shut=t=>{for(let i=0;i<9;i++)nz('ui',t+i*.07,.04,'bandpass',R_(900,1500),700,3,.28);tn('ui',t+.68,.2,'sine',140,55,.8)};
-function bhInit(zo,sp){const D=(window.BHD||[])[sp.bh];if(!D)return false;let q;do{q=Math.floor(Math.random()*D.ops.length)}while(q===BH.last&&Math.random()<.7);if(BHF>=0)q=BHF;BH.last=q;const O=D.ops[q];BH.n[O.n]=(BH.n[O.n]||0)+1;const jx=(Math.random()-.5)*2*O.jx;zo.sp={k:'bh',D,O,t:0,dur:O.dur*(.92+Math.random()*.2),jx,did:false};if(O.cr){const s=zo.sp;s.C=crNew(zo,.62);s.z=O.z0;s.u=0;s.dy=O.n==='sill'?O.y-.30:0;s.vy=0;s.fl=0;s.sp=O.sp*(.9+Math.random()*.25);s.dur=((O.z1||1)-O.z0)/s.sp+O.up;bhAt(zo)}else bhPlace(zo,0);return true}
+function bhInit(zo,sp){const D=(window.BHD||[])[sp.bh];if(!D)return false;let q;do{q=Math.floor(Math.random()*D.ops.length)}while(q===BH.last&&Math.random()<.7);if(BHF>=0)q=BHF;BH.last=q;const O=D.ops[q];BH.n[O.n]=(BH.n[O.n]||0)+1;const jx=(Math.random()-.5)*2*O.jx;zo.sp={k:'bh',D,O,t:0,dur:(O.dur||2.4)*(.92+Math.random()*.2),jx,did:false};if(O.cr){const s=zo.sp;s.C=crNew(zo,.62);s.z=O.z0;s.u=0;s.dy=O.n==='sill'?O.y:0;s.vy=0;s.fl=0;s.sp=O.sp*(.9+Math.random()*.25);s.dur=((O.z1||1)-O.z0)/s.sp+O.up;bhAt(zo)}else bhPlace(zo,0);return true}
 const _bhv=new THREE.Vector3();
 function bhPlace(zo,u){const s=zo.sp,K=s.O.K||(s.O.K=[[0,-.75,s.O.foot[0][1]+.95,.05],[.42,1.0,s.O.foot[0][1]+.95,.05],[1,s.O.foot[s.O.foot.length-1][0],.95,.05]]),G=zo.m.group;let i=0;while(i<K.length-2&&u>K[i+1][0])i++;const a=K[i],b=K[i+1],w=clamp((u-a[0])/(b[0]-a[0]),0,1),L=j=>a[j]+(b[j]-a[j])*w,p=L(3);_bhv.set(s.O.x+s.jx,0,s.O.z+L(1));s.D.g.localToWorld(_bhv);const fx=Math.sin(s.D.rot),fz=Math.cos(s.D.rot);
  const hl=.95*G.scale.y;G.position.set(_bhv.x-fx*Math.sin(p)*hl,s.D.g.position.y+L(2)-Math.cos(p)*hl,_bhv.z-fz*Math.sin(p)*hl);G.rotation.set(p,s.D.rot,0);zo.x=_bhv.x;zo.z=_bhv.z;zo.rot=s.D.rot;return p}
 // crawling out: the hips' distance from the opening decides everything else
 function bhAt(zo){const s=zo.sp,G=zo.m.group;_bhv.set(s.O.x+s.jx,0,s.O.z+s.z);s.D.g.localToWorld(_bhv);const gy=s.O.n==='sill'?(s.fl===2?tH(_bhv.x,_bhv.z):s.D.g.position.y+s.dy):s.z<.2?s.D.g.position.y:tH(_bhv.x,_bhv.z);G.position.set(_bhv.x,gy,_bhv.z);zo.rot=s.D.rot+(s.tw||0);G.rotation.set(0,zo.rot,0);zo.x=_bhv.x;zo.z=_bhv.z}
-function bhCrawl(zo,dt,t){const s=zo.sp,m=zo.m,O=s.O,C=s.C,sill=O.n==='sill',win=O.n==='window'||sill,ht=O.n==='hatch',D=s.D;const k=m.moveMul<.2?.12:1,h=dt*k;s.t+=h;
+function bhCrawl(zo,dt,t){const s=zo.sp,m=zo.m,O=s.O,C=s.C,sill=O.n==='sill',win=O.n==='window'||sill,ht=O.n==='hatch',D=s.D;const k=m.moveMul<.2?.12:1,h=dt*k,LP=O.lip||.22;s.zr=LP+.42;s.t+=h;
  const stuck=win?.55+.45*Math.abs(crS(s.z,-.5,-.1)-crS(s.z,.05,.35)):1;    // his hips catch on the frame
  if(sill&&s.fl===1){   // nothing under him any more: slide if there is roof, then drop
-  s.at=(s.at||0)+h;const R=O.roof;if(R&&s.z<R.z){s.vz=Math.min(5,(s.vz||.8)+7*h);s.z+=s.vz*h;s.dy=O.roof.y-R.s*s.z-.02;s.vy=R.s*s.vz*.8}else{s.vy+=17*(window.LGK||1)*h;s.z+=(s.vz||1.0)*h;s.dy-=s.vy*h;const g0=tH(zo.x,zo.z)-D.g.position.y;if(s.dy<=g0){s.dy=g0;s.fl=2;bhLand(zo)}}}
+  s.at=(s.at||0)+h;const R=O.roof;if(R&&s.z<R.z){s.vz=Math.min(5,(s.vz||.8)+7*h);s.z+=s.vz*h;s.dy=O.y-R.s*s.z;s.vy=R.s*s.vz*.8}else{s.vy+=17*(window.LGK||1)*h;s.z+=(s.vz||1.0)*h;s.dy-=s.vy*h;const g0=tH(zo.x,zo.z)-D.g.position.y;if(s.dy<=g0){s.dy=g0;s.fl=2;bhLand(zo)}}}
  else if(sill&&s.fl===2&&s.ld>0){s.ld-=h}
- else if(s.u<=0){C.ph+=h*s.sp/CR.stride;s.z+=h*s.sp*crSurge(C)*stuck;if(sill){if(s.fl===0&&s.z>=.22)s.fl=1;else if(s.fl===2)s.u=1e-4}else if(s.z>=O.z1)s.u=1e-4}else{s.u=Math.min(1,s.u+h/O.up);s.z+=h*.24/O.up*(s.u>.15&&s.u<.8?1.5:.1)}
+ else if(s.u<=0){C.ph+=h*s.sp/CR.stride;s.z+=h*s.sp*crSurge(C)*stuck;if(sill){if(O.roof&&s.fl===0)s.dy=O.y-O.roof.s*Math.max(0,s.z);if(s.fl===0&&s.z>=(O.roof?.42:s.zr)){s.fl=1;s.vz=O.roof?.9:1.25;s.vy=O.roof?0:.7}else if(s.fl===2)s.u=1e-4}else if(s.z>=O.z1)s.u=1e-4}else{s.u=Math.min(1,s.u+h/O.up);s.z+=h*.24/O.up*(s.u>.15&&s.u<.8?1.5:.1)}
  crClean(zo);bhAt(zo);m.setFrantic(1);m.setSpeed(0);m.update(t,dt,'idle');
- const fy=D.g.position.y,G=w=>{const x=w.x-D.g.position.x,z=w.z-D.g.position.z,lz=x*Math.sin(D.rot)+z*Math.cos(D.rot)-O.z;if(sill&&s.fl<2){if(lz<.17)return fy+O.y+.02;const R=O.roof;return R&&lz<R.z?fy+R.y-R.s*lz+.02:tH(w.x,w.z)}if(ht&&lz<.05)return fy+.24+Math.max(0,-lz)*.25;const g0=lz<.2?fy+.02:tH(w.x,w.z);return O.n==='window'&&lz<.17?fy+.32:g0};
- const sz=s.z+.66;let hy=win?crL(.50,.255,crS(s.z,.12,.55)):.255+.02*Math.sin(s.t*2),sy=win?crL(.60,.42,crS(sz,.10,.65)):crL(.38,.44,crS(s.z,-.6,.3)),drag=win?1-crS(s.z,.22,.52):0,head=win?crS(sz,.10,.50):crL(.55,1,crS(sz,-.2,.5));
- if(ht){hy=crL(-1.0,.255,crS(s.z,-.62,.36));sy=crL(-.32,.44,crS(s.z,-.70,.02));drag=1-crS(s.z,.2,.5);head=1}
- if(sill&&s.fl){const a=crS(s.at||0,0,.22),onR=O.roof&&s.z<O.roof.z&&s.fl===1;if(s.fl===1){hy=onR?.30:.42;sy=onR?hy-O.roof.s*.40+.10:crL(.46,.12,a);drag=1;head=1}else{const e=clamp(s.ld/.3,0,1)*(s.hit||0);hy=crL(.255,.17,e);sy=crL(.42,.20,e);drag=e;head=1-.7*e}}
+ const fy=D.g.position.y,z=s.z,sh_=z+.58,G=w=>{const x=w.x-D.g.position.x,q=w.z-D.g.position.z,lz=x*Math.sin(D.rot)+q*Math.cos(D.rot)-O.z;if(sill&&s.fl<2){if(lz<LP)return fy+O.y+.06;const R=O.roof;return R&&lz<R.z?fy+R.y-R.s*lz+.02:tH(w.x,w.z)}if(ht&&lz<.05)return fy+.24+Math.max(0,-lz)*.25;const g0=lz<.2?fy+.02:tH(w.x,w.z);return O.n==='window'&&lz<.24?fy+O.yb+.05:g0};
+ // hands only ever go on the lip of the sill, or on open ground past it once his shoulders are through
+ const lim=win&&s.fl<2?w=>{_bhv.copy(w);D.g.worldToLocal(_bhv);const out=O.roof?sh_>.12:O.n==='window'?sh_>.30:sh_>LP+.62,g=O.n==='window'?.44:O.roof?.24:LP+.30;let lz=_bhv.z-O.z;if(out)lz=Math.max(lz,g);else lz=clamp(lz,.03,LP-.10);const hw=O.w/2-.13;_bhv.x=O.x+clamp(_bhv.x-O.x,-hw,hw);_bhv.z=O.z+lz;D.g.localToWorld(_bhv);w.x=_bhv.x;w.z=_bhv.z}:null;
+ const sz=z+.66;let hy,sy,drag=0,head,lu=0,dive=0;
+ if(ht){hy=crL(-1.0,.255,crS(z,-.62,.36));sy=crL(-.32,.44,crS(z,-.70,.02));drag=1-crS(z,.2,.5);head=1}
+ else if(O.n==='window'){hy=crL(.55,.255,crS(z,.46,.94));sy=crL(.58,.42,crS(sz,.35,.95));drag=1-crS(z,.84,1.05);head=crS(sz,.10,.50);lu=.55*crS(z,.10,.46)*(1-crS(z,.80,1.0))}
+ else if(sill){drag=1;head=1;const R=O.roof;
+  if(R){hy=.33;sy=.40-Math.max(0,z+.50)+Math.max(0,z);sy=Math.max(sy,hy-R.s*.46+.04);lu=1.25*crS(z,-.04,.30);dive=1;if(s.fl===1&&z>=R.z){const a=crS(s.at2=(s.at2||0)+h,0,.3);hy=crL(.33,.42,a);sy=crL(hy-.42,.12,a)}}
+  else{const e=crS(z,.02,s.zr),dn=O.y;dive=1;lu=.80*crS(z,LP*.4,s.zr);hy=crL(.27,-.06,crS(z,LP-.02,s.zr));sy=hy+.70*crL(.34,-.56,e);
+   if(s.fl===1){const p=clamp(1-s.dy/dn,0,1);hy=crL(-.06,.42,p);sy=hy+.70*crL(-.56,-.40,p)}}
+  if(s.fl===2){const f=clamp(s.ld/.3,0,1)*(s.hit||0);hy=crL(.255,.17,f);sy=crL(.42,.20,f);drag=f;head=1-.7*f;lu=.6*f;dive=0}}
+ else{hy=.255+.02*Math.sin(s.t*2);sy=crL(.38,.44,crS(z,-.6,.3));head=crL(.55,1,crS(sz,-.2,.5))}
  let lk=Math.atan2(P.x-zo.x,P.z-zo.z)-zo.rot;lk=Math.atan2(Math.sin(lk),Math.cos(lk));
  if(sill&&s.fl===1)for(const H of C.H)if(H.on===1)H.on=0;
- crPose(zo,C,h,{rot:zo.rot,v:s.sp,hy,sy,head,tuck:win&&!s.fl?1-crS(s.z,.0,.5):0,legs:1,drag,G,st:s.u,look:lk,slap:crSlap,reach:win&&s.z<-.45?.30:.33});
+ crPose(zo,C,h,{rot:zo.rot,v:s.sp,hy,sy,head,tuck:win&&!s.fl?1-crS(s.z,.15,.5):0,legs:1,drag,lim,lu,dive,G,st:s.u,look:lk,slap:crSlap,reach:win&&s.z<-.45?.30:.33});
  if(sill&&s.fl===1){const f=Math.sin(s.t*19)*.5;for(const[n,e]of[['upperArmL',1],['upperArmR',-1]])if(m.hp[n]>0)m.parts[n].rotation.z+=e*(.35+.3*f*e)}
  if(s.u>=1){crClean(zo);zo.sp=null;return false}return true}
 function bhAnim(zo,dt,t){const s=zo.sp,m=zo.m;if(s.O.cr&&m.rig){s.O=s.D.ops.find(o=>o.n==='door');s.dur=s.O.dur||2.4;s.jx=0;s.t=0}const O=s.O;if(!s.did){s.did=true;const d=Math.hypot(P.x-zo.x,P.z-zo.z);if(d<40)sfx(O.s,clamp(1-d/40,.15,1),0,.08);if(O.n==='door')s.D.kick=1.4;if(O.n==='window'||O.n==='sill')for(let i=0;i<7;i++){_bhv.set(O.x,0,O.z);s.D.g.localToWorld(_bhv);flk(_bhv.x,s.D.g.position.y+(O.y||0)+.6,_bhv.z,Math.sin(s.D.rot)*(1+Math.random()*2)+(Math.random()-.5)*1.4,.6+Math.random()*1.4,Math.cos(s.D.rot)*(1+Math.random()*2)+(Math.random()-.5)*1.4,0xdfefff,.02+Math.random()*.02,.6,0)}}
