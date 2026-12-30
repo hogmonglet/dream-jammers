@@ -20,7 +20,7 @@ function buildPainterBL(c){const{parts,chunksT,chunksH,M,tag,torso,head,shorts,u
  add(shorts,'shorts','shorts');
  const aim=(x,y,z)=>new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,-1,0),new THREE.Vector3(x,y,z).normalize());
  // tools sit in the hands the sheet puts them in: brush viewer-left, spray can viewer-right
- {const hand=forearmHandR.children.find(o=>o.userData.hand),g=new THREE.Group();g.position.set(-.055,-.165,.0);hand.add(g);add(g,'forearmHandR','can').userData.can=true;const n=new THREE.Object3D();n.position.set(0,-.27,0);g.add(n);refs.can=g;refs.nozzle=n;refs.cq=[aim(0,0,1),aim(0,0,1)];refs.chand=hand;g.quaternion.copy(refs.cq[0])}
+ {const hand=forearmHandR.children.find(o=>o.userData.hand),g=new THREE.Group();g.position.set(-.055,-.165,-.110);hand.add(g);add(g,'forearmHandR','can').userData.can=true;const n=new THREE.Object3D();n.position.set(0,-.27,0);g.add(n);refs.can=g;refs.nozzle=n;refs.cq=[aim(0,0,1),aim(0,0,1)];refs.chand=hand;g.quaternion.copy(refs.cq[0])}
  {const hand=forearmHandL.children.find(o=>o.userData.hand),g=new THREE.Group();g.position.set(0,-.115,.095);hand.add(g);{const y0=add(g,'forearmHandL','brush');y0.position.y=.17;const gl=new THREE.Group();gl.position.y=.17-.545;g.add(gl);add(gl,'forearmHandL','glob');refs.glob=gl;refs.drips=[[0,-.03,.045,1],[.045,-.075,.05,.7],[-.035,-.105,.115,.85]].map(([x,y,z,k])=>{const d=new THREE.Group();d.position.set(x,y,z);d.scale.setScalar(k);gl.add(d);add(d,'forearmHandL','drip');return d})}refs.brush=g;refs.bq=[aim(.90,.10,.42),aim(.1,-.42,.9)];g.quaternion.copy(refs.bq[0])}
  group.scale.setScalar(PNT.scale)}
 
