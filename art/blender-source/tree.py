@@ -1,7 +1,7 @@
 # ================= THE CATPPLE TREE. Colin's Dec 18 notes: huge, a cat in the middle of the trunk (ears, whiskers, fangs in the bark), giant apples. Built at a tenth of its size =================
 src=open('/home/claude/bl/tendril2.py').read();exec(src[:src.index('\nP={}')]);P={}
 from scipy.ndimage import map_coordinates
-WD,WH,LF,LH,HO,GL,NS,FG,RD,RH,ST,CR,LV=range(0,26,2)
+WD,WH,LF,LH,HO,GL,NS,FG,RD,RH,ST,CR,LV,TH=range(0,28,2)
 def lab(n,Ln,wl,seed):
     f=np.random.default_rng(seed).normal(size=(n,)*3);k=np.fft.fftfreq(n,Ln/n);K_=np.sqrt(k[:,None,None]**2+k[None,:,None]**2+np.fft.rfftfreq(n,Ln/n)[None,None,:]**2);H_=np.exp(-((K_-1/wl)/(.20/wl))**2)
     for _ in range(45):f=np.fft.irfftn(np.fft.rfftn(f)*H_,s=f.shape,axes=(0,1,2));f=np.tanh(2.2*f/f.std())
@@ -9,48 +9,72 @@ def lab(n,Ln,wl,seed):
     return lambda p:np.clip(map_coordinates(f,np.stack([p[:,0]+3,p[:,1]+3,p[:,2]+3])*s,order=1,mode='wrap')*1.6,-1,1)
 rp=lambda pts,r,k=.012,n=5:U(rope(pts,r,n),k)
 rng=np.random.default_rng(4)
-# ---- second version, off Colin's own sketch: a short fat trunk that is mostly cheeks, legs with paws for roots, a wide low cloud for a crown
-column=rope([(0,.02,0),(0,.20,-.01),(0,.38,-.01),(0,.60,-.01)],[.150,.158,.150,.150],5)
-legs=[];paws=[];claw=[]
-for a,l in((1.02,.245),(2.12,.245),(-.18,.215),(3.32,.215),(4.20,.22),(5.22,.22)):          # two in front, one each side, two behind
-    c,s_=np.cos(a),np.sin(a);t=A(-s_,0,c)
-    legs+=rope([(c*.085,.235,s_*.085),(c*.150,.135,s_*.150),(c*(l-.03),.052,s_*(l-.03))],[.082,.070,.056],4)
-    paws+=[ell((c*(l+.012),.034,s_*(l+.012)),(.066,.044,.066))]
+# ---- third version: the first one's carved face and twisting bark, on the second one's low crown and paws. No ears on the trunk, no round cheeks (Colin: "a giant bum tree")
+UPY=.055                                                                  # how far the first face moves up
+up_=lambda q:[(x,y+UPY,z) for x,y,z in q]
+T=rope([(0,-.03,0),(.014,.18,-.010),(-.010,.42,-.018),(.016,.62,-.020),(.0,.84,-.02)],[.170,.150,.152,.132,.120],6)
+br=[]
+for a,l,h in((.55,.50,.90),(1.95,.40,.96),(2.75,.52,.88),(4.05,.44,.94),(5.25,.48,.90)):
+    c,s_=np.cos(a),np.sin(a);br+=rope([(c*.03,.60,s_*.03),(c*.115,.715,s_*.115),(c*.26,.80,s_*.26),(c*l,h,s_*l)],[.088,.072,.054,.028],5)
+# roots that end in paws: each leg leaves the trunk as a buttress, twists, and splits into three knuckled toes that taper to a thorn
+legs=[];toes=[];thorn=[];AX_=[]
+for n,(a,l,tw_) in enumerate(((1.05,.27,.16),(2.10,.27,-.16),(-.12,.25,-.2),(3.26,.25,.2),(4.22,.25,.15),(5.20,.25,-.15))):
+    P0=[A(np.cos(a+tw_*k)*r,y,np.sin(a+tw_*k)*r) for r,y,k in((.050,.300,0),(.125,.185,.5),(.195,.095,1),(l,.045,.6))]
+    legs+=rope([tuple(q) for q in P0],[.092,.080,.062,.050],6);AX_.append(np.array(smooth([tuple(q) for q in P0],6)))
+    b=P0[-1];f=np.array([np.cos(a+tw_*.3),0,np.sin(a+tw_*.3)]);t=np.array([-f[2],0,f[0]])
     for k in(-1,0,1):
-        e=A(c,0,s_)*(l+.055)+t*k*.036;paws.append(ell((e[0],.026,e[2]),(.026,.026,.026)))
-        b=e+A(c,0,s_)*.016;tp=b+A(c,0,s_)*.040;claw.append(((b[0],.026,b[2]),(tp[0],.006,tp[2])))
-cheek=[ell((s*.118,.262,.108),(.142,.112,.124)) for s in(-1,1)]
-chin=ell((0,.196,.150),(.062,.044,.060))
-ears=[q for s in(-1,1) for q in rope([(s*.105,.455,.020),(s*.168,.510,.024),(s*.232,.585,.020)],[.074,.050,.007],4)]
-earF=lambda p:np.maximum(U(ears,.004)(p),np.abs(p[:,2]-.022)-.036)
-body=U([U([*column,*legs],.045),U(paws,.012)],.022)
-hd=U([*cheek,chin],.012)
-full=U([body,hd],.020);full=U([full,earF],.024)
-def onF(x,y,f=None):return onto(f or full,[(x,y,.4)],1)[0]
-W=lambda pts,r:[(tuple(q),r) for q in smooth([onF(x,y) for x,y in pts],7)]
-ln=[]                                                                    # drawn lines, like the pencil: the muzzle, two sleepy eyes, short brows, a few strokes of grain
+        g=f*np.cos(k*.52)+t*np.sin(k*.52);r0=b+t*k*.026;K1=r0+g*.042+A(0,.012,0);K2=r0+g*.078-A(0,.018,0);K3=r0+g*(.112+.010*(k==0))-A(0,.036,0)
+        toes+=rope([tuple(r0),tuple(K1),tuple(K2)],[.030,.033,.021],4);thorn+=rope([tuple(K2-g*.006),tuple((K2+K3)/2+A(0,.004,0)),tuple(K3)],[.0185,.012,.0025],3)
+head=U([ell(up_([(0,.440,.050)])[0],(.200,.172,.146)),ell((-.098,.378+UPY,.128),(.074,.062,.070)),ell((.098,.378+UPY,.128),(.074,.062,.070))],.06)
+muz=U([ell((0,.366+UPY,.196),(.088,.044,.050)),ell((-.048,.360+UPY,.214),(.050,.038,.040)),ell((.048,.360+UPY,.214),(.050,.038,.040))],.030)
+# brows are ridges of wood that run on up the trunk and become branches
+brow=U([q for s in(-1,1) for q in rope(up_([(s*.026,.470,.224),(s*.082,.514,.204),(s*.140,.552,.146),(s*.150,.625,.085),(s*.120,.720,.040)]),[.017,.030,.027,.020,.008],6)],.012)
+bags=U([q for s in(-1,1) for q in rope(up_([(s*.045,.432,.212),(s*.088,.418,.204),(s*.136,.440,.168)]),[.006,.0105,.005],5)],.006)
+body=U([*T,*br],.045);lg=U(legs,.030);tb=U([U(toes,.006),U(thorn,.003)],.005)
+ang_=lambda p:np.arctan2(p[:,2],p[:,0])
+tw=lambda p:np.sin(ang_(p)*8+p[:,1]*11+1.6*np.sin(p[:,1]*9))              # the first tree's twisting bark
+def rootg(p):                                                             # the same grain, turned to run down each root
+    d=np.stack([np.min(np.linalg.norm(p[:,None]-X[None],axis=2),axis=1) for X in AX_]);k=np.argmin(d,axis=0);o=np.zeros(len(p))
+    for n,X in enumerate(AX_):
+        m=k==n
+        if not m.any():continue
+        q=p[m];i=np.argmin(np.linalg.norm(q[:,None]-X[None],axis=2),axis=1);T_=X[np.minimum(i+1,len(X)-1)]-X[np.maximum(i-1,0)];T_/=np.linalg.norm(T_,axis=1)[:,None];N_=np.cross(T_,A(0,1,0));N_/=np.linalg.norm(N_,axis=1)[:,None]+1e-9;B_=np.cross(N_,T_);v=q-X[i];o[m]=np.sin(np.arctan2((v*B_).sum(1),(v*N_).sum(1))*6+i*.22+n)
+    return o
+mixr=lambda p:np.clip((np.hypot(p[:,0],p[:,2])-.135)/.05,0,1)*np.clip((.26-p[:,1])/.08,0,1)
+def bark(p):m=mixr(p);b=tw(p);return np.where(m>0,b*(1-m)+rootg(p)*m,b)
+hd=U([U([head,muz],.026),brow,bags],.012)
+eye=[lambda p,s=s:ell((0,0,0),(.052,.0285,.040))(np.stack([(p[:,0]-s*.083)*np.cos(.32)+s*(p[:,1]-.462-UPY)*np.sin(.32),(p[:,1]-.462-UPY)*np.cos(.32)-s*(p[:,0]-s*.083)*np.sin(.32),p[:,2]-.196],1)) for s in(-1,1)]
+eyes=lambda p:np.minimum(eye[0](p),eye[1](p))
+grin=up_([(-.158,.352,.160),(-.118,.318,.205),(-.060,.308,.236),(0,.322,.246),(.060,.308,.236),(.118,.318,.205),(.158,.352,.160)])
+gr=rp(grin,[.006,.015,.018,.012,.018,.015,.006],.004,5)
+facew=lambda p:np.clip(.5+(head(p)-.004)/.02,0,1)                        # 0 on the face, 1 on plain bark
+wood=U([U([body,lg],.050),tb],.014)
+base=lambda p:wood(p)+.0125*(1+np.clip(bark(p)*1.5,-1,1))*.5*facew(p)
+# creases cut in, not drawn on: forehead, the bridge of the nose, the split under it, and lines that run off the corners of the mouth
+cz=lambda pts,r,k=5:rope([onto(U([base,hd],.035),[(x,y+UPY,.4)],1)[0] for x,y in pts],r,k)
+cr_=[]
+for q,r in(([(-.052,.548),(-.018,.538),(.020,.540),(.056,.552)],[.003,.0075,.0075,.003]),([(-.040,.582),(0,.572),(.044,.584)],[.003,.0070,.003]),([(-.013,.470),(-.009,.500),(-.016,.526)],[.003,.006,.003]),([(.013,.470),(.010,.498),(.018,.522)],[.003,.006,.003]),([(0,.386),(0,.340)],[.0055,.0055])):cr_+=cz(q,r)
 for s in(-1,1):
-    ln+=W([(0,.292),(s*.004,.262),(s*.020,.232),(s*.055,.196),(s*.100,.172),(s*.150,.172)],.0085)
-    ln+=W([(s*.034,.408),(s*.060,.400),(s*.088,.404),(s*.112,.418)],.0080)
-    ln+=W([(s*.028,.452),(s*.060,.470),(s*.098,.482)],.0125)
-for x,y0,y1 in((-.02,.525,.60),(.045,.505,.60)):ln+=W([(x,y0),(x+.006,(y0+y1)/2),(x,y1)],.0060)
-LP=np.array([q for q,_ in ln]);LR=np.array([r for _,r in ln])
-draw=lambda p:np.min(np.stack([np.linalg.norm(p-q,axis=1)-r for q,r in zip(LP,LR)]),axis=0)
-inear=lambda p:np.where(p[:,2]>.03,np.min([np.linalg.norm((p-A(s*.172,.520,.06))*A(1,.75,.6),axis=1) for s in(-1,1)],axis=0)-.026,.05)
-P['trunk']=[solid(full,A(-.42,-.03,-.42),A(.42,.64,.42),.0100,9000,WD,paint=[(lambda p:np.maximum(hd(p)-.004,-(grad(full,p,.02)@A(-.25,.90,.36))*.05+.034),WH),(inear,NS),(draw,HO)],ang=17,aow=.12,mx=.016,bias=.42,e=.02)]
-P['trunk']+=[solid(U([ell((0,.312,.232),(.030,.017,.020)),ell((0,.298,.232),(.015,.016,.018))],.012),A(-.05,.26,.19),A(.05,.35,.27),.0045,200,NS,ang=17,aow=0,bias=.5)]
-cone=lambda a,b,r:U(rope([a,tuple((A(*a)+A(*b))/2),b],[r,r*.72,.004],3),.003)
-for a,b in claw:
-    c=cone(a,b,.0115);P['trunk']+=[solid(c,np.minimum(A(*a),A(*b))-.018,np.maximum(A(*a),A(*b))+.018,.0050,44,FG,ang=26,aow=0,bias=.5)]
+    for q in([(s*.150,.395),(s*.172,.365),(s*.176,.325)],[(s*.128,.300),(s*.110,.276),(s*.078,.262)],[(s*.165,.480),(s*.182,.455),(s*.186,.425)]):cr_+=cz(q,[.003,.0068,.003])
+crs=U(cr_,.002)
+full=U([base,hd],.035);full=sub(full,eyes,.008);full=sub(full,gr,.008);full=sub(full,crs,.005)
+# a hollow knot low on one side, ringed like a real one
+kn=onto(base,[(-.135,.250,.10)])[0];kd=lambda p:np.linalg.norm((p-A(*kn))*A(1,.72,1),axis=1)
+F3=lambda p:sub(full,lambda q:kd(q)-.021,.008)(p)-.007*np.exp(-((kd(p)-.034)/.009)**2)
+face=lambda p:hd(p)-.010
+P['trunk']=[solid(F3,A(-.56,-.03,-.56),A(.56,1.0,.56),.0108,13500,WD,paint=[
+  (lambda p:np.where((face(p)>.004)&(tb(p)>.004),(.52+bark(p))*.03,.05),WD+1),(lambda p:np.where((face(p)>.010)&(tb(p)>.004),(.82-bark(p))*.03,.05),WH),
+  (lambda p:np.minimum(np.minimum(brow(p)-.0035,bags(p)-.003),np.where(p[:,1]<.40+UPY,muz(p)-.0025,.05)),WH),
+  (lambda p:U(thorn,.003)(p)-.0025,LV+2),(lambda p:crs(p)-.0035,WD+1),
+  (lambda p:np.minimum(np.minimum(eyes(p)-.007,gr(p)-.006),kd(p)-.022),HO)],ang=20,aow=.35,mx=.019,bias=.40)]
+nz_=up_([(0,.404,.244)])[0]
+P['trunk']+=[solid(U([ell(nz_,(.029,.016,.018)),ell((0,nz_[1]-.013,nz_[2]),(.015,.014,.016))],.010),A(-.05,nz_[1]-.05,.20),A(.05,nz_[1]+.04,.29),.0045,170,NS,ang=18,aow=0,bias=.5)]
+cone=lambda a,b,r:U(rope([a,tuple((A(*a)+A(*b))/2+A(0,0,.006)),b],[r,r*.72,.003],3),.003)
 for s in(-1,1):
-    f0=onF(s*.128,.180);c=cone((f0[0],.186,f0[2]-.012),(f0[0]+s*.004,.112,f0[2]+.006),.0215);P['trunk']+=[solid(c,A(f0[0]-.035,.10,f0[2]-.05),A(f0[0]+.035,.215,f0[2]+.04),.0052,110,FG,ang=22,aow=0,bias=.5)]
-    for y0,y1,l in((.305,.345,.150),(.268,.268,.165),(.231,.192,.150)):
-        a=onF(s*.200,y0);w=rp([(a[0]-s*.02,y0,a[2]-.005),(a[0]+s*l*.5,(y0+y1)/2+.004,a[2]+.012),(a[0]+s*l,y1,a[2]+.004)],[.0105,.0095,.0050],.003,4)
-        P['trunk']+=[solid(w,A(min(a[0]-s*.03,a[0]+s*(l+.02)),min(y0,y1)-.02,a[2]-.03),A(max(a[0]-s*.03,a[0]+s*(l+.02)),max(y0,y1)+.03,a[2]+.04),.0060,90,HO,ang=26,aow=0,bias=.4)]
-# the eyes sit over the sleepy lines and open upward from them; pupils are loose so he can glance about
-EY=[A(*onF(s*.074,.414)) for s in(-1,1)]
-P['eyes']=[solid(ell(tuple(e+A(0,.004,-.006)),(.046,.041,.020)),e-.06,e+.06,.0060,190,GL,ang=16,aow=0,bias=9) for e in EY]
-P['pupil']=[solid(ell(tuple(e+A(-np.sign(e[0])*.006,.002,.0105)),(.0115,.029,.0075)),e-.05,e+.05,.0042,90,HO,ang=20,aow=0,bias=9) for e in EY]
+    a=(s*.070,.318+UPY,.232);b=(s*.063,.236+UPY,.240);P['trunk']+=[solid(cone(a,b,.0170),A(s*.066,.277+UPY,.236)-A(.03,.06,.03),A(s*.066,.277+UPY,.236)+A(.03,.06,.03),.0048,110,FG,ang=22,aow=0,bias=.5)]
+    for y0,y1,z1 in((.392,.452,.200),(.372,.380,.212),(.352,.306,.196)):   # whiskers are twigs
+        w=rp(up_([(s*.080,y0,.228),(s*.150,(y0*2+y1)/3+.020,.248),(s*.230,(y0+y1*2)/3+.010,.236),(s*.325,y1,z1)]),[.0105,.0085,.0070,.0024],.003,5);P['trunk']+=[solid(w,A(min(s*.06,s*.35),min(y0,y1)+UPY-.03,.16),A(max(s*.06,s*.35),max(y0,y1)+UPY+.05,.28),.0060,130,WH,ang=24,aow=0,bias=.25)]
+P['eyes']=[solid(lambda p:eyes(p)+.004,A(-.16,.40+UPY,.14),A(.16,.53+UPY,.26),.0050,260,GL,ang=16,aow=0,bias=9)]
 # ---- the crown: a wide low cloud with clean seams, ears, his curled pair on top, and loose leaves
 bl=[((0,.72,0),(.56,.22,.54))]
 for i in range(11):

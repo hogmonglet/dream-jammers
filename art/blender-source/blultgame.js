@@ -1,7 +1,7 @@
 
 // ================= DEFIBRILLATOR OVERCHARGE (the Tank's ultimate). Z: both paddles out of the pouch, rub, CLEAR, shocks himself. While he crackles nothing can hurt him,
 // and any friend standing inside the ring shares it: ULT.friends() returns the other players ({x,y,z,iT}); empty until there is multiplayer =================
-const ULT={chg:0,on:false,t:0,dur:8,R:4.2,zapR:4.2,zapT:0,dmg:24,uses:0,zaps:0,friends:()=>[],B:[],bi:0,arcT:0,fl:0,hp:200,cl:0,spark:0,saved:0};
+const ULT={chg:0,on:false,t:0,dur:8,R:6.6,zapR:6.6,n:4,zapT:0,dmg:24,uses:0,zaps:0,friends:()=>[],B:[],bi:0,arcT:0,fl:0,hp:200,cl:0,spark:0,saved:0};
 const ULTPAD=2.02,ultPosing=()=>TOSS.k==='defib'&&TOSS.a>=0;
 Object.assign(SFXG,{ut_rub:1.3,ut_whine:1.0,ut_shock:1.7,ut_zap:1.2,ut_hum:.7,ut_end:1.2,ut_ready:1.3,ut_ping:1.2});
 SFX.ut_rub=t=>{nz('weapons',t,.09,'bandpass',R_(2200,2900),R_(3400,4600),2,.6);tn('weapons',t,.08,'sawtooth',R_(130,170),R_(240,320),.16)};
@@ -66,7 +66,7 @@ function ultUpdate(dt){if(!BLZ.on||!TKH)return;const pose=ultPosing(),a=TOSS.a;
  ULT.fl=Math.max(0,ULT.fl-dt*2.6);let g=0;
  if(ULT.on){ULT.t+=dt;if(S.dead){ultEnd()}else{const left=ULT.dur-ULT.t,fade=left<1.6?(.45+.55*(Math.sin(ULT.t*34)>0?1:0)):1;M.iT=Math.max(M.iT,.1);g=(.19+.12*Math.sin(ULT.t*7.5))*fade;
    ULT.arcT-=dt;if(ULT.arcT<=0){ULT.arcT=.035+Math.random()*.04;const i=Math.floor(Math.random()*UA.length);ultTip(i,_u1);ultTip(i+1+Math.floor(Math.random()*3),_u2);bolt(_u1,_u2,.18,.017,Math.random()<.5?UY:UC,.45);{const q=Math.random()*6.28;_u2.copy(_u1).add(UB.p.set(Math.cos(q)*.55,.15+Math.random()*.45,Math.sin(q)*.55));bolt(_u1,_u2,.13,.012,UY,.5)}if(Math.random()<.35){const q=Math.random()*6.28,r=.8+Math.random()*1.2;_u2.set(P.x+Math.cos(q)*r,pH(P.x,P.z)+.03,P.z+Math.sin(q)*r);bolt(_u1,_u2,.16,.014,UY,.30)}sfx('ut_hum',0,0,.2)}
-   ULT.zapT-=dt;if(ULT.zapT<=0){ULT.zapT=.32;const L=ZS.filter(o=>!o.dead&&!o.gone&&!(o.sp&&o.sp.k)).map(o=>[Math.hypot(o.x-P.x,o.z-P.z),o]).filter(q=>q[0]<ULT.zapR).sort((p,q)=>p[0]-q[0]).slice(0,4);
+   ULT.zapT-=dt;if(ULT.zapT<=0){ULT.zapT=.32;const L=ZS.filter(o=>!o.dead&&!o.gone&&!(o.sp&&o.sp.k)).map(o=>[Math.hypot(o.x-P.x,o.z-P.z),o]).filter(q=>q[0]<ULT.zapR).sort((p,q)=>p[0]-q[0]).slice(0,ULT.n);
     for(const[d,o]of L){ultTip(Math.floor(Math.random()*9),_u1);_u2.set(o.x,o.fl?(o.cy||2.5):1.15+tH(o.x,o.z)+(o.fy||0),o.z);bolt(_u1,_u2,.26,.024,Math.random()<.5?UY:UC,.34);const dir=new THREE.Vector3((o.x-P.x)/(d||1),0,(o.z-P.z)/(d||1));o.m.group.updateMatrixWorld(true);o.m.damage('torso',ULT.dmg*melR()*GT.dmgMul*OC.dmg(),_u2.clone(),dir,{carve:true,kind:'bullet',weapon:'smg'});ULT.zaps++;if(!o.dead){o.pinT=Math.max(o.pinT||0,.22);if(d<1.7)knock(o,dir,5);o.wind=0;o.m.cancelAttack&&o.m.cancelAttack();o.cool=Math.max(o.cool,.5)}for(let i=0;i<3;i++)flk(_u2.x,_u2.y,_u2.z,(Math.random()-.5)*3,Math.random()*2.4,(Math.random()-.5)*3,i%2?UY:0xffffff,.018,.3,0)}if(L.length)sfx('ut_zap',0,0,.05);
     for(const f of ULT.friends())if(Math.hypot(f.x-P.x,f.z-P.z)<ULT.R){ultTip(Math.floor(Math.random()*9),_u1);bolt(_u1,_u2.set(f.x,(f.y||0)+1.2,f.z),.26,.016,UC,.25)}}
    for(const f of ULT.friends())f.shock=Math.hypot(f.x-P.x,f.z-P.z)<ULT.R;for(const f of ULT.friends())if(f.shock)f.iT=Math.max(f.iT||0,.1);
