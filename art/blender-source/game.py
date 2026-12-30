@@ -389,6 +389,36 @@ r("o.sp&&o.sp.k||o.vk==='rooted'){knock","o.sp&&o.sp.k||o.vk==='rooted'||o.vk===
 r("if(o.fl||o.vk==='rooted')continue;","if(o.fl||o.vk==='rooted'||o.vk==='dragger')continue;")
 r("const lgLeaper=o=>!(o.fl||o.pt||o.vk==='rooted'||","const lgLeaper=o=>!(o.fl||o.pt||o.vk==='rooted'||o.vk==='dragger'||")
 r("m.setFrantic(1);m.setSpeed(1.3);m.update(t,dt,'walk');bhPlace(zo,u);","m.setFrantic(1);m.setSpeed(1.3);if(m.rig)m.rig.lowT=.35;m.update(t,dt,'walk');bhPlace(zo,u);")
+# ---- the sky comes back to life with the map (Colin's fluorescent neuron reference, Dec 30)
+r("uRC:{value:REGDIR.map(()=>new THREE.Vector3())}};","uRC:{value:REGDIR.map(()=>new THREE.Vector3())},uVib:{value:0}};")
+r("uniform float uR[12],uA[12],uFl[12],uK[12];","uniform float uVib;uniform float uR[12],uA[12],uFl[12],uK[12];")
+r("vec2 uvOf(vec3 p){","""float sn(vec3 q){return sin(q.x+1.7*sin(q.y*.83+1.3))*cos(q.y*1.07+1.5*sin(q.z*.91+.4))+sin(q.z*1.03+1.3*sin(q.x*.77+2.));}
+float spk(vec3 p,float K,float th){vec3 q=p*K,i=floor(q),f=fract(q)-.5;vec3 h=fract(sin(vec3(dot(i,vec3(127.1,311.7,74.7)),dot(i,vec3(269.5,183.3,246.1)),dot(i,vec3(113.5,271.9,124.6))))*43758.5453);return step(th,h.x)*smoothstep(.30,.04,length(f-(h-.5)*.45));}
+vec3 vivid(vec3 c,vec3 p,vec3 m,vec2 uv){          /* c: the painting. Returns it lit up like a stained nerve cell */
+ float lum=dot(c,vec3(.30,.59,.11)),L=pow(lum,1.18);
+ float a=.5+.25*sn(p*2.3+vec3(0.,uTime*.012,0.)),b=.5+.25*sn(p*3.7+4.);
+ vec3 cl=mix(vec3(.30,.16,1.),vec3(1.,.13,.72),smoothstep(.30,.72,a));cl=mix(cl,vec3(.05,.72,1.),smoothstep(.55,.95,b)*.75);cl=mix(cl,vec3(1.,.48,.12),smoothstep(.74,1.05,a*b*1.9)*.65);
+ float k=smoothstep(.0,.65,uVib);vec3 o=mix(c,cl*L*1.75+cl*cl*.012,k*.86);
+ float dn=1.,cell=0.,rad=9.;for(int i=0;i<12;i++){float q=(1.-dot(p,uSD[i]))*uK[i];cell=max(cell,exp(-q*1.5));rad=min(rad,sqrt(max(q,0.)));}
+ float tr=smoothstep(.04,.42,m.r),nr=smoothstep(.03,.35,m.g);
+ if(tr>.005){vec3 a0=texture2D(tD0,uv).rgb,a1=texture2D(tD1,uv).rgb,a2=texture2D(tD2,uv).rgb,a3=texture2D(tD3,uv).rgb;a0=min(min(a0,a1),min(a2,a3));dn=min(a0.r,min(a0.g,a0.b))*1020.;
+  float on=max(smoothstep(0.,70.,uVib*600.-dn),smoothstep(.86,1.,uVib));                              /* colour runs out of the cells along the painted branches */
+  float hu=.5+.25*sn(p*26.),sp=max(spk(p,170.,.50),spk(p.zxy+.3,120.,.62)),s2=spk(p.yzx+.7,230.,.66),tw=.75+.25*sin(uTime*1.7+hu*22.);
+  vec3 t=mix(vec3(.13,.24,1.),vec3(.56,.17,1.),smoothstep(.30,.80,hu));t=mix(t,vec3(.95,.20,.70),smoothstep(.80,1.05,.5+.25*sn(p*11.+5.))*.6);t=mix(vec3(1.,.46,.14),t,smoothstep(.0,48.,dn+14.*sn(p*40.)));
+  vec3 sc=mix(vec3(1.,.40,.06),vec3(1.,.14,.62),smoothstep(.35,.65,.5+.25*sn(p*61.+2.)));
+  vec3 v=t*(.16+L*2.6)+sc*sp*(.45+L*1.7)*tw+vec3(1.,.86,.72)*s2*(.30+L*1.2)*tw;
+  o=mix(o,v,tr*on*.94);}
+ float cz=nr*smoothstep(2.1,.9,rad)*smoothstep(0.,.18,uVib);                                            /* cell bodies: red heart, yellow, green, blue rim */
+ if(cz>.004){float r2=rad+.10*sn(p*70.);r2+=.16*sn(p*19.);vec3 q=mix(vec3(1.,.16,.36),vec3(1.,.58,.16),smoothstep(.20,.46,r2));q=mix(q,vec3(.86,.95,.30),smoothstep(.44,.62,r2));q=mix(q,vec3(.24,.95,.70),smoothstep(.62,.84,r2));q=mix(q,vec3(.16,.46,1.),smoothstep(.84,1.12,r2));q=mix(q,vec3(.52,.18,1.),smoothstep(1.10,1.5,r2));
+  o=mix(o,q*(.06+pow(lum,1.45)*3.0)+(vec3(1.,.92,.75)*spk(p,210.,.45)+vec3(1.,.40,.10)*spk(p.zxy,140.,.55)*step(.45,r2))*(.18+L*.9),cz*smoothstep(.05,.22,lum+tr)*.92);o+=q*exp(-rad*2.6)*.10*uVib;}
+ float du=spk(p,58.,.90)*(1.-smoothstep(.10,.30,lum));o+=mix(vec3(.15,1.,.30),vec3(1.,.45,.08),step(.5,fract(a*7.)))*du*.55*k;   /* loose sparks in the dark */
+ return o;}
+vec2 uvOf(vec3 p){""")
+r(" float pu=0.,nf=0.;\n"," if(uFx>.5&&uVib>.003)c=mix(vivid(texture2D(tPaint,uvOf(ps)).rgb,p,m,uv0),c,tA*.45*(1.-.7*uVib));\n float pu=0.,nf=0.;\n")
+r("vec3 pc=mix(vec3(1.,.93,.66),vec3(1.,.45,.75),uBoss);","vec3 pc=mix(vec3(1.,.93,.66),vec3(1.,.45,.75),uBoss);pc=mix(pc,vec3(1.,.62,.30),uVib*.6*(1.-uBoss));")
+r("U.uTime.value=SKY.t;","U.uTime.value=SKY.t;{const g=SKY.force!==undefined?SKY.force:clamp(.55*ZN.eff+.15*(Z2.eff+Z3.eff+Z4.eff),0,1)*SKY.vib;SKY.v=(SKY.v||0)+(g-(SKY.v||0))*Math.min(1,dt*.9);U.uVib.value=SKY.v}")
+r("idle:.3,fx:1,acc:0,wave:null};","idle:.3,fx:1,acc:0,wave:null,vib:1};")
+r("['sky brightness',()=>SKY.bright,","['sky color as the map is restored',()=>SKY.vib,v=>SKY.vib=v,0,1,.05],['sky brightness',()=>SKY.bright,")
 # ---- nothing may assume the ground is at height 0: INKCO stands on a 10 m hill
 import re
 s,n1=re.subn(r'\bzo\.hbY\|\|zo\.cy\|\|(1\.\d|1)(?!\d)',r'hbAt(zo,\1)',s)

@@ -69,3 +69,5 @@ Painter's can hand: `painter_hand.py` writes `p2.json`; `blp2.js` puts the can i
 Taken zombie and crawler: `neuro.py` writes `n.json`; `blneuro.js` has `buildPuppet`, `buildDragger`, `draggerRig` (settings in `DRG`), `makeDragger`. The puppet's braids are the `PU` branches and `stilt` in `blt2.js`. Test `art/tests/neut.js`.
 
 Ground height: INKCO is 10 m up, so world effects must use `tH(x,z)`, never a fixed height. The last block of `game.py` ("nothing may assume the ground is at height 0") rewrites the old fixed heights; `hbAt(zo)` is an enemy's hit centre. Test `art/tests/hillgun.js` fires every gun on the street, the hill and inside.
+
+Sky color: `vivid()` in the sky shader, patched in `game.py` ("the sky comes back to life"). `SKY.v` is how far along it is, `SKY.force` pins it for testing, and the settings panel has a slider. Test `art/tests/skt.js`.
