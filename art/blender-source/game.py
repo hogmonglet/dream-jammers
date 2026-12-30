@@ -18,14 +18,14 @@ import sys;sys.path.insert(0,'/home/claude/bl')
 from zpatch import P
 from fpatch import F
 s=F(P(s))
-r("makeRooted=function(zo){",open('blt.js').read()+open('bllash.js').read()+"BLT.d="+open('t.json').read()+";\nmakeRooted=function(zo){")
-r("{build:buildTendril,onDeath:","{build:BLZ.on?buildTendrilBL:buildTendril,organic:BLZ.on,vine:BLZ.on,blob:BLZ.on?[0x8f6b50,0x7f9150]:null,onDrain:BLZ.on?blGray:null,onDeath:")
+r("makeRooted=function(zo){",open('blt2.js').read()+open('bllash2.js').read()+"BLT.d="+open('t2.json').read()+";\nmakeRooted=function(zo){")
+r("{build:buildTendril,onDeath:","{build:BLZ.on?buildTendrilBL:buildTendril,organic:BLZ.on,vine:BLZ.on,blob:BLZ.on?[0x8a7bb0,0x6d5fd6]:null,onDrain:BLZ.on?blGray:null,onDeath:")
 r("if(!zo.lash){zo.lash=new THREE.Mesh(LASHG,LASHM);scene.add(zo.lash)}","if(!zo.lash){zo.lash=BLZ.on?tendrilLash():new THREE.Mesh(LASHG,LASHM);scene.add(zo.lash)}")
 r("const l=zo.lash;l.visible=true;const sx=zo.x","const l=zo.lash;l.visible=true;if(BLZ.on)l.userData.write(zo,dt);else{const sx=zo.x")
 r("l.scale.set(1,1,Math.max(.01,len));}","l.scale.set(1,1,Math.max(.01,len));}}")
 r("if(zo.gt<=0){zo.gcd=2.6;","if(zo.m.rig)zo.m.rig.grab=zo.gt>0;if(zo.gt<=0){zo.gcd=2.6;")
 r("if(zo.gt>0){zo.gt=0;zo.gcd=2.6;","if(zo.m.rig)zo.m.rig.grab=null;if(zo.gt>0){zo.gt=0;zo.gcd=2.6;")
-r("LASHM=new THREE.MeshLambertMaterial({color:0x74836a})","LASHM=new THREE.MeshLambertMaterial({color:BLZ.on?0x7f9150:0x74836a})")
+r("LASHM=new THREE.MeshLambertMaterial({color:0x74836a})","LASHM=new THREE.MeshLambertMaterial({color:BLZ.on?0x6d5fd6:0x74836a})")
 r("function createFloater(opts){",open('blf.js').read()+'BLF.d='+open('f.json').read()+";\nfunction createFloater(opts){")
 i=s.index('mk(11,(g,mz)=>{');s=s[:i]+"mk(11,(g,mz)=>{if(BLZ.on){g.add(blSling());mz.position.set(0,.17,-.12);return}"+s[i+len('mk(11,(g,mz)=>{'):]
 r(" g.scale.setScalar(.82);g.position.set(1.12,1.0,-.2);g.visible=false;player.add(g);"," const BL_=BLZ.on?blSiph(g,glowTex):{};g.scale.setScalar(.82);g.position.set(1.12,1.0,-.2);g.visible=false;player.add(g);")
@@ -185,7 +185,7 @@ r("_tw.lerp(_tw2,wA)}\n","_tw.lerp(_tw2,wA*(1-puA))}\n if(puA>0){if(pun<0)chWorl
 r("_cv.c.set(-rx*.45-fx*.35,-.6+.2*A,-rz*.45-fz*.35);if(gm&&gm.bow","_cv.c.set(-rx*.45-fx*.35,-.6+.2*A,-rz*.45-fz*.35);{const ep=Math.max(puA,TKH?PO.eo:0);if(ep>0)_cv.c.lerp(_b3.set(-rx*.9-fx*.3,-.25+(TKH?.75*PO.pr:0),-rz*.9-fz*.3),ep)}if(gm&&gm.bow")
 r("flkUpdate(dt)}","slUpdate(dt);if(TKH)tossUpdate(dt);hpUpdate(dt);btUpdate(dt);dmUpdate(dt);ultUpdate(dt);dshUpdate(dt);mwUpdate(dt);swTrail(dt);flkUpdate(dt)}")
 r("function w3Reset(){","function w3Reset(){slReset();hpReset();btReset();dmReset();ultReset();swReset();")
-r("{const r1=wpnReset;wpnReset=function(){r1();kxReset();if(BLZ.on){rkReset();lwReset();w3Reset()}}}",open('blslgame.js').read()+open('blanim.js').read()+open('blhpgame.js').read()+open('blbtgame.js').read()+open('bldmgame.js').read()+open('blultgame.js').read()+open('blclass.js').read()+open('blshow.js').read()+open('blcatgame.js').read()+open('blcatdash.js').read()+open('blcatmeow.js').read()+open('bllowg.js').read()+open('blhaze.js').read()+open('blhome.js').read()+open('blmem.js').read()+open('blcrawl.js').read()+open('blhouse.js').read()+open('blhouses.js').read()+open('blfount.js').read()+"\n{const r1=wpnReset;wpnReset=function(){r1();kxReset();if(BLZ.on){rkReset();lwReset();w3Reset()}}}")
+r("{const r1=wpnReset;wpnReset=function(){r1();kxReset();if(BLZ.on){rkReset();lwReset();w3Reset()}}}",open('blslgame.js').read()+open('blanim.js').read()+open('blhpgame.js').read()+open('blbtgame.js').read()+open('bldmgame.js').read()+open('blultgame.js').read()+open('blclass.js').read()+open('blshow.js').read()+open('blcatgame.js').read()+open('blcatdash.js').read()+open('blcatmeow.js').read()+open('bllowg.js').read()+open('blhaze.js').read()+open('blhome.js').read()+open('blmem.js').read()+open('blcrawl.js').read()+open('blpaint.js').read()+open('blhouse.js').read()+open('blhouses.js').read()+open('blfount.js').read()+"\n{const r1=wpnReset;wpnReset=function(){r1();kxReset();if(BLZ.on){rkReset();lwReset();w3Reset()}}}")
 r("if(k==='f')PERF.show=!PERF.show;","if(k==='o')PERF.show=!PERF.show;if(k==='f'&&!e.repeat)hpTry();")
 r("_tw.lerp(_cv.e,puA)}\n","_tw.lerp(_cv.e,puA)}\n if(TKH&&PO.la>.002&&puA<.01){chWorld(PO.lx,pelWY+PO.ly,PO.lz,_cv.e);_tw.lerp(_cv.e,PO.la)}if(TKH&&PO.pr>.002)_tw.lerp(dmPalm(_cv.e),PO.pr);\n")
 r(" pelY=Math.max(.34,pelY);"," if(TKH){tkAnim(dt,mv,CHA.hold>0||rel>0||ADSS.v>.05||mouseDown||slK>.05||dK>.05||air>.3||crK>.1,pun);pelY-=PO.cr;pelY=Math.max(.34,pelY)+Math.max(0,PO.hop)}else pelY=Math.max(.34,pelY);")
@@ -339,6 +339,17 @@ r("[0x3c404c,0x4a4e5a,0x373a46][i%3],cols[i%3]]);","[0x3c404c,0x4a4e5a,0x373a46]
 r("{minFilter:THREE.LinearFilter,magFilter:THREE.LinearFilter});}","{minFilter:THREE.LinearFilter,magFilter:THREE.LinearFilter,stencilBuffer:BLZ.on});}")
 # color orbs right in front of the lens no longer fill the screen
 r("*(m.st===1&&full?1+.2*Math.sin(t*8+m.ph):1),c=CB_COL[m.k];","*(m.st===1&&full?1+.2*Math.sin(t*8+m.ph):1)*(BLZ.on?clamp((Math.hypot(m.x-cam.position.x,m.y-cam.position.y,m.z-cam.position.z)-.5)/3.6,.06,1):1),c=CB_COL[m.k];")
+# ---- the Painter's weight
+r(" pr.torso.rotation.x+=U.lean;\n"," if(BLZ.on&&m.mode!=='crawl')paintAnim(zo,dt,t,{moving,run});else pr.torso.rotation.x+=U.lean;\n")
+r(" ap(A,'x',-1.3,U.L);"," if(!(BLZ.on&&m.mode!=='crawl')){ap(A,'x',-1.3,U.L);")
+r("ap(B,'z',-.15*sg,U.R);","ap(B,'z',-.15*sg,U.R)}")
+r("if(R.glob&&!zo.dead)blpHang(R,dt)}\n","}\n")
+r(" // ---- foot plants: dust, painted footprints, rhythmic thump"," if(R.glob&&!zo.dead)blpHang(R,dt);\n // ---- foot plants: dust, painted footprints, rhythmic thump")
+r("     const big=run?1.6:1;thump(zo,big);","     const big=run?1.6:1;if(BLZ.on)paFall(zo,i,run);thump(zo,big);")
+r("function painterHit(zo,res){","function painterHit(zo,res){if(BLZ.on)paHit(zo,res);")
+r("const fx=zo.x+Math.sin(zo.rot)*2.6,fz=zo.z+Math.cos(zo.rot)*2.6;","const fL=BLZ.on?2.25:2.6,fx=zo.x+Math.sin(zo.rot)*fL,fz=zo.z+Math.cos(zo.rot)*fL;")
+r(" else if(st==='tele'){face=zo.aim;rate=9;"," else if(st==='tele'){face=zo.aim-(BLZ.on?PNT.arc*.5*smooth01((zo.stT-.45)/.32):0);rate=BLZ.on?15:9;")
+r("const _pv=new THREE.Vector3();","const _pv=new THREE.Vector3();function smooth01(x){x=clamp(x,0,1);return x*x*(3-2*x)}")
 js=open('bltk.js').read()+'BTK.d='+open('tk.json').read()+';'+open('blct.js').read()+'BCT.d='+open('ct.json').read()+';'+open('blfw.js').read()+'BFW.d='+open('fw.json').read()+';'+open('blrb.js').read()+'BRB.d='+open('rb.json').read()+';'+open('blcu.js').read()+'BCU.d='+open('cu.json').read()+';'+open('bltt.js').read()+'BTT.d='+open('tt.json').read()+';'+open('blgu.js').read()+'BGU.d='+open('gu.json').read()+';'+open('bldt.js').read()+'BDT.d='+open('dt.json').read()+';'+open('blrk.js').read()+'BRK.d='+open('rk.json').read()+';'+open('blty.js').read()+'BTY.d='+open('ty.json').read()+';'+open('blov.js').read()+'BOV.d='+open('ov.json').read()+';'+open('blkx.js').read()+'BKX.d='+open('kx.json').read()+';'+open('blnr.js').read()+'BNR.d='+open('nr.json').read()+';'+open('blsw.js').read()+'BSW.d='+open('sw.json').read()+';'+open('blcr.js').read()+'BCR.d='+open('cr.json').read()+';'+open('blhy.js').read()+'BHY.d='+open('hy.json').read()+';'+open('blmb.js').read()+'BMB.d='+open('mb.json').read()+';'+open('blsp.js').read()+'BSP.d='+open('sp.json').read()+';'+open('blz.js').read()+'BLZ.d='+open('z.json').read()+';BLS.d='+open('s.json').read()+';'
 i=s.index('<script>\n// Primitive modular');s=s[:i]+'<script>'+js+'</script>\n'+s[i:]
 open('/home/claude/branch/branch22.html','w').write(s)

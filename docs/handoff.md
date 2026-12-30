@@ -55,3 +55,7 @@ Crawling: `blcrawl.js`. `crPose` solves arms and legs to points planted in the w
 Upgrade fountain: `blfount.js` (`ftBuild`, `ftUpdate`), replaces `psiBuild`. Test `art/tests/ftt.js` runs every weapon through it.
 
 The other six houses and cars: `blhouses.js`. `bhSpec` = lots, solid parts, cars; `bhSix` = the houses; `bhCar`; `bhMixMesh`/`bhPack` fold all plain parts of a house into one draw that slides from drained to colored (7 houses now cost fewer draws than 1 did). New exits in `bhCrawl`: `sill` (climb out and drop, optional `roof` to slide down) and `hatch`. Test `art/tests/bhx.js` runs all 15 exits. The game's render target now has 24-bit depth.
+
+Neuron tendril: `tendril2.py` (mesh, writes `t2.json`), `blt2.js` (rig; `rigTube` takes a twist, `cord`/`pal` make the braid), `bllash2.js` (grab). The older bark version is `tendril.py`/`blt.js`/`bllash.js`. Test `art/tests/tdt.js`.
+
+Painter animation: `blpaint.js`. `paintAnim` sets a target per joint for each state and springs do the rest; `kick(joint, speed)` is a jolt; `stance` is where the feet want to be, and they step there. `paHit` is his flinch, `paFall` a walking footfall. It only moves the body: state timings stay in `updatePainter`. Test `art/tests/pat.js`.
