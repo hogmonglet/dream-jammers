@@ -81,3 +81,5 @@ Tendril feet and sway (Dec 30): `clawMesh`/`claw`/`clawLimp` in `blt2.js` are th
 Tendril roots (Dec 30): `claw` in `blt2.js` now draws three long roots with a side rootlet each; `seedRoots` gives every root its own length and curl, `f.gl` is how far it has crept out. Dragger's folds are carved in `neuro.py` (`g3`, `cw`, `jw`); rerun it to rebuild `n.json`.
 
 Camera on hills (Dec 30): the camera and the gun's aim point now follow the ground under the player (`tH`), so INKCO is no longer seen from shin height. Test: `art/tests/camh.js`; the cat's new abilities: `art/tests/cattest.js`.
+
+Catpple Tree physics (Dec 30): `appleRoll` in `blcattree.js` (bounce, slope, trunk, walls, other apples, player). `trField`/`trOut` keep things out of the trunk, `trLeaves`/`trUnder` give the hang height. Tests: `apl.js` (clipping and roll distance), `stk.js` (zombies walk round it), `pk.js` (cost per apple).
