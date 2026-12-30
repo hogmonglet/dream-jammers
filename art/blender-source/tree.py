@@ -28,7 +28,7 @@ for n,(a,l,tw_) in enumerate(((1.05,.27,.16),(2.10,.27,-.16),(-.12,.25,-.2),(3.2
 head=U([ell(up_([(0,.440,.050)])[0],(.200,.172,.146)),ell((-.098,.378+UPY,.128),(.074,.062,.070)),ell((.098,.378+UPY,.128),(.074,.062,.070))],.06)
 muz=U([ell((0,.366+UPY,.196),(.088,.044,.050)),ell((-.048,.360+UPY,.214),(.050,.038,.040)),ell((.048,.360+UPY,.214),(.050,.038,.040))],.030)
 # brows are ridges of wood that run on up the trunk and become branches
-brow=U([q for s in(-1,1) for q in rope(up_([(s*.026,.470,.224),(s*.082,.514,.204),(s*.140,.552,.146),(s*.150,.625,.085),(s*.120,.720,.040)]),[.017,.030,.027,.020,.008],6)],.012)
+brow=U([q for s in(-1,1) for q in rope(up_([(s*.034,.503+(s>0)*.010,.216),(s*.084,.521+(s>0)*.022,.202),(s*.138,.535+(s>0)*.016,.148),(s*.158,.612,.085),(s*.124,.720,.040)]),[.013,.026,.026,.020,.008],6)],.012)
 bags=U([q for s in(-1,1) for q in rope(up_([(s*.045,.432,.212),(s*.088,.418,.204),(s*.136,.440,.168)]),[.006,.0105,.005],5)],.006)
 body=U([*T,*br],.045);lg=U(legs,.030);tb=U([U(toes,.006),U(thorn,.003)],.005)
 ang_=lambda p:np.arctan2(p[:,2],p[:,0])
@@ -43,9 +43,9 @@ def rootg(p):                                                             # the 
 mixr=lambda p:np.clip((np.hypot(p[:,0],p[:,2])-.135)/.05,0,1)*np.clip((.26-p[:,1])/.08,0,1)
 def bark(p):m=mixr(p);b=tw(p);return np.where(m>0,b*(1-m)+rootg(p)*m,b)
 hd=U([U([head,muz],.026),brow,bags],.012)
-eye=[lambda p,s=s:ell((0,0,0),(.052,.0285,.040))(np.stack([(p[:,0]-s*.083)*np.cos(.32)+s*(p[:,1]-.462-UPY)*np.sin(.32),(p[:,1]-.462-UPY)*np.cos(.32)-s*(p[:,0]-s*.083)*np.sin(.32),p[:,2]-.196],1)) for s in(-1,1)]
+eye=[lambda p,s=s:ell((0,0,0),(.050,.0300,.040))(np.stack([(p[:,0]-s*.083)*np.cos(.13)+s*(p[:,1]-.462-UPY)*np.sin(.13),(p[:,1]-.462-UPY)*np.cos(.13)-s*(p[:,0]-s*.083)*np.sin(.13),p[:,2]-.196],1)) for s in(-1,1)]
 eyes=lambda p:np.minimum(eye[0](p),eye[1](p))
-grin=up_([(-.158,.352,.160),(-.118,.318,.205),(-.060,.308,.236),(0,.322,.246),(.060,.308,.236),(.118,.318,.205),(.158,.352,.160)])
+grin=up_([(-.160,.362,.158),(-.122,.322,.203),(-.060,.306,.236),(0,.322,.246),(.060,.306,.236),(.124,.328,.202),(.164,.384,.152)])
 gr=rp(grin,[.006,.015,.018,.012,.018,.015,.006],.004,5)
 facew=lambda p:np.clip(.5+(head(p)-.004)/.02,0,1)                        # 0 on the face, 1 on plain bark
 wood=U([U([body,lg],.050),tb],.014)
@@ -53,7 +53,7 @@ base=lambda p:wood(p)+.0125*(1+np.clip(bark(p)*1.5,-1,1))*.5*facew(p)
 # creases cut in, not drawn on: forehead, the bridge of the nose, the split under it, and lines that run off the corners of the mouth
 cz=lambda pts,r,k=5:rope([onto(U([base,hd],.035),[(x,y+UPY,.4)],1)[0] for x,y in pts],r,k)
 cr_=[]
-for q,r in(([(-.052,.548),(-.018,.538),(.020,.540),(.056,.552)],[.003,.0075,.0075,.003]),([(-.040,.582),(0,.572),(.044,.584)],[.003,.0070,.003]),([(-.013,.470),(-.009,.500),(-.016,.526)],[.003,.006,.003]),([(.013,.470),(.010,.498),(.018,.522)],[.003,.006,.003]),([(0,.386),(0,.340)],[.0055,.0055])):cr_+=cz(q,r)
+for q,r in(([(-.052,.548),(-.018,.538),(.020,.540),(.056,.552)],[.003,.0075,.0075,.003]),([(-.040,.582),(0,.572),(.044,.584)],[.003,.0070,.003]),([(0,.386),(0,.340)],[.0055,.0055])):cr_+=cz(q,r)
 for s in(-1,1):
     for q in([(s*.150,.395),(s*.172,.365),(s*.176,.325)],[(s*.128,.300),(s*.110,.276),(s*.078,.262)],[(s*.165,.480),(s*.182,.455),(s*.186,.425)]):cr_+=cz(q,[.003,.0068,.003])
 crs=U(cr_,.002)
@@ -67,6 +67,14 @@ P['trunk']=[solid(F3,A(-.56,-.03,-.56),A(.56,1.0,.56),.0108,13500,WD,paint=[
   (lambda p:np.minimum(np.minimum(brow(p)-.0035,bags(p)-.003),np.where(p[:,1]<.40+UPY,muz(p)-.0025,.05)),WH),
   (lambda p:U(thorn,.003)(p)-.0025,LV+2),(lambda p:crs(p)-.0035,WD+1),
   (lambda p:np.minimum(np.minimum(eyes(p)-.007,gr(p)-.006),kd(p)-.022),HO)],ang=20,aow=.35,mx=.019,bias=.40)]
+# heavy upper lids, sculpted on their own at a finer grain: solid wood over the top third of each eye, one held a touch higher. The eye blinks behind them
+for s in(-1,1):
+    ec=A(s*.083,.462+UPY,.196)
+    def ld(p,s=s,ec=ec):
+        q=p-ec;edge=.0075+(s>0)*.0040-s*q[:,0]*.14-.9*q[:,0]**2/.06*.25
+        b=ell((0,.002,-.004),(.0625,.0430,.0530))(q);rim=np.abs(q[:,1]-edge-.004)-.0045                       # a rolled edge along the bottom
+        return np.minimum(np.maximum(b,edge+.004-q[:,1]),np.maximum(np.maximum(b-.0045,rim),-q[:,2]))
+    P['trunk']+=[solid(ld,ec-A(.080,.02,.075),ec+A(.080,.065,.075),.0046,620,WD,paint=[(lambda p,s=s,ec=ec:np.maximum(ld(p)-.004,np.abs((p-ec)[:,1]-(.0075+(s>0)*.0040-s*(p-ec)[:,0]*.14-.9*(p-ec)[:,0]**2/.06*.25)-.004)-.0055),WH)],ang=15,aow=.15,mx=.010,bias=.40)]
 nz_=up_([(0,.404,.244)])[0]
 P['trunk']+=[solid(U([ell(nz_,(.029,.016,.018)),ell((0,nz_[1]-.013,nz_[2]),(.015,.014,.016))],.010),A(-.05,nz_[1]-.05,.20),A(.05,nz_[1]+.04,.29),.0045,170,NS,ang=18,aow=0,bias=.5)]
 cone=lambda a,b,r:U(rope([a,tuple((A(*a)+A(*b))/2+A(0,0,.006)),b],[r,r*.72,.003],3),.003)
