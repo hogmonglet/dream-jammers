@@ -37,12 +37,17 @@ lipU=U([cr([(s*.165,float(mz(-.19))+.012,-.19),(s*.195,float(mz(.0))+.012,.0),(s
 core=U([lambda p:np.maximum(up(p),(mz(p[:,2])-p[:,1])),lipU],.018)
 col1=lambda p:np.abs(p[:,2]+.375)-.011;col2=lambda p:np.abs(p[:,2]+.500)-.010
 core=sub(core,ell((0,.045,.345),(.104,.104,.104)),.018)
-coreG=lambda p:core(p)+.012*(1-g2(p,.3))*np.clip((.16-p[:,2])/.10,0,1)*np.clip((p[:,1]-mz(p[:,2])-.05)/.05,0,1)*np.clip((p[:,2]+.36)/.08,0,1)+.010*np.maximum(np.exp(-((p[:,2]+.375)/.012)**2),np.exp(-((p[:,2]+.500)/.011)**2))
-foldw=lambda p:(p[:,2]<.13)&(p[:,1]>mz(p[:,2])+.055)&(p[:,2]>-.345)
+# real coiled folds, deep enough to break up the outline: a smooth oval with long bands of shade reads as an almond (Colin, Dec 30)
+g3=lab(112,1.5,.128,21)
+cw=lambda p:np.clip((.27-p[:,2])/.09,0,1)*np.clip((p[:,1]-mz(p[:,2])-.050)/.045,0,1)*np.clip((p[:,2]+.36)/.07,0,1)*np.clip((np.linalg.norm(p-A(0,.045,.345),axis=1)-.125)/.04,0,1)
+coreG=lambda p:core(p)-cw(p)*(.030*np.clip(g3(p)+.30,-1,.75)-.004)+.010*np.maximum(np.exp(-((p[:,2]+.375)/.012)**2),np.exp(-((p[:,2]+.500)/.011)**2))
+foldw=lambda p:cw(p)>.45
 under=lambda p:np.where(p[:,2]>-.24,(p[:,1]-mz(p[:,2])-.004),.05)
-P['k_core']=[solid(coreG,A(-.27,-.20,-.70),A(.27,.24,.54),.0100,2400,BARK,paint=[(lambda p:np.where(foldw(p),np.maximum((.80-g2(p,.3))*.05,(.25-(grad(core,p,.012)@L))*.05),.05),BHI),(lambda p:np.where(foldw(p),(g2(p,.3)+.76)*.05,.05),BARK+1),(lambda p:np.minimum(col1(p),col2(p)),BARK+1),(under,MOUTH),(lambda p:np.where(lipU(p)<.010,-.02,.05),BHI),(lambda p:np.linalg.norm(p-A(0,.045,.345),axis=1)-.116,HOL)],ang=22,aow=.25,mx=.026)]
+P['k_core']=[solid(coreG,A(-.29,-.20,-.70),A(.29,.27,.54),.0095,4200,BARK,paint=[(lambda p:np.where(foldw(p),(.52-g3(p))*.05,.05),BHI),(lambda p:np.where(foldw(p),(g3(p)+.42)*.05,.05),BARK+1),(lambda p:np.minimum(col1(p),col2(p)),BARK+1),(under,MOUTH),(lambda p:np.where(lipU(p)<.010,-.02,.05),BHI),(lambda p:np.linalg.norm(p-A(0,.045,.345),axis=1)-.116,HOL)],ang=26,aow=.15,mx=.022,bias=.45)]
 jaw=U([lambda p:np.maximum(ell((0,-.140,.16),(.200,.165,.42))(p),p[:,1]-mz(p[:,2])+.016),*rope([(0,-.215,.28),(0,-.225,.45),(0,-.200,.600),(0,-.140,.655)],[.100,.088,.066,.040],5),*rope([(0,-.17,.0),(0,-.12,-.13),(0,-.07,-.20)],[.09,.085,.05],4)],.035)
-P['k_jaw']=[solid(jaw,A(-.26,-.36,-.30),A(.26,.0,.74),.0098,900,BARK,paint=[(lambda p:np.where(p[:,1]>mz(p[:,2])-.045,(np.abs(p[:,0])-np.interp(p[:,2],[-.2,0,.3,.5],[.12,.135,.10,.03])),.05),MOUTH),(lambda p:(p[:,1]+.235+.10*np.abs(p[:,0]))*1.0,BARK+1)],ang=24,aow=.25,mx=.030)]
+jw=lambda p:np.clip((-.165-p[:,1])/.03,0,1)*np.clip((.40-p[:,2])/.10,0,1)*np.clip((p[:,2]+.22)/.06,0,1)
+jawG=lambda p:jaw(p)-jw(p)*(.010*np.clip(g3(p,.5)+.30,-1,.75)-.002)
+P['k_jaw']=[solid(jawG,A(-.27,-.38,-.30),A(.27,.0,.74),.0098,1700,BARK,paint=[(lambda p:np.where(p[:,1]>mz(p[:,2])-.045,(np.abs(p[:,0])-np.interp(p[:,2],[-.2,0,.3,.5],[.12,.135,.10,.03])),.05),MOUTH),(lambda p:np.where(jw(p)>.45,(.56-g3(p,.5))*.05,.05),BHI),(lambda p:np.where(jw(p)>.45,(g3(p,.5)+.42)*.05,.05),BARK+1)],ang=26,aow=.15,mx=.028,bias=.45)]
 P['k_jaw']+=[solid(U(rope([(0,-.150,.650),(0,-.075,.680),(0,.010,.635)],[.052,.036,.004],6),.01),A(-.07,-.22,.55),A(.07,.04,.76),.007,150,TOOTH,ang=22,aow=0)]
 for s in(-1,1):
     # the side fang laps over the OUTSIDE of the lip (Colin's sketch); the lip is .223 wide here, so the fang stays past .230

@@ -371,3 +371,5 @@ Models are now sculpted in Blender from Colin's sketches and descriptions. Enemy
 - **Tendril, third pass (Dec 30):** Colin: "something is still off... may be something about how the tentacles connect to the ground. His pace seems okay. Maybe he needs some sway? Like something to show that the body is limp but his symbiote is still quite active even though deliberate."
 - **Dragger (Dec 30):** Colin: remove the yellow dots on the sides of his head, "I like the one big eyeball". Fang size is decent.
 - **Built for the two notes above (Dec 30, Claude's choices, not reviewed):** each Tendril braid unwinds into three gripping toes with glowing nerve-ending tips and a contact shadow; the body hangs limp and sways late, joint by joint, while the braids slowly writhe. The Dragger's weak point moved from the removed dots to the one big eyeball.
+- **Tendril (Dec 30):** Colin on the limp sway: "Perfect", locked. Toes go longer, with "the root look".
+- **Dragger head (Dec 30):** Colin: the texturing "looks a little stretched... makes him look like an almond or something lol".

@@ -77,3 +77,5 @@ Tendril and Dragger motion (Dec 30): in `blt2.js`, `stilt` draws where a braid w
 Tendril walk, second pass (Dec 30): replaces the springy version above. `gait` times the six braids in pairs, `stilt` draws reach / hang / stab, `follow` chases without overshoot. Shot-off arms and legs on every zombie use `limbRag` in `bllimb.js`. Dragger's arm is held out by `DRG.side` and `clear`. Tests: `art/tests/arm.js` (arm through body), `lvl.js` (how level he rides), `limbs.js` (limbs through the road).
 
 Tendril feet and sway (Dec 30): `clawMesh`/`claw`/`clawLimp` in `blt2.js` are the toes; `SW`, `s1`, `s2` in the puppet pose are the limp sway (one sway per walk cycle). Tests: `toe.js` (toes never stretch, even when the enemy is moved), `eye.js` (Dragger weak point).
+
+Tendril roots (Dec 30): `claw` in `blt2.js` now draws three long roots with a side rootlet each; `seedRoots` gives every root its own length and curl, `f.gl` is how far it has crept out. Dragger's folds are carved in `neuro.py` (`g3`, `cw`, `jw`); rerun it to rebuild `n.json`.
