@@ -36,7 +36,7 @@ Colin works from his phone and does not playtest, so everything is checked headl
 ## Open threads
 - Root Bow: "looking better", may want more touch-up. "Root Canal" is a placeholder upgrade name.
 - Tank: second pass after Colin's notes on the zipper, bullet holes and proportions. His back is invented; the sheet only shows the front.
-- Other classes to model from `class-character-sheet.png`: Psychic, Engineer, Warrior.
+- Other class to model from `class-character-sheet.png`: Engineer. The Psychic still needs abilities.
 - HUD bottom right, then moving the new HUD into the game.
 - Tank kit: Bubble Slap upgrade.
 
@@ -85,3 +85,5 @@ Camera on hills (Dec 30): the camera and the gun's aim point now follow the grou
 Catpple Tree eyes (Dec 30): `trEyes` builds the two slit pupils, `trGaze` picks one apple and follows it (`GZ`). Test: `gz.js`. Faces are presets in `FACES` in `tree.py` (`FACE=watch` is live).
 
 Catpple Tree physics (Dec 30): `appleRoll` in `blcattree.js` (bounce, slope, trunk, walls, other apples, player). `trField`/`trOut` keep things out of the trunk, `trLeaves`/`trUnder` give the hang height. Tests: `apl.js` (clipping and roll distance), `stk.js` (zombies walk round it), `pk.js` (cost per apple).
+
+The Psychic (Dec 30): `psy.py` sculpts `ps.json` (`pview.cjs` renders it alone). `blpsy1.js` is the body: one SkinnedMesh weighted in code onto the shared rig, plus skirt lobes (`H.toe`), head-piece springs and the spoon's spine. `blpsy2.js` is play: `psHold`/`psGrip`/`psLeft` levitate the weapon (`PSW`), `PSP` is the spoon, `psyAnim` the poses and idles. `setClass('psy')`, key I cycles. Test `art/tests/pst.js`. If the page won't start, `boot.cjs <file>` prints the real error. Next: Synapse, Change of Mind, Brain Freeze, Hive Mind.
