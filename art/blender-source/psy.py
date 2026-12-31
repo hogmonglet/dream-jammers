@@ -9,20 +9,18 @@ ORG=dict(body=(0,1.0,0),eyes=(0,1.530,-.17),pod=(0,1.70,-.02),teye=(0,1.70,-.02)
 src=open('/home/claude/bl/tank.py').read();exec(src[src.index('OF=None'):src.index('# ---- jacket')])
 lbl=lambda m,k=0:(lambda l:np.full_like(l,m*3+k))
 # ---- the body: a bowling pin that melted. Radii read off the sheet: height, half width, depth, sideways drift
-PR=np.array([(.00,.40,.36,.0),(.06,.300,.270,.0),(.14,.205,.190,.0),(.26,.142,.135,.0),(.38,.130,.124,-.002),(.50,.170,.155,-.004),(.64,.222,.195,-.004),(.74,.232,.202,.0),(.86,.212,.184,.004),(.98,.160,.146,.006),(1.10,.112,.110,.004),(1.20,.098,.100,.0),(1.30,.112,.114,.0),(1.40,.148,.146,.0),(1.50,.180,.174,.0),(1.60,.186,.180,.0),(1.68,.158,.154,.0),(1.74,.095,.095,.0),(1.765,.02,.02,.0)])
+PR=np.array([(.085,.03,.03,.0),(.10,.115,.108,.0),(.14,.168,.156,.0),(.20,.182,.168,.0),(.27,.160,.150,.0),(.38,.134,.128,-.002),(.50,.170,.155,-.004),(.64,.222,.195,-.004),(.74,.232,.202,.0),(.86,.212,.184,.004),(.98,.160,.146,.006),(1.10,.112,.110,.004),(1.20,.098,.100,.0),(1.30,.112,.114,.0),(1.40,.148,.146,.0),(1.50,.180,.174,.0),(1.60,.186,.180,.0),(1.68,.158,.154,.0),(1.74,.095,.095,.0),(1.765,.02,.02,.0)])
 from scipy.interpolate import PchipInterpolator
 _w,_d,_x=[PchipInterpolator(PR[:,0],PR[:,k],extrapolate=False) for k in(1,2,3)]
-TOE=[(-1.57+.12,.46),(-.75,.47),(.02,.545),(.85,.45),(1.62,.50),(2.40,.45),(3.13,.565),(-2.38,.47)]                 # which way each lobe of the skirt creeps, and how far
+FEET=[(-50,.335),(-130,.335),(50,.345),(130,.345)]                                  # four stubby nubs, a leg at each corner
 def pin(p):
-    y=np.clip(p[:,1],0,1.765);w,d,x0=_w(y),_d(y),_x(y);x,z=p[:,0]-x0,p[:,2];r=np.sqrt((x/w)**2+(z/d)**2+1e-9);q=(r-1)*np.minimum(w,d)
-    sl=np.where(y<.26,.62,.90);return np.maximum(q*sl,np.maximum(p[:,1]-1.765,-p[:,1]))
-def lobes():
-    o=[]
-    for a,l in TOE:
-        c,s=np.cos(a),np.sin(a);o.append(tube([(c*.13,.17,s*.12),(c*.24,.060,s*.22),(c*(l-.10),.022,s*(l-.10)*.93),(c*l,.012,s*l*.93)],[.075,.062,.036,.008],20,.004))
-    return o
-lob=lobes()
-hem=lambda p:np.maximum(sm(.055,pin,*lob)(p)+.006*np.sin(np.arctan2(p[:,2],p[:,0])*11+1)*np.clip((.20-p[:,1])/.15,0,1),-p[:,1])
+    y=np.clip(p[:,1],.085,1.765);w,d,x0=_w(y),_d(y),_x(y);x,z=p[:,0]-x0,p[:,2];r=np.sqrt((x/w)**2+(z/d)**2+1e-9);q=(r-1)*np.minimum(w,d)
+    sl=np.where(y<.14,.45,np.where(y<.26,.8,.90));return np.maximum(q*sl,np.maximum(p[:,1]-1.765,.085-p[:,1]))
+def nub(a,l):                                        # a stub like his mittens: thin where it leaves him, fat and round at the end
+    c,s_=np.cos(np.radians(a)),np.sin(np.radians(a));f=tube([(c*.09,.235,s_*.085),(c*.19,.190,s_*.18),(c*(l-.085),.110,s_*(l-.085)),(c*(l-.045),.078,s_*(l-.045))],[.088,.076,.070,.080],18,.004);b=E_((c*(l-.045),.068,s_*(l-.045)),(.090,.070,.090))
+    return lambda p:np.maximum(smin(f(p),b(p),.02),.004-p[:,1])
+lob=[nub(*f) for f in FEET]
+hem=lambda p:sm(.030,pin,lambda p:np.min([f(p) for f in lob],0))(p)
 A1,A2,AH=.30,.26,.20
 def arm(s):
     d=A(s*AD[0],AD[1],0);o=A(s*AX,SY,0);n=A(s*.60,.80,0);at=lambda t,u=0,z=0:tuple(o+d*t+n*u+A(0,0,z))
@@ -31,22 +29,16 @@ def arm(s):
 ar=[f for s in(1,-1) for f in arm(s)]
 cup=[E_((s*.190,1.505,.0),(.046,.078,.078)) for s in(1,-1)]
 base=sm(.035,hem,*ar)
-# braids: they climb out of the hem, wind round him and fork, the way the sheet draws them
-fr=lambda pts,z=-.3:[im(x,y,z) for x,y in pts]
-B_=[(fr([(345,1010),(318,975),(272,925),(262,880),(250,835),(200,800),(165,750),(142,700),(140,660)]),[.020,.024,.027,.028,.027,.026,.025,.022,.012]),
- (fr([(272,890),(305,880),(322,850),(325,822)]),[.018,.018,.016,.006]),
- (fr([(250,805),(282,765),(298,715),(305,660),(290,600),(270,560),(262,515),(232,478),(214,450)]),[.012,.019,.021,.022,.021,.021,.020,.018,.007]),
- (fr([(304,665),(330,642),(350,622),(354,600)]),[.016,.017,.015,.006]),
- (fr([(298,715),(262,672),(236,645),(244,610),(230,575)]),[.012,.013,.013,.011,.004]),
- (fr([(262,515),(256,470),(262,435)]),[.011,.009,.003]),
- (fr([(248,500),(247,460),(249,415)]),[.010,.008,.003])]
-bk=lambda P,z=.3:[(x,y,z) for x,y in P]           # the sheet has no back view: the same braids carried round
-B_+=[(bk([(-.10,.03),(-.05,.16),(.03,.28),(.02,.42),(-.08,.55),(-.12,.70),(-.03,.84),(.04,.96),(.02,1.10),(-.03,1.22),(-.02,1.36)]),[.020,.025,.028,.028,.027,.026,.025,.023,.021,.017,.005]),
- (bk([(.12,.05),(.09,.18),(.10,.32),(.16,.48),(.19,.62),(.13,.76),(.02,.87)]),[.016,.021,.023,.023,.022,.019,.010]),
- (bk([(-.10,.62),(-.17,.72),(-.20,.84),(-.17,.95)]),[.016,.017,.014,.004]),(bk([(.04,.96),(.10,1.02),(.10,1.10)]),[.015,.013,.004])]
+# braids: they wind round him like a wrap, two of them chasing each other up from the hem, with forks that curl the same way (Colin, Dec 30)
+def wind(a0,y0,turns,y1,R,wob=.0,ph=0,n=None):
+    n=n or max(5,int(abs(turns)*14));t=np.linspace(0,1,n);a=np.radians(a0)+turns*2*np.pi*t;y=y0+(y1-y0)*t+wob*np.sin(t*turns*2*np.pi*1.5+ph)
+    q=[(np.cos(k)*float(_w(v))*1.05+float(_x(v)),v,np.sin(k)*float(_d(v))*1.05) for k,v in zip(a,y)];return q,list(np.interp(t,np.linspace(0,1,len(R)),R))
+B_=[wind(-150,.17,1.75,1.235,[.010,.023,.027,.028,.027,.025,.022,.018,.005],.018),
+ wind(35,.20,1.55,1.13,[.008,.020,.024,.026,.025,.023,.020,.016,.004],.016,1.4),
+ *[wind(a0+tn*360*t,y0+(y1-y0)*t,dt,y0+(y1-y0)*t+dy,[.018*k,.018*k,.016*k,.012*k,.003]) for a0,y0,tn,y1,t,dt,dy,k in((-150,.17,1.75,1.235,.30,.30,.015,1),(-150,.17,1.75,1.235,.62,.26,.300,1),(35,.20,1.55,1.13,.42,.24,.265,1),(35,.20,1.55,1.13,.70,.30,.030,.95),(-150,.17,1.75,1.235,.80,.22,-.02,.85))]]
 br=[]
 for q,r in B_:
-    C=crv([tuple(v) for v in onto(hem,q)],40);C=onto(hem,C);R=np.interp(np.linspace(0,1,len(C)),np.linspace(0,1,len(r)),r);N=grad(hem,C,.004);br.append(U(chain([tuple(c) for c in C+N*R[:,None]*.10],list(R)),.004))
+    C=crv([tuple(v) for v in onto(hem,q)],max(40,len(q)*4));C=onto(hem,C);R=np.interp(np.linspace(0,1,len(C)),np.linspace(0,1,len(r)),r);N=grad(hem,C,.004);br.append(U(chain([tuple(c) for c in C+N*R[:,None]*.10],list(R)),.004))
 braid=lambda p:np.min([f(p) for f in br],0)
 # green windows into him, each with a lip
 SP=[((212,610),.026,.036,.3),((206,682),.030,.066,.45),((252,730),.016,.024,.5),((356,722),.026,.062,-.3),((313,796),.019,.036,-.4),((201,850),.024,.036,.35)]

@@ -12,8 +12,14 @@ function psGrip(){const g=CH.grip,h=CH.ARM[1].hd;h.updateMatrixWorld(true);g.pos
 // the left nub: from where a hand would be on the gun, keep the motion and drop the reach
 function psLeft(dt,pelWY,ph,mv,runK,rel){const W=PSW,R=CH.R,a=Math.max(W.act,rel>0?1:0);R.worldToLocal(_ps1.copy(_tw));_ps1.sub(W.l);const k=rel>0?.85:.45,t=S.time,sw=.10*Math.cos(ph)*runK*mv;
  _ps2.set(-.36-.04*runK*mv,pelWY-.10+.10*runK*mv+.015*Math.sin(t*1.6),-.10+.16*runK*mv+sw);_ps3.set(-.24+clamp(_ps1.x*k,-.18,.24),pelWY+.24+clamp(_ps1.y*k,-.25,.25),-.40+clamp(_ps1.z*k,-.10,.20));_ps2.lerp(_ps3,a);if(PO.la>.002)_ps2.lerp(_ps3.set(PO.lx,pelWY+PO.ly,PO.lz),PO.la);_tw.copy(R.localToWorld(_ps2))}
-// soft wrists: the mitten carries on from the arm and tips up toward what it is working
-function psWrist(h,s){const a=s>0?Math.max(.45,PSW.act):Math.max(PO.la,PSW.act*.8);_pse.set(-.15-.55*a-(s>0?.5*-CHA.rk:0),s*.25,s*.20+.08*Math.sin(S.time*2.3+s));h.quaternion.setFromEuler(_pse)}
+// soft wrists: the mitten carries on from the arm toward what it is working, thumb on the inside and up, and the twist is spread along the whole arm
+const _pf=new THREE.Vector3(),_pt=new THREE.Vector3(),_pu=new THREE.Vector3(),_ptw=[0,0];
+function psWrist(h,s){const R=CH.R,lo=h.parent,up=lo.parent,i=s>0?1:0,a=s>0?Math.max(.45,PSW.act):Math.max(PO.la,PSW.act*.9);h.quaternion.identity();up.updateMatrixWorld(true);
+ R.worldToLocal(_ps1.setFromMatrixPosition(h.matrixWorld));R.worldToLocal(_ps2.setFromMatrixPosition(lo.matrixWorld));_pf.subVectors(_ps1,_ps2).normalize();
+ if(s>0){_ps3.copy(PSW.l).sub(_ps1);_ps3.y+=.10-.5*CHA.rk;_ps3.normalize();_pf.lerp(_ps3,.38+.12*a).normalize()}else _pf.lerp(_ps3.set(-.10,.62,-.70).normalize(),.45*a).normalize();
+ _pf.x+=.10*Math.sin(S.time*2.3+s)*(1-a*.5);_pf.normalize();
+ _pt.set(-s,.35+.45*Math.max(0,_pf.y+.35),-.30);_pt.addScaledVector(_pf,-_pt.dot(_pf));if(_pt.lengthSq()<.02)_pt.set(0,1,0).addScaledVector(_pf,-_pf.y);_pt.normalize().multiplyScalar(-s);_pu.copy(_pf).negate();_ps3.crossVectors(_pt,_pu);_psm.makeBasis(_pt,_pu,_ps3);_psq.setFromRotationMatrix(_psm);R.getWorldQuaternion(_psq2);_psq.premultiply(_psq2);lo.getWorldQuaternion(_psq2).invert();h.quaternion.copy(_psq2.multiply(_psq));
+ let t=2*Math.atan2(h.quaternion.y,h.quaternion.w);while(t-_ptw[i]>Math.PI)t-=6.28318;while(t-_ptw[i]<-Math.PI)t+=6.28318;if(Math.abs(t)>4)t-=Math.sign(t)*6.28318;_ptw[i]=t;const A=t*.36,B=t*.78,ro=(q,v)=>q.set(0,Math.sin(v/2),0,Math.cos(v/2));up.quaternion.multiply(ro(_psq,A));lo.quaternion.premultiply(ro(_psq,-A)).multiply(ro(_psq,B));h.quaternion.premultiply(ro(_psq,-B));up.updateMatrixWorld(true)}
 function psBeads(dt){const H=PSH,W=PSW;if(!H)return;const gm=CHM[S.w],on=gm&&!S.dead?1:0;H.bk=(H.bk||0)+(on-(H.bk||0))*Math.min(1,dt*8);W.kick=Math.max(0,W.kick-dt*3);if(S.flashFire>.9)W.kick=1;H.ba=(H.ba||0)+dt*(1.5+3.2*W.act+7*W.kick);const r=.30-.05*W.act+.08*W.kick;
  _psq.setFromEuler(_pse.set(-.5+.3*Math.sin(S.time*.7),0,.35));H.bd.forEach((o,i)=>{const a=H.ba+i*2.0944;_ps1.set(Math.cos(a)*r,.03*Math.sin(a*2+i),Math.sin(a)*r).applyQuaternion(_psq);o.position.set(W.l.x+_ps1.x,W.l.y+.06+_ps1.y,W.l.z-.10+_ps1.z);o.scale.setScalar((.78-.14*i)*H.bk);o.visible=H.bk>.02})}
 // ================= THE BENT SPOON. V: it whips across in front of him, bends back as it goes and snaps over. Press V again right at the snap and the next one hits much harder =================
@@ -57,12 +63,15 @@ SFX.ps_hum=t=>{tn('weapons',t,1.2,'sine',220,330,.5);tn('weapons',t,1.2,'sine',2
 const PI_={id:-1,it:0,wait:2.6,still:0,last:-1,ev:-1,n:0};
 const _psyo={};
 function psyAnim(dt,mv,busy){const o=_psyo,t=S.time,ph=CHA.ph,rk=CHA.runK;for(const k of['cr','x','y','z','hx','hy','hz','sh','br','lu','la','rx','eo'])o[k]=0;o.lx=PO.lx;o.ly=PO.ly;o.lz=PO.lz;PSP.home=0;
- const sw=PSP.a>=0||PSP.out>0,act=busy||sw||mv>.12||S.hurtT>0||S.dead;PI_.still=act?0:PI_.still+dt;
- // he pours himself along: a slow wave up the body instead of steps
- o.z+=.085*Math.sin(ph)*mv*rk;o.y+=.10*Math.sin(ph+.8)*mv*rk;o.hz+=-.09*Math.sin(ph-.5)*mv*rk;o.x+=.05*Math.sin(ph*2)*mv*rk;o.z+=.035*Math.sin(t*1.05)*(1-mv);o.hz-=.045*Math.sin(t*1.05-.7)*(1-mv);o.x+=.02*Math.sin(t*.8)*(1-mv);
+ const sw=PSP.a>=0||PSP.out>0||SYN.a>=0,act=busy||sw||mv>.12||S.hurtT>0||S.dead;PI_.still=act?0:PI_.still+dt;
+ // he trots with attitude: hips swing out over the feet that are down, chest and chin go the other way
+ {const H=PSH,sp=Math.hypot(M.vx,M.vz),gr=P.y<=P.gy+.001,tu=Math.min(1,Math.abs(CHA.yr||0)*.22)*(1-mv);H.gm=gr&&!M.sliding?Math.max(mv,tu*.55):0;H.g=(H.g||0)+dt*(sp*6.28318/PSGAIT.L+tu*11);const g=H.g,q=Math.sin(g),w=Math.sin(g*.5),slow=1-.45*Math.min(1,rk),m=H.gm,c=6.28318*PSGAIT.s;
+  H.sx=(.040*slow*q+.030*w)*m+.016*Math.sin(t*1.05)*(1-m);H.by=(-.026*Math.cos(2*g-c))*m*(.6+.5*rk);H.rl=(-.10*slow*q-.05*w)*m-.02*Math.sin(t*1.05)*(1-m);H.ty=.16*slow*q*m;
+  o.z+=(-.13*slow*q-.12*w)*m;o.y+=(.12*slow*q+.12*w)*m;o.hz+=(.10*w+.05*slow*q)*m;o.hy+=-(.10*w+.05*q*slow)*m;o.hx+=.035*Math.cos(2*g-c)*m;o.x+=(.045*Math.sin(2*g-c)-.13)*m*rk;o.hx+=.08*m*rk}
+ o.z+=.035*Math.sin(t*1.05)*(1-mv);o.hz-=.045*Math.sin(t*1.05-.7)*(1-mv);o.x+=.02*Math.sin(t*.8)*(1-mv);
  if(PSW.act>.05){o.y+=-.10*PSW.act;o.x+=.05*-CHA.rk}
  if(act){PI_.id=-1;PI_.wait=1.4+Math.random()*1.4}else{const near=PI_.still>1.1&&ZS.some(z=>!z.dead&&!z.gone&&Math.hypot(z.x-P.x,z.z-P.z)<9);if(PI_.id<0){PI_.wait-=dt;if(PI_.wait<=0&&PI_.still>1.8&&!near){let k;do{k=Math.floor(Math.random()*PIDLE.length)}while(k===PI_.last);if(PI_.n===0)k=1;PI_.n++;PI_.id=PI_.last=k;PI_.it=0;PI_.ev=-1}}if(PI_.id>=0){PI_.it+=dt;const D=PIDLE[PI_.id],u=PI_.it/D.d;if(u>=1||near){PI_.id=-1;PI_.wait=1.6+Math.random()*2.4}else D.f(u,o)}}
- psSpoon(o,dt);
- const K=PSP.a>=0?620:act?240:95,C=PSP.a>=0?36:act?22:14;for(const k of['cr','x','y','z','hx','hy','hz','sh','br','lu'])for(let i=0;i<2;i++){const h=Math.min(dt,.05)/2;PO.v[k]=(PO.v[k]||0)+((o[k]-PO[k])*K-(PO.v[k]||0)*C)*h;PO[k]+=PO.v[k]*h}
+ psSpoon(o,dt);if(SYN.a>=0)synPose(o);
+ const K=PSP.a>=0?620:act?240:95,C=PSP.a>=0?36:act?22:14;for(const k of['cr','x','y','z','hx','hy','hz','sh','br','lu'])for(let i=0;i<2;i++){const h=Math.min(dt,.05)/2;PO.v[k]=(PO.v[k]||0)+((o[k]-PO[k])*(SYN.a>=0?700:K)-(PO.v[k]||0)*(SYN.a>=0?34:C))*h;PO[k]+=PO.v[k]*h}
  PO.la+=(o.la-PO.la)*Math.min(1,dt*(sw?30:7));PO.eo+=(o.eo-PO.eo)*Math.min(1,dt*12);PO.rx+=(0-PO.rx)*Math.min(1,dt*8);if(o.la>0){const q=Math.min(1,dt*(sw?22:8));PO.lx+=(o.lx-PO.lx)*q;PO.ly+=(o.ly-PO.ly)*q;PO.lz+=(o.lz-PO.lz)*q}else if(PO.la<.02){PO.lx=-.36;PO.ly=-.05;PO.lz=-.15}}
-function psReset(){const P_=PSP;P_.a=-1;P_.k=0;P_.q=P_.next=P_.hot=P_.miss=false;P_.cool=0;P_.out=0;P_.tr=false;PSW.v.set(0,0,0);PSW.act=0;PI_.id=-1;PI_.still=0}
+function psReset(){synReset();const P_=PSP;P_.a=-1;P_.k=0;P_.q=P_.next=P_.hot=P_.miss=false;P_.cool=0;P_.out=0;P_.tr=false;PSW.v.set(0,0,0);PSW.act=0;PI_.id=-1;PI_.still=0}

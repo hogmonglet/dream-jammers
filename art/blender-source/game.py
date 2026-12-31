@@ -185,7 +185,7 @@ r("_tw.lerp(_tw2,wA)}\n","_tw.lerp(_tw2,wA*(1-puA))}\n if(puA>0){if(pun<0)chWorl
 r("_cv.c.set(-rx*.45-fx*.35,-.6+.2*A,-rz*.45-fz*.35);if(gm&&gm.bow","_cv.c.set(-rx*.45-fx*.35,-.6+.2*A,-rz*.45-fz*.35);{const ep=Math.max(puA,TKH?PO.eo:0);if(ep>0)_cv.c.lerp(_b3.set(-rx*.9-fx*.3,-.25+(TKH?.75*PO.pr:0),-rz*.9-fz*.3),ep)}if(gm&&gm.bow")
 r("flkUpdate(dt)}","slUpdate(dt);if(TKH)tossUpdate(dt);hpUpdate(dt);btUpdate(dt);dmUpdate(dt);ultUpdate(dt);dshUpdate(dt);mwUpdate(dt);spUpdate(dt);swTrail(dt);flkUpdate(dt)}")
 r("function w3Reset(){","function w3Reset(){slReset();hpReset();btReset();dmReset();ultReset();swReset();")
-r("{const r1=wpnReset;wpnReset=function(){r1();kxReset();if(BLZ.on){rkReset();lwReset();w3Reset()}}}",open('blslgame.js').read()+open('blanim.js').read()+open('blhpgame.js').read()+open('blbtgame.js').read()+open('bldmgame.js').read()+open('blultgame.js').read()+open('blclass.js').read()+open('blshow.js').read()+open('blcatgame.js').read()+open('blcatdash.js').read()+open('blcatmeow.js').read()+open('blcattree.js').read().replace('const BTR={d:null','const BTR={d:'+open('tr.json').read())+open('blpsy2.js').read()+open('bllowg.js').read()+open('blhaze.js').read()+open('blhome.js').read()+open('blmem.js').read()+open('blcrawl.js').read()+open('bllimb.js').read()+open('blneuro.js').read()+'NEU.d='+open('n.json').read()+';\n'+open('blpaint.js').read()+open('blinkco.js').read()+open('blhouse.js').read()+open('blhouses.js').read()+open('blfount.js').read()+"\n{const r1=wpnReset;wpnReset=function(){r1();kxReset();if(BLZ.on){rkReset();lwReset();w3Reset()}}}")
+r("{const r1=wpnReset;wpnReset=function(){r1();kxReset();if(BLZ.on){rkReset();lwReset();w3Reset()}}}",open('blslgame.js').read()+open('blanim.js').read()+open('blhpgame.js').read()+open('blbtgame.js').read()+open('bldmgame.js').read()+open('blultgame.js').read()+open('blclass.js').read()+open('blshow.js').read()+open('blcatgame.js').read()+open('blcatdash.js').read()+open('blcatmeow.js').read()+open('blcattree.js').read().replace('const BTR={d:null','const BTR={d:'+open('tr.json').read())+open('blpsy2.js').read()+open('blpsy3.js').read()+open('bllowg.js').read()+open('blhaze.js').read()+open('blhome.js').read()+open('blmem.js').read()+open('blcrawl.js').read()+open('bllimb.js').read()+open('blneuro.js').read()+'NEU.d='+open('n.json').read()+';\n'+open('blpaint.js').read()+open('blinkco.js').read()+open('blhouse.js').read()+open('blhouses.js').read()+open('blfount.js').read()+"\n{const r1=wpnReset;wpnReset=function(){r1();kxReset();if(BLZ.on){rkReset();lwReset();w3Reset()}}}")
 r("if(k==='f')PERF.show=!PERF.show;","if(k==='o')PERF.show=!PERF.show;if(k==='f'&&!e.repeat)hpTry();")
 r("_tw.lerp(_cv.e,puA)}\n","_tw.lerp(_cv.e,puA)}\n if(TKH&&PO.la>.002&&puA<.01){chWorld(PO.lx,pelWY+PO.ly,PO.lz,_cv.e);_tw.lerp(_cv.e,PO.la)}if(TKH&&PO.pr>.002)_tw.lerp(dmPalm(_cv.e),PO.pr);\n")
 r(" pelY=Math.max(.34,pelY);"," if(TKH){tkAnim(dt,mv,CHA.hold>0||rel>0||ADSS.v>.05||mouseDown||slK>.05||dK>.05||air>.3||crK>.1,pun);pelY-=PO.cr;pelY=Math.max(.34,pelY)+Math.max(0,PO.hop)}else pelY=Math.max(.34,pelY);")
@@ -436,7 +436,7 @@ assert s.count("1.0+P.y*.5-moveCamDip()*.6+Math.tan(pit)*20")==2;s=s.replace("1.
 
 # ---- the Psychic: same rig, nothing held
 r("if(k==='i')setClass(CLS==='tank'?'cat':'tank');","if(k==='i')setClass(CLS==='tank'?'cat':CLS==='cat'?'psy':'tank');")
-r("if(CTH){catAnim(dt,mv,","if(PSH){psyAnim(dt,mv,CHA.hold>0||rel>0||ADSS.v>.05||mouseDown||slK>.05||dK>.05||air>.3||crK>.1);pelY-=PO.cr;CHA.tk=0}if(CTH){catAnim(dt,mv,")
+r("if(CTH){catAnim(dt,mv,","if(PSH){psyAnim(dt,mv,CHA.hold>0||rel>0||ADSS.v>.05||mouseDown||slK>.05||dK>.05||air>.3||crK>.1);pelY+=(.02+.035*runK)*CHD.bobAmp*Math.abs(Math.cos(ph))*mv*(1-slK)*(1-air)+(PSH.by||0)-PO.cr;CHA.tk=0}if(CTH){catAnim(dt,mv,")
 r("if(CTH){C.pel.rotation.x+=PO.x*.40;","if(PSH){C.pel.rotation.x+=PO.x*.30;C.pel.rotation.y+=PO.y*.25;C.pel.rotation.z+=PO.z*.55;C.sp1.rotation.x+=PO.x*.40;C.sp1.rotation.y+=PO.y*.35;C.sp1.rotation.z+=PO.z*.2;C.chest.rotation.x+=PO.x*.40;C.chest.rotation.y+=PO.y*.6;C.chest.rotation.z-=PO.z*.35;const q=BTK.SH+PO.sh;C.ARM[0].up.position.y=q;C.ARM[1].up.position.y=q}if(CTH){C.pel.rotation.x+=PO.x*.40;")
 r("CTH?-.46:-.80)","CTH?-.46:PSH?-.10:-.80)")
 r("&&(CTH||+S.w===10)&&!(rel>0)?","&&(CTH||PSH||+S.w===10)&&!(rel>0)?")
@@ -446,6 +446,9 @@ r(" ARc.hd.updateMatrixWorld(true);\n ARc.hd.getWorldQuaternion(_cv.q).invert();
 r(" C.chest.localToWorld(_cv.d.set(BLZ.on?-BTK.AX"," if(PSH)psLeft(dt,pelWY,ph,mv,runK,rel);\n C.chest.localToWorld(_cv.d.set(BLZ.on?-BTK.AX")
 r("if(CTH)swTurn(ARl.hd);","if(CTH)swTurn(ARl.hd);if(PSH){psWrist(ARl.hd,-1);PSH.tick(dt,CHA.yr||0,grounded?0:P.vy,ph,mv,runK,air,crK,slK,dirx,dirz);psBeads(dt)}")
 
+r("+(TKH?PO.rt:0),pelY","+(TKH?PO.rt:PSH?(PSH.sx||0)*.9:0),pelY")
+r("spUpdate(dt);swTrail(dt)","spUpdate(dt);synUpdate(dt);swTrail(dt)")
+r("if(k==='f'&&!e.repeat)CTH?dshTry():hpTry();","if(k==='f'&&!e.repeat)PSH?synTry():CTH?dshTry():hpTry();")
 # ---- nothing may assume the ground is at height 0: INKCO stands on a 10 m hill
 import re
 s,n1=re.subn(r'\bzo\.hbY\|\|zo\.cy\|\|(1\.\d|1)(?!\d)',r'hbAt(zo,\1)',s)
