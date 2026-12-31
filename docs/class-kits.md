@@ -5,12 +5,14 @@ Resource ownership: Tank owns health, Engineer owns ammo, Psychic owns damage, W
 Movement: Warrior a little faster than the cast; Tank a little slower.
 Everyone starts with their class melee + slingshot. Class melee is a permanent third slot.
 
-## Psychic — primary caster, glass cannon
-Melee: bent spoon (floats untouched, glows while bending)
-1. **Fire elemental** — shotgun-blast shape: strongest at the cast point, spreads and weakens with distance.
-2. **Electric elemental** — beam that chains between enemies, Wunderwaffe-style.
-3. **Freeze elemental** — hold to send out a concentrated energy ball, release to explode it and freeze enemies in the blast radius.
-Ultimate: **tri-element orb** — burst. She casts a combined fire/electric/freeze orb out into the horde; it's the one that can wipe a full horde at once. Caster identity.
+## Psychic — owns damage by connecting things, glass cannon (reworked Dec 30, replaces the elementals and the orb)
+The good-guy version of the neural enemies: theirs take, the Psychic's connect. Never holds anything: weapons levitate and the nubs motion to work them.
+Melee: bent spoon, levitated in front of them to swipe (floats untouched, glows while bending)
+1. **Synapse** — chain lightning that leaves zombies wired together for a few seconds, green cord with red beads like the headphones. Damage to one is felt by the rest, whoever deals it.
+2. **Change of Mind** — flicks a bead into a zombie's head; friendly braids burst out and it fights for the player until it pops.
+3. **Brain Freeze** — hold to send the ball, release to burst it. Freezes brains in the radius and travels through Synapse wires.
+Ultimate: **Hive Mind** — burst. Their base roots into the street, braids reach every zombie nearby and lift them like limp puppets, the third eye opens, one pulse goes through all of them.
+(Fire is cut; it could return as an upgrade. Rejected ult: Walking Braids.)
 
 ## Tank / Medic — endures so others don't have to
 Melee: the Bubble Slap (brass knuckles with three bubbles; was Bubble Slappers)
@@ -24,7 +26,7 @@ Melee: wooden training sword
 1. **Roaring Meow** — self-buff: speed + damage up.
 2. **Dash-slash** — mobility through the horde; bleed attached just for funsies (bleed alone is a duel effect, weak in a horde game). Late-round damage scaling / suicide risk is an upgrade-tree problem, designed later.
 3. **Apple seed spit** — eats an apple in one bite, spits seeds in a short stream; seeds sprout into vines that root/slow enemies walking over them (snare = crowd control).
-Ultimate: **the Catpple Tree** (Colin's name, sketched Dec 18) — sustained, not burst. A giant apple tree sprouts from the ground and giant apples fall within the selected area of effect over time, wiping zombies as they come; fallen apples drop seeds that slow zombies, like the seed-spit snare. Very large scale, casting a just-as-large shadow — the shadow is the AoE telegraph. Cat-shaped form/knot in the middle of the trunk (ears, whiskers, fangs in the bark) where players can see it. Burst (Psychic orb) vs. sustained (Warrior apples) keeps the two ults distinct. His whole kit grows: seed spit sprouts vines, ult sprouts the tree.
+Ultimate: **the Catpple Tree** (Colin's name, sketched Dec 18) — sustained, not burst. A giant apple tree sprouts from the ground and giant apples fall within the selected area of effect over time, wiping zombies as they come; fallen apples drop seeds that slow zombies, like the seed-spit snare. Very large scale, casting a just-as-large shadow — the shadow is the AoE telegraph. Cat-shaped form/knot in the middle of the trunk (ears, whiskers, fangs in the bark) where players can see it. Burst (Psychic's Hive Mind) vs. sustained (Warrior apples) keeps the two ults distinct. His whole kit grows: seed spit sprouts vines, ult sprouts the tree.
 
 ## Engineer robot — roller skates, builds and feeds the team
 Melee: wrench (builds/upgrades/repairs; solar energy as his separate upgrade currency)

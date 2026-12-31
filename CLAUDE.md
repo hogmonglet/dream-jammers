@@ -24,8 +24,9 @@ shop on its outer wall, town drug store is a secondary shop.
   self-shock, invulnerability arcs to nearby teammates.
 - Engineer robot (roller skates) owns ammo. Wrench, sentry, ammo-only
   dispenser, oil slick that dries up + cooldown. Ult: Overclock.
-- Psychic owns damage, primary caster, glass cannon. Bent spoon melee,
-  fire cone / electric chain / freeze ball. Ult: tri-element orb (burst).
+- Psychic owns damage by connecting things, glass cannon. Never holds
+  weapons, they levitate. Bent spoon melee, Synapse / Change of Mind /
+  Brain Freeze. Ult: Hive Mind (burst).
 - Warrior cat owns space, fastest (Tank slowest). Training sword,
   Roaring Meow, dash-slash, apple seed spit snare. Ult: Catpple Tree —
   sustained apple rain, shadow is the AoE, fallen apples leave slow seeds.
