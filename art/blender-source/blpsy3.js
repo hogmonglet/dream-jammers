@@ -14,7 +14,7 @@ const _sy1=new THREE.Vector3(),_sy2=new THREE.Vector3(),_sy3=new THREE.Vector3()
 function synAt(o,out){const h=o.m.parts&&o.m.parts.head;if(h&&h.getWorldPosition&&!o.fl&&!o.pt){h.getWorldPosition(out);if(isFinite(out.x)&&Math.hypot(out.x-o.x,out.z-o.z)<1.6){out.y+=.16;return out}}return out.set(o.x,o.fl?(o.cy||2.5)+.5:tH(o.x,o.z)+(o.pt?2.3:1.75),o.z)}
 const synOk=o=>!o.dead&&!o.gone&&!(o.sp&&o.sp.k&&!bhOut(o));
 const synHP=o=>{const h=o.m.hp;let n=0;for(const k in h)n+=Math.max(0,h[k]);return n};
-function synTry(){if(!psyOn()||S.dead||RND.phase==='fin'&&!TG)return false;if(SYN.cdT>0||SYN.a>=0){sfx('boxDeny',0,0,.3);return false}SYN.a=0;SYN.fired=false;SYN.cdT=SYN.cd;SYN.uses++;PSP.a=-1;PSP.out=0;PSP.q=false;sfx('sy_wind');return true}
+function synTry(){if(!psyOn()||S.dead||RND.phase==='fin'&&!TG)return false;if(SYN.cdT>0||SYN.a>=0||MND.a>=0){sfx('boxDeny',0,0,.3);return false}SYN.a=0;SYN.fired=false;SYN.cdT=SYN.cd;SYN.uses++;PSP.a=-1;PSP.out=0;PSP.q=false;sfx('sy_wind');return true}
 // leans back with the beads whirling, then throws his whole head at them, hip out
 function synPose(o){const a=SYN.a,w=poB(0,.10,.15,.22,a),c=poB(.17,.23,.34,.60,a);o.x+=.34*w-.42*c;o.hx+=.42*w-.40*c;o.cr+=.10*w+.05*c;o.z+=.12*w-.16*c;o.y+=.18*w-.22*c;o.hz+=-.10*w+.16*c;o.sh+=.04*w;o.la=1;o.lx=-.20*w-.28*c-.06;o.ly=.62*w+.34*c;o.lz=-.16*w-.52*c;o.eo=.6*w}
 function synFire(){const H=PSH,E=H.tpup.getWorldPosition(new THREE.Vector3());cam.getWorldDirection(_sy1);sfx('sy_zap');H.wide=1.3;P.shake=Math.min(1,P.shake+.22*GT.shake);synEnd();
