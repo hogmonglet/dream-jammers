@@ -74,6 +74,10 @@ function engAnim(dt,mv,busy){const o=_engo,t=S.time,ph=CHA.ph,rk=CHA.runK;for(co
  // goggles: find the nearest thing worth worrying about
  EK.lt-=dt;if(EK.lt<=0){EK.lt=.35+Math.random()*.5;let b=null,bd=15;for(const z of ZS){if(z.dead||z.gone)continue;const d=Math.hypot(z.x-P.x,z.z-P.z);if(d<bd){bd=d;b=z}}EK.tg=b;if(!b&&Math.random()<.6)EK.lk=[(Math.random()-.5)*1.7,(Math.random()-.5)*1.1]}if(EK.tg&&!EK.tg.dead){const dx=EK.tg.x-P.x,dz=EK.tg.z-P.z,f=-dx*sy-dz*cy,r=dx*cy-dz*sy;EK.lk=[clamp(Math.atan2(r,f)*.9,-1,1),-.25]}
  for(const i of[0,1])EK.sp[i]=EK.F[i].y>.05?EK.sp[i]*.98:sp*EK.dir*(i===0?1-EK.br*.9:1)}
-function enTick(dt,mv,runK,grounded){EK.free=!(EGH.wH.visible)&&(PO.la>.4||shwK()>.5);EGH.look=EK.lk;EGH.open+=(EK.open-EGH.open)*Math.min(1,dt*6);EGH.tick(dt,{yr:CHA.yr||0,vy:grounded?0:P.vy,run:mv*runK,fl:EK.fl,sp:EK.sp,free:EK.free})}
+const _enI=new THREE.Quaternion(),_enD=new THREE.Vector3(0,-1,0);
+function enHand(hd,A,dt){const sl=S.w===11&&SLG.w>0&&ENW.w<=0&&PO.la<.5,f=EK.free&&!sl?1:0;EK.hw=(EK.hw||0)+(f-(EK.hw||0))*Math.min(1,dt*12);EK.sw=(EK.sw||0)+((sl?1:0)-(EK.sw||0))*Math.min(1,dt*16);
+ if(EK.sw>.01){hd.updateWorldMatrix(true,false);CH.grip.localToWorld(_en1.copy(SLG.p));_en1.sub(hd.getWorldPosition(_en2));if(_en1.lengthSq()>1e-5){hd.parent.getWorldQuaternion(_enq).invert();_en1.normalize().applyQuaternion(_enq);hd.quaternion.slerp(_enq2.setFromUnitVectors(_enD,_en1),EK.sw)}}
+ if(EK.hw>.01){_ae.set(.18+.10*Math.sin(S.time*1.6),0,.10,'XYZ');hd.quaternion.slerp(_enI.setFromEuler(_ae),EK.hw)}}
+function enTick(dt,mv,runK,grounded){EK.free=!(EGH.wH.visible)&&curW().id!=='akimbo'&&(PO.la>.4||shwK()>.5);EGH.look=EK.lk;EGH.open+=(EK.open-EGH.open)*Math.min(1,dt*6);EGH.tick(dt,{yr:CHA.yr||0,vy:grounded?0:P.vy,run:mv*runK,fl:EK.fl,sp:EK.sp,free:EK.free})}
 const enNo=()=>{sfx('boxDeny',0,0,.3);return false};
 function enReset(){oilReset();senReset();disReset();const w=ENW;w.a=-1;w.k=0;w.q=false;w.cool=0;w.out=0;w.put=-1;w.w=0;w.tr=false;EI.id=-1;EI.still=0;EK.mul=1;EK.fl=EK.br=EK.am=0;EK.h=0;EK.dir=1;EK.tg=null;EK.sy=0;if(EGH)EGH.wrench(false)}

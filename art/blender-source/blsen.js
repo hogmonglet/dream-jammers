@@ -1,6 +1,6 @@
 
 // ================= SENTRY (F). Colin's Dec 18 sketch: two pyramids on a coil spring, on matchstick legs. He tosses it down folded, the legs kick out and the top springs up. It never runs out, but it has a health bar and the zombies will go for it. A wrench hit mends it =================
-const SEN={B:null,on:false,live:false,t:0,hp:0,max:260,p:new THREE.Vector3(),cdT:0,cdMove:8,cdLost:22,build:1.05,R:15,rate:.32,dmg:.30,yaw:0,want:0,pit:0,tg:null,look:0,fire:0,rec:0,recV:0,lx:0,lz:0,lvx:0,lvz:0,up:0,upV:0,uses:0,shots:0,kills:0,bitN:0,dead:-1,from:new THREE.Vector3(),SH:[],idle:0,hurt:0,seen:false};
+const SEN={B:null,on:false,live:false,t:0,hp:0,max:260,p:new THREE.Vector3(),cdT:0,cdMove:8,cdLost:22,build:1.05,R:13,rate:.40,dmg:.21,yaw:0,want:0,pit:0,tg:null,look:0,fire:0,rec:0,recV:0,lx:0,lz:0,lvx:0,lvz:0,up:0,upV:0,uses:0,shots:0,kills:0,bitN:0,dead:-1,from:new THREE.Vector3(),SH:[],idle:0,hurt:0,seen:false};
 Object.assign(SFXG,{sn_drop:1.3,sn_leg:1,sn_up:1.6,sn_shot:1.25,sn_see:.9,sn_hit:1.3,sn_fix:2.2,sn_die:2.4,sn_ready:1});
 SFX.sn_drop=t=>{tn('weapons',t,.10,'sine',170,60,1);nz('weapons',t,.06,'bandpass',1500,700,2,.6)};
 SFX.sn_leg=t=>{for(let i=0;i<3;i++){nz('weapons',t+i*.07,.02,'bandpass',2600+i*300,1800,6,.8);tn('weapons',t+i*.07,.05,'triangle',420+i*90,300,.3)}};
