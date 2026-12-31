@@ -59,22 +59,22 @@ G('pend');P('beads',mn(E_((0,.684,0),(.030,.040,.030)),E_((0,.628,0),(.019,.027,
 # ---- head: a wide tapered bowl with pointed corners, dome cap behind the goggles
 G('head')
 def bowl(p):
-    x,y,z=p[:,0],p[:,1],p[:,2];t=np.clip((y-1.870)/.262,-.2,1.2);w=.208+.120*t+.034*t*t*t;zf=.128+.040*t-.10*x*x*2.2;zb=.112+.038*t-.10*x*x;yb=1.870+.20*x*x*1.0
-    d=-smin(-(np.abs(x)-w)*.94,-(-z-zf)*.96,.030);d=-smin(-d,-(z-zb)*.96,.030);yt=2.112+.46*np.clip(np.abs(x)-.20,0,1)**1.12;d=-smin(-d,-(yb-y),.020);return -smin(-d,-(y-yt)*.97,.012)-.006
-mc=(-.004,1.962);mw,mh=.110,.036
+    x,y,z=p[:,0],p[:,1],p[:,2];t=np.clip((y-1.870)/.262,-.2,1.2);w=.236+.088*t+.010*t*t;zf=.128+.040*t-.10*x*x*2.2;zb=.112+.038*t-.10*x*x;yb=1.870+.20*x*x*1.0
+    d=-smin(-(np.abs(x)-w)*.94,-(-z-zf)*.96,.030);d=-smin(-d,-(z-zb)*.96,.030);yt=2.128+.12*np.clip(np.abs(x)-.20,0,1);d=-smin(-d,-(yb-y),.020);return -smin(-d,-(y-yt)*.97,.012)-.006
+mc=(-.004,1.968);mw,mh=.106,.034
 mou=lambda p,g=0:np.hypot(np.maximum(np.abs(p[:,0]-mc[0])-(mw-mh),0),p[:,1]-mc[1])-mh-g
-P('bowl',bowl,MT,(-.44,1.83,-.24),(.44,2.24,.21),.0098,3800,fld=[(lambda p:np.maximum(1.905+.10*p[:,0]**2-p[:,1],-9+0*p[:,0])*-1 if 0 else p[:,1]-1.898-.20*p[:,0]**2,lbl(TL),.010),(lambda p:np.maximum(mou(p,.0125),p[:,2]+.02),lbl(BK),.007)],ang=6)
+P('bowl',bowl,MT,(-.40,1.83,-.24),(.40,2.19,.21),.0098,3800,fld=[(lambda p:np.maximum(mou(p,.0085),p[:,2]+.02),lbl(BK),.007)],ang=6)
 P('teeth',lambda p:np.maximum(mou(p),np.abs(bowl(p)-.000)-.0075)-.002,PK,(-.14,1.91,-.24),(.13,2.03,-.08),.0052,1300,fld=[(lambda p:np.min([np.abs(p[:,0]-mc[0]-dx)-.0022 for dx in(-.078,-.052,-.028,.028,.052,.078)],0),lbl(PK,1),.007),(lambda p:np.abs(p[:,0]-mc[0]+.002)-.0085,lbl(BK),.007)],ang=9)
-P('cap',E_((0,2.130,.0),(.096,.112,.096)),GY,(-.13,2.06,-.13),(.13,2.27,.13),.0090,700,fld=[(lambda p:np.abs(p[:,0])-.0045+9*(p[:,1]<2.13),lbl(LV),.008)],ang=8)
+P('cap',E_((0,2.130,.0),(.096,.112,.096)),GY,(-.13,2.06,-.13),(.13,2.27,.13),.0090,700,ang=8)
 P('stub',lambda p:np.maximum(np.hypot(p[:,0],p[:,2])-.022,np.abs(p[:,1]-2.248)-.014)-.003,LV,(-.05,2.21,-.05),(.05,2.29,.05),.0065,200,ang=11)
-GX,GYY,GZ_=.152,2.150,-.200
+GX,GYY,GZ_=.139,2.136,-.196
 for s,t in((1,'R'),(-1,'L')):
     c=A(s*GX,GYY,GZ_);n=A(s*.10,.02,-1.);n/=np.linalg.norm(n)
     def rim(p,c=c,n=n):
-        q=p-c;h=q@n;r=np.linalg.norm(q-h[:,None]*n,axis=1);o=np.maximum(r-(.128-.14*np.clip(-h,0,.2)),np.maximum(h-.022,-h-.060));return np.maximum(o,-np.maximum(r-.1060,-(h-.002)))-.003
-    P('rim'+t,rim,BK,tuple(c-.155),tuple(c+.155),.0072,1700,ang=7)
+        q=p-c;h=q@n;r=np.linalg.norm(q-h[:,None]*n,axis=1);o=np.maximum(r-(.112-.10*np.clip(-h,0,.2)),np.maximum(h-.022,-h-.060));return np.maximum(o,-np.maximum(r-.0925,-(h-.004)))-.003
+    P('rim'+t,rim,BK,tuple(c-.14),tuple(c+.14),.0072,1700,ang=7)
     pass
-P('bridge',mn(tube([(-.044,2.170,-.205),(0,2.182,-.214),(.044,2.170,-.205)],[.0105,.0095,.0105],8,.002),tube([(-.044,2.142,-.203),(0,2.150,-.212),(.044,2.142,-.203)],[.0062,.0055,.0062],8,.002)),BK,(-.08,2.10,-.24),(.08,2.19,-.17),.0055,420,ang=11)
+P('bridge',mn(tube([(-.050,2.156,-.205),(0,2.166,-.214),(.050,2.156,-.205)],[.0105,.0095,.0105],8,.002),tube([(-.046,2.128,-.203),(0,2.136,-.210),(.046,2.128,-.203)],[.0062,.0055,.0062],8,.002)),BK,(-.08,2.10,-.24),(.08,2.19,-.17),.0055,420,ang=11)
 # ---- the collar: one scalloped gore of a standing fan, built upright. The game hangs seven round the back of his head
 G('gore')
 HL=.40;gw=lambda v:.050+.096*np.clip(v/HL,-.2,1.6)
