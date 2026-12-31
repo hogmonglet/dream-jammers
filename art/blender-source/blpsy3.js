@@ -13,8 +13,10 @@ const _sy1=new THREE.Vector3(),_sy2=new THREE.Vector3(),_sy3=new THREE.Vector3()
 // where the chain hangs on somebody: the crown of the head, or the middle of anything without one
 function synAt(o,out){const h=o.m.parts&&o.m.parts.head;if(h&&h.getWorldPosition&&!o.fl&&!o.pt){h.getWorldPosition(out);if(isFinite(out.x)&&Math.hypot(out.x-o.x,out.z-o.z)<1.6){out.y+=.16;return out}}return out.set(o.x,o.fl?(o.cy||2.5)+.5:tH(o.x,o.z)+(o.pt?2.3:1.75),o.z)}
 const synOk=o=>!o.dead&&!o.gone&&!(o.sp&&o.sp.k&&!bhOut(o));
-const synHP=o=>{const h=o.m.hp;let n=0;for(const k in h)n+=Math.max(0,h[k]);return n};
-function synTry(){if(!psyOn()||S.dead||RND.phase==='fin'&&!TG)return false;if(SYN.cdT>0||SYN.a>=0||MND.a>=0){sfx('boxDeny',0,0,.3);return false}SYN.a=0;SYN.fired=false;SYN.cdT=SYN.cd;SYN.uses++;PSP.a=-1;PSP.out=0;PSP.q=false;sfx('sy_wind');return true}
+// floaters and the Painter keep their health to themselves, so count what is dealt to them instead
+function dmgTap(o){if(o.tap!==undefined)return;o.tap=0;const d0=o.m.damage;o.m.damage=function(a,am){const r=d0.apply(o.m,arguments);o.tap+=Math.min(140,am||0);return r}}
+const synHP=o=>{if(o.fl||o.pt){dmgTap(o);return 1e6-o.tap}const h=o.m.hp;let n=0;for(const k in h)n+=Math.max(0,h[k]);return n};
+function synTry(){if(!psyOn()||S.dead||RND.phase==='fin'&&!TG)return false;if(SYN.cdT>0||SYN.a>=0||MND.a>=0||BFZ.a>=0){sfx('boxDeny',0,0,.3);return false}SYN.a=0;SYN.fired=false;SYN.cdT=SYN.cd;SYN.uses++;PSP.a=-1;PSP.out=0;PSP.q=false;sfx('sy_wind');return true}
 // leans back with the beads whirling, then throws his whole head at them, hip out
 function synPose(o){const a=SYN.a,w=poB(0,.10,.15,.22,a),c=poB(.17,.23,.34,.60,a);o.x+=.34*w-.42*c;o.hx+=.42*w-.40*c;o.cr+=.10*w+.05*c;o.z+=.12*w-.16*c;o.y+=.18*w-.22*c;o.hz+=-.10*w+.16*c;o.sh+=.04*w;o.la=1;o.lx=-.20*w-.28*c-.06;o.ly=.62*w+.34*c;o.lz=-.16*w-.52*c;o.eo=.6*w}
 function synFire(){const H=PSH,E=H.tpup.getWorldPosition(new THREE.Vector3());cam.getWorldDirection(_sy1);sfx('sy_zap');H.wide=1.3;P.shake=Math.min(1,P.shake+.22*GT.shake);synEnd();
@@ -24,7 +26,7 @@ function synFire(){const H=PSH,E=H.tpup.getWorldPosition(new THREE.Vector3());ca
  const L=[f];while(L.length<SYN.max){const p=L[L.length-1];let m=SYN.hop,n=null;for(const o of ZS){if(!synOk(o)||L.includes(o))continue;const d=Math.hypot(o.x-p.x,o.z-p.z);if(d<m&&!segHitsWall(p.x,tH(p.x,p.z)+1.5,p.z,o.x,tH(o.x,o.z)+1.5,o.z)){m=d;n=o}}if(!n)break;L.push(n)}
  SYN.t=0;SYN.big=Math.max(SYN.big,L.length);SYN.q=L.map((o,i)=>({o,t:i*.045,p:i?L[i-1]:null}))}
 function synLink(o,p){if(!synOk(o))return;synAt(o,_sy2);if(p)synAt(p,_sy1);else PSH.tpup.getWorldPosition(_sy1);for(let i=0;i<2;i++)bolt(_sy1,_sy2,.20,.017,0xb4f79c,.26);sfx('sy_link',0,0,.02);
- const n={o,hp:0,acc:0,g:0,z:'scaleHp'in o.m,ph:Math.random()*6.28,born:SYN.t};SYN.N.push(n);const y=o.fl?(o.cy||2.5):tH(o.x,o.z)+1.2;o.m.group.updateMatrixWorld(true);o.m.damage('torso',MEL.dmg*SYN.dmg*melR()*GT.dmgMul*OC.dmg(),new THREE.Vector3(o.x,y,o.z),new THREE.Vector3((o.x-P.x)||.01,0,o.z-P.z).normalize(),{kind:'bullet',weapon:'melee'});S.hitT=.12;if(!o.dead&&!o.fl){o.pinT=Math.max(o.pinT||0,o.pt?.35:.7);o.wind=0;o.m.cancelAttack&&o.m.cancelAttack()}
+ const n={o,hp:0,acc:0,g:0,z:true,ph:Math.random()*6.28,born:SYN.t};SYN.N.push(n);const y=o.fl?(o.cy||2.5):tH(o.x,o.z)+1.2;o.m.group.updateMatrixWorld(true);o.m.damage('torso',MEL.dmg*SYN.dmg*melR()*GT.dmgMul*OC.dmg(),new THREE.Vector3(o.x,y,o.z),new THREE.Vector3((o.x-P.x)||.01,0,o.z-P.z).normalize(),{kind:'bullet',weapon:'melee'});S.hitT=.12;if(!o.dead&&!o.fl){o.pinT=Math.max(o.pinT||0,o.pt?.35:.7);o.wind=0;o.m.cancelAttack&&o.m.cancelAttack()}
  n.hp=synHP(o);if(!n.z&&!o.syD){const d0=o.m.damage;o.syD=d0;o.m.damage=function(a,am){const r=d0.apply(o.m,arguments);if(!SYN.busy)n.acc+=Math.min(120,(r&&r.amount)||am||0);return r}}
  for(let i=0;i<8;i++)flk(_sy2.x,_sy2.y,_sy2.z,(Math.random()-.5)*3,Math.random()*2.4,(Math.random()-.5)*3,i%3?0xb4f79c:0xe8503f,.018+Math.random()*.02,.4,0)}
 function synDrop(n){const o=n.o;if(o.syD){o.m.damage=o.syD;o.syD=null}}
