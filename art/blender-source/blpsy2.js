@@ -2,7 +2,7 @@
 // ================= NOTHING IS HELD. The weapon hangs beside him on its own spring; the right nub points it, the left nub mimes what a hand would be doing =================
 // _tw comes in as where a hand would hold the gun, and goes out as where the right nub is
 const PS_X={4:.46,12:.30,10:.26};          // big or two-handed things float further out, clear of his head
-function psHold(x,y,z,dt,mv,runK){const W=PSW,h=Math.min(dt,.05)/2,t=S.time,sy=Math.sin(P.yaw),cy=Math.cos(P.yaw),vF=-M.vx*sy-M.vz*cy,vR=M.vx*cy-M.vz*sy;W.on=CHA.hold>0||mouseDown||ADSS.v>.05||S.reloadT>0;W.act+=((W.on?1:0)-W.act)*Math.min(1,dt*10);const q=1-W.act*.75;x+=PS_X[S.w]||0;
+function psHold(x,y,z,dt,mv,runK){const W=PSW,h=Math.min(dt,.05)/2,t=S.time,sy=Math.sin(P.yaw),cy=Math.cos(P.yaw),vF=-M.vx*sy-M.vz*cy,vR=M.vx*cy-M.vz*sy;W.on=CHA.hold>0||mouseDown||ADSS.v>.05||S.reloadT>0;W.act+=((W.on?1:0)-W.act)*Math.min(1,dt*10);const q=1-W.act*.75;x+=(PS_X[S.w]||0)+.30*HVM.up;y+=.50*HVM.up;z+=.30*HVM.up;
  x+=.020*Math.sin(t*1.25)*q-clamp(vR*.012,-.10,.10)-clamp((CHA.yr||0)*-.022,-.14,.14);y+=(.038*Math.sin(t*1.9)+.012*Math.sin(t*3.1))*q-clamp(P.vy*.016,-.16,.16);z+=clamp(vF*.013,-.05,.12);
  const l=W.l,v=W.v;if(Math.hypot(l.x-x,l.y-y,l.z-z)>1.5)l.set(x,y,z);for(let i=0;i<2;i++){v.x+=(170*(x-l.x)-17*v.x)*h;v.y+=(150*(y-l.y)-14*v.y)*h;v.z+=(170*(z-l.z)-15*v.z)*h;l.addScaledVector(v,h)}
  chWorld(l.x,l.y,l.z,W.w);
@@ -43,7 +43,7 @@ function psHit(){const P_=PSP,D=P_.K[P_.k],hot=P_.hot,R=D.r+(hot?.5:0),fx=-Math.
   if(!o.dead){const X=dir.x*.55-dir.z*s*.85,Z=dir.z*.55+dir.x*s*.85;if(hot)launch(o,X,Z,3.2,4.4);else knock(o,new THREE.Vector3(X,0,Z),8)}
   for(let i=0;i<(hot?12:6);i++)flk(o.x,y,o.z,(Math.random()-.5)*4-dir.z*s*3,Math.random()*3,(Math.random()-.5)*4+dir.x*s*3,i%3?0xb4f79c:0xe8503f,.018+Math.random()*.02,.34,0)}
  tgtNear(P.x+fx*1.6,1.4+(P.y||0),P.z+fz*1.6,1.6,MEL.dmg*D.dmg*(hot?1.75:1)*melR()*OC.dmg());P_.hits+=n;if(n){sfx('ps_hit',0,0,.03);P.shake=Math.min(1,P.shake+(hot?.5:.22)*GT.shake);S.hitT=.12}return n}
-{const m0=meleeAttack;if(BLZ.on)meleeAttack=function(){if(!psyOn())return m0();if(S.dead)return;const P_=PSP;if(P_.a>=0||P_.cool>0){if(P_.a>=.20&&P_.a<=.36&&!P_.next&&!P_.miss)P_.next=true;else if(P_.a>.05&&P_.a<.20)P_.miss=true;P_.q=true;return}P_.miss=false;psGo()}}
+{const m0=meleeAttack;if(BLZ.on)meleeAttack=function(){if(!psyOn())return m0();if(S.dead||HVM.a>=0)return;const P_=PSP;if(P_.a>=0||P_.cool>0){if(P_.a>=.20&&P_.a<=.36&&!P_.next&&!P_.miss)P_.next=true;else if(P_.a>.05&&P_.a<.20)P_.miss=true;P_.q=true;return}P_.miss=false;psGo()}}
 const _pk=[0,0,0,0,0,0];
 function psSpoon(o,dt){const P_=PSP,H=PSH,sp=H.sp,t=S.time;P_.cool=Math.max(0,P_.cool-dt);P_.w=0;P_.tr=false;let px,py,pz,dx,dy,dz,bend=0,K=9,vx=0,vy=0,vz=1;const pY=CH.pel.position.y||1.02;
  if(P_.a>=0){const D=P_.K[P_.k],s=P_.k===1?1:-1;P_.a+=dt;const a=P_.a;if(!P_.hit&&a>=D.at){P_.hit=true;psHit()}if(!P_.snap&&a>=.20){P_.snap=true;sfx('ps_snap')}
@@ -67,7 +67,7 @@ SFX.ps_hum=t=>{tn('weapons',t,1.2,'sine',220,330,.5);tn('weapons',t,1.2,'sine',2
 const PI_={id:-1,it:0,wait:2.6,still:0,last:-1,ev:-1,n:0};
 const _psyo={};
 function psyAnim(dt,mv,busy){const o=_psyo,t=S.time,ph=CHA.ph,rk=CHA.runK;for(const k of['cr','x','y','z','hx','hy','hz','sh','br','lu','la','rx','eo'])o[k]=0;o.lx=PO.lx;o.ly=PO.ly;o.lz=PO.lz;PSP.home=0;
- const sw=PSP.a>=0||PSP.out>0||SYN.a>=0||MND.a>=0||BFZ.a>=0,act=busy||sw||mv>.12||S.hurtT>0||S.dead;PI_.still=act?0:PI_.still+dt;
+ const sw=PSP.a>=0||PSP.out>0||SYN.a>=0||MND.a>=0||BFZ.a>=0||HVM.a>=0,act=busy||sw||mv>.12||S.hurtT>0||S.dead;PI_.still=act?0:PI_.still+dt;
  // he trots with attitude: hips swing out over the feet that are down, chest and chin go the other way
  {const H=PSH,sp=Math.hypot(M.vx,M.vz),gr=P.y<=P.gy+.001,tu=Math.min(1,Math.abs(CHA.yr||0)*.22)*(1-mv);H.gm=gr&&!M.sliding?Math.max(mv,tu*.55):0;H.g=(H.g||0)+dt*(sp*6.28318/PSGAIT.L+tu*11);const g=H.g,q=Math.sin(g),w=Math.sin(g*.5),slow=1-.45*Math.min(1,rk),m=H.gm,c=6.28318*PSGAIT.s;
   H.sx=(.040*slow*q+.030*w)*m+.016*Math.sin(t*1.05)*(1-m);H.by=(-.026*Math.cos(2*g-c))*m*(.6+.5*rk);H.rl=(-.10*slow*q-.05*w)*m-.02*Math.sin(t*1.05)*(1-m);H.ty=.16*slow*q*m;
@@ -75,7 +75,7 @@ function psyAnim(dt,mv,busy){const o=_psyo,t=S.time,ph=CHA.ph,rk=CHA.runK;for(co
  o.z+=.035*Math.sin(t*1.05)*(1-mv);o.hz-=.045*Math.sin(t*1.05-.7)*(1-mv);o.x+=.02*Math.sin(t*.8)*(1-mv);
  if(PSW.act>.05){o.y+=-.10*PSW.act;o.x+=.05*-CHA.rk}
  if(act){PI_.id=-1;PI_.wait=1.4+Math.random()*1.4}else{const near=PI_.still>1.1&&ZS.some(z=>!z.dead&&!z.gone&&Math.hypot(z.x-P.x,z.z-P.z)<9);if(PI_.id<0){PI_.wait-=dt;if(PI_.wait<=0&&PI_.still>1.8&&!near){let k;do{k=Math.floor(Math.random()*PIDLE.length)}while(k===PI_.last);if(PI_.n===0)k=1;PI_.n++;PI_.id=PI_.last=k;PI_.it=0;PI_.ev=-1}}if(PI_.id>=0){PI_.it+=dt;const D=PIDLE[PI_.id],u=PI_.it/D.d;if(u>=1||near){PI_.id=-1;PI_.wait=1.6+Math.random()*2.4}else D.f(u,o)}}
- psSpoon(o,dt);if(SYN.a>=0)synPose(o);else if(MND.a>=0)mndPose(o);else if(BFZ.a>=0)bfPose(o);
- const K=PSP.a>=0?620:act?240:95,C=PSP.a>=0?36:act?22:14;for(const k of['cr','x','y','z','hx','hy','hz','sh','br','lu'])for(let i=0;i<2;i++){const h=Math.min(dt,.05)/2;PO.v[k]=(PO.v[k]||0)+((o[k]-PO[k])*(SYN.a>=0||MND.a>=0||BFZ.a>=0?700:K)-(PO.v[k]||0)*(SYN.a>=0||MND.a>=0||BFZ.a>=0?34:C))*h;PO[k]+=PO.v[k]*h}
+ psSpoon(o,dt);if(SYN.a>=0)synPose(o);else if(MND.a>=0)mndPose(o);else if(BFZ.a>=0)bfPose(o);else if(HVM.a>=0)hvPose(o);
+ const K=PSP.a>=0?620:act?240:95,C=PSP.a>=0?36:act?22:14;for(const k of['cr','x','y','z','hx','hy','hz','sh','br','lu'])for(let i=0;i<2;i++){const h=Math.min(dt,.05)/2;PO.v[k]=(PO.v[k]||0)+((o[k]-PO[k])*(SYN.a>=0||MND.a>=0||BFZ.a>=0||HVM.a>=0?700:K)-(PO.v[k]||0)*(SYN.a>=0||MND.a>=0||BFZ.a>=0||HVM.a>=0?34:C))*h;PO[k]+=PO.v[k]*h}
  PO.la+=(o.la-PO.la)*Math.min(1,dt*(sw?30:7));PO.eo+=(o.eo-PO.eo)*Math.min(1,dt*12);PO.rx+=(0-PO.rx)*Math.min(1,dt*8);if(o.la>0){const q=Math.min(1,dt*(sw?22:8));PO.lx+=(o.lx-PO.lx)*q;PO.ly+=(o.ly-PO.ly)*q;PO.lz+=(o.lz-PO.lz)*q}else if(PO.la<.02){PO.lx=-.36;PO.ly=-.05;PO.lz=-.15}}
-function psReset(){synReset();mndReset();bfReset();const P_=PSP;P_.a=-1;P_.k=0;P_.q=P_.next=P_.hot=P_.miss=false;P_.cool=0;P_.out=0;P_.tr=false;PSW.v.set(0,0,0);PSW.act=0;PI_.id=-1;PI_.still=0}
+function psReset(){synReset();mndReset();bfReset();hvReset();const P_=PSP;P_.a=-1;P_.k=0;P_.q=P_.next=P_.hot=P_.miss=false;P_.cool=0;P_.out=0;P_.tr=false;PSW.v.set(0,0,0);PSW.act=0;PI_.id=-1;PI_.still=0}

@@ -15,8 +15,8 @@ function synAt(o,out){const h=o.m.parts&&o.m.parts.head;if(h&&h.getWorldPosition
 const synOk=o=>!o.dead&&!o.gone&&!(o.sp&&o.sp.k&&!bhOut(o));
 // floaters and the Painter keep their health to themselves, so count what is dealt to them instead
 function dmgTap(o){if(o.tap!==undefined)return;o.tap=0;const d0=o.m.damage;o.m.damage=function(a,am){const r=d0.apply(o.m,arguments);o.tap+=Math.min(140,am||0);return r}}
-const synHP=o=>{if(o.fl||o.pt){dmgTap(o);return 1e6-o.tap}const h=o.m.hp;let n=0;for(const k in h)n+=Math.max(0,h[k]);return n};
-function synTry(){if(!psyOn()||S.dead||RND.phase==='fin'&&!TG)return false;if(SYN.cdT>0||SYN.a>=0||MND.a>=0||BFZ.a>=0){sfx('boxDeny',0,0,.3);return false}SYN.a=0;SYN.fired=false;SYN.cdT=SYN.cd;SYN.uses++;PSP.a=-1;PSP.out=0;PSP.q=false;sfx('sy_wind');return true}
+const synHP=o=>{if(o.fl||o.pt){dmgTap(o);return 1e6-o.tap-(o.ice||0)}const h=o.m.hp;let n=0;for(const k in h)n+=Math.max(0,h[k]);return n-(o.ice||0)};
+function synTry(){if(!psyOn()||S.dead||RND.phase==='fin'&&!TG)return false;if(SYN.cdT>0||SYN.a>=0||MND.a>=0||BFZ.a>=0||HVM.a>=0){sfx('boxDeny',0,0,.3);return false}SYN.a=0;SYN.fired=false;SYN.cdT=SYN.cd;SYN.uses++;PSP.a=-1;PSP.out=0;PSP.q=false;sfx('sy_wind');return true}
 // leans back with the beads whirling, then throws his whole head at them, hip out
 function synPose(o){const a=SYN.a,w=poB(0,.10,.15,.22,a),c=poB(.17,.23,.34,.60,a);o.x+=.34*w-.42*c;o.hx+=.42*w-.40*c;o.cr+=.10*w+.05*c;o.z+=.12*w-.16*c;o.y+=.18*w-.22*c;o.hz+=-.10*w+.16*c;o.sh+=.04*w;o.la=1;o.lx=-.20*w-.28*c-.06;o.ly=.62*w+.34*c;o.lz=-.16*w-.52*c;o.eo=.6*w}
 function synFire(){const H=PSH,E=H.tpup.getWorldPosition(new THREE.Vector3());cam.getWorldDirection(_sy1);sfx('sy_zap');H.wide=1.3;P.shake=Math.min(1,P.shake+.22*GT.shake);synEnd();
