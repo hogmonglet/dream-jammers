@@ -82,4 +82,6 @@ Tendril roots (Dec 30): `claw` in `blt2.js` now draws three long roots with a si
 
 Camera on hills (Dec 30): the camera and the gun's aim point now follow the ground under the player (`tH`), so INKCO is no longer seen from shin height. Test: `art/tests/camh.js`; the cat's new abilities: `art/tests/cattest.js`.
 
+Catpple Tree eyes (Dec 30): `trEyes` builds the two slit pupils, `trGaze` picks one apple and follows it (`GZ`). Test: `gz.js`. Faces are presets in `FACES` in `tree.py` (`FACE=watch` is live).
+
 Catpple Tree physics (Dec 30): `appleRoll` in `blcattree.js` (bounce, slope, trunk, walls, other apples, player). `trField`/`trOut` keep things out of the trunk, `trLeaves`/`trUnder` give the hang height. Tests: `apl.js` (clipping and roll distance), `stk.js` (zombies walk round it), `pk.js` (cost per apple).

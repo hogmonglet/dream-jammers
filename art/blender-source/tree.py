@@ -17,7 +17,7 @@ FACES=dict(bored=B0,
  wise=dict(B0,brow=[(.024,.524,.216),(.076,.556,.206),(.134,.550,.162),(.172,.518,.112),(.184,.478,.092)],bw=[.018,.026,.028,.022,.008],ew=.0460,eh=.0330,et=-.04,lid=(.0255,-.10,6.0),mouth=(.316,.318,.326,.340)),
  proud=dict(B0,brow=[(.024,.492,.226),(.076,.522,.216),(.136,.556,.160),(.172,.634,.090),(.140,.740,.042)],bw=[.022,.029,.029,.024,.010],ew=.0480,eh=.0310,et=.30,lid=(.0235,.24,5.0),mouth=(.327,.324,.320,.312)))
 FACES['pupil']=dict(FACES['watch'],pupil=1)
-FC=FACES[os.environ.get('FACE','bored')];LID=lambda q,s:FC['lid'][0]+s*q[:,0]*FC['lid'][1]-q[:,0]**2*FC['lid'][2]
+FC=FACES[os.environ.get('FACE','watch')];LID=lambda q,s:FC['lid'][0]+s*q[:,0]*FC['lid'][1]-q[:,0]**2*FC['lid'][2]
 # ---- third version: the first one's carved face and twisting bark, on the second one's low crown and paws. No ears on the trunk, no round cheeks (Colin: "a giant bum tree")
 UPY=.055                                                                  # how far the first face moves up
 up_=lambda q:[(x,y+UPY,z) for x,y,z in q]
@@ -95,9 +95,7 @@ for s in(-1,1):
     for y0,y1,z1 in((.392,.452,.200),(.372,.380,.212),(.352,.306,.196)):   # whiskers are twigs
         w=rp(up_([(s*.080,y0,.228),(s*.150,(y0*2+y1)/3+.020,.248),(s*.230,(y0+y1*2)/3+.010,.236),(s*.325,y1,z1)]),[.0105,.0085,.0070,.0024],.003,5);P['trunk']+=[solid(w,A(min(s*.06,s*.35),min(y0,y1)+UPY-.03,.16),A(max(s*.06,s*.35),max(y0,y1)+UPY+.05,.28),.0060,130,WH,ang=24,aow=0,bias=.25)]
 P['eyes']=[solid(lambda p:eyes(p)+.004,A(-.16,.40+UPY,.14),A(.16,.53+UPY,.26),.0050,260,GL,ang=16,aow=0,bias=9)]
-if FC['pupil']:
-    for s in(-1,1):    # a cut slit, its own thin piece so the edge stays clean
-        pc=A(s*.081,FC['ey']+UPY-.001,.188);P['eyes']+=[solid(lambda p,s=s,pc=pc:np.maximum(np.abs(eye[(s+1)//2](p)+.0025)-.0032,np.maximum((np.linalg.norm((p[:,:2]-pc[:2])/A(.0088,.0285),axis=1)-1)*.0088,pc[2]-p[:,2])),pc-A(.016,.036,.004),pc+A(.016,.036,.055),.0019,150,HO,ang=20,aow=0,bias=.5)]
+# the slit pupils move, so they are built in blcattree.js (trEyes), not here
 # ---- the crown: a wide low cloud with clean seams, ears, his curled pair on top, and loose leaves
 bl=[((0,.72,0),(.56,.22,.54))]
 for i in range(11):
