@@ -465,3 +465,8 @@ Models are now sculpted in Blender from Colin's sketches and descriptions. Enemy
 - Rainbow in duller colors so the weapon stands out in front of it; white outline on the weapon.
 - Open: whether the metal box below is too generic (Colin asked for changes).
 - Claude's proposal, not decided: turn the box into an old console TV (the plate becomes the screen, with dials and a speaker), because Colin's first house memory is sitting around a television, and the rainbow bands read like a TV test card. `docs/mystery-box-tv-idea.png` is drawn over Colin's sketch.
+
+### 13:50 — the mystery box is an old console TV
+
+- Colin: "I love the TV idea. Let's roll with it." Decided.
+- Color not decided. Claude's options are in `docs/mystery-box-colors.png`: A seafoam enamel with cream and brass (Claude's pick), B walnut, C gunmetal.
