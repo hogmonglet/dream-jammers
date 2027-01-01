@@ -494,3 +494,15 @@ Models are now sculpted in Blender from Colin's sketches and descriptions. Enemy
 
 - Colin's sketch: `docs/circus-tent-sketch-2027-01-01.png`. The middle inflates like a hot air balloon, and the flame gets bigger and brighter as the lamp on the ground is filled. The very top flaps around in the wind. The whole upper part should feel almost low gravity, held up by hot air.
 - Built the same day (`docs/circus-tent.jpg`), not yet reviewed. It replaces the old big top: about 40 m tall with the sketch's proportions, same spot, same two doors, upgrade fountain still inside. Claude's choices to check: empty, it slumps gray with a tiny pilot flame; color climbs from the ground up as the lamp fills; it only fully inflates, and the stars only come out, when the lamp is full; the burner coughs now and then and the whole top breathes with it; the BIG TOP sign is gone because the sketch has none; a matching back door; the bleachers turn red and cream.
+
+### 15:36 — tent notes
+
+- Colin: wants to see a more deflated empty version.
+- Colin: the half-filled stage looked bizarre, as if the flame through the fabric was superimposed. The bulb should look more deflated at that stage and puff up as the fire returns.
+- Colin: the stars around the tip lose their outlines.
+- Colin on the filled tent being seen glowing from the cul-de-sac: "Maybe! I don't see why not."
+
+### 15:40 — seating in the tent
+
+- Colin: remodel the stadium seating to fit the new floor, leave an opening so the player can walk to the upgrade fountain, and make sure it has collision.
+- Built (`docs/circus-tent.jpg`, `docs/tent-seating.jpg`), not yet reviewed. Empty: the bulb is a limp sack and the head hangs over the side of the crown. Color climbs the skirt first, then the bulb; only then does the fire return, the windows open and the bulb fill from the bottom up while the head lifts. Stars have no outline. A fully lit tent can be seen from the cul-de-sac; the Lights Out haze mutes it. Seating: two curved banks of four rows, solid, with an aisle over 4 m wide from door to door. Claude's choices: red and pink steps, cream benches, yellow trim and rail, blue ends.

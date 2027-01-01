@@ -114,3 +114,4 @@ Number font (Jan 1): done, so ignore the note above about `hdig.json`. `huddig.p
 ### Big top (2027-01-01)
 
 `art/blender-source/bltent.js`. `TNT.k` (0 to 1) follows the tent lamp and drives everything in `tentUpdate`; set `TNT.force` to preview a fill level. Skirt and crown are static with shader sway; the balloon skin, tail and smoke are rebuilt each frame (about 1.2 ms in the headless browser). Outer skin hides when the player is inside, inner skin is back-faces only, so the camera never gets blocked. Check the doors with `node probe.cjs tentdoors.js`.
+- Tent fill order lives in `bltent.js` as one 0-to-1 queue (`s` on each material): skirt to .40, bulb to .60, head to .78, tail to .93. `TNT.SA/S0/S1` set the seating aisle and radii for both the model and the collision. `node probe.cjs tentseats.js` walks a player in from both doors and into every bench.
