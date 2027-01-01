@@ -458,3 +458,9 @@ Models are now sculpted in Blender from Colin's sketches and descriptions. Enemy
 - Colin: keep the Lights Out line as the soft italic.
 - Colin: "Less is more. Just make sure the text that is there makes the interaction clear." Prompts are now `[F]  ACTION  PRICE`, with a second line only when the name doesn't say what you get.
 - Colin is designing a new mystery box (`docs/mystery-box-sketch-2027-01-01.png`): a riveted metal box with a dreamy cloud covering the top. When bought, the cloud lifts off and reveals a rainbow, which is the backdrop for the weapon preview while it cycles. Still in design; he asked for critique first. Don't build it yet.
+
+### 13:46 — mystery box, answers
+
+- The cloud is a mini representation of the subject's entire consciousness, so it can be a bit of a trickster: his mind is already playing tricks on him.
+- Rainbow in duller colors so the weapon stands out in front of it; white outline on the weapon.
+- Open: whether the metal box below is too generic (Colin asked for changes).
