@@ -439,3 +439,10 @@ Models are now sculpted in Blender from Colin's sketches and descriptions. Enemy
 - **Use is F, guns swap on the scroll wheel (Colin, Jan 1, 11:26 am):** replaces E for use and Claude's F for swapping. Every on-screen prompt now says F. E does nothing.
 - **Number font (Colin, Jan 1, 11:26 am):** his drawn 0 to 9, `docs/hud-numbers-2027-01-01.png`. Used for the round, zombies left, ammo and the 1 2 3 under the chain. In the cloud they are thickened to match his sketched 9; over the game they get a white fill and ink edge like his LEFT lettering (both Claude's calls).
 - **Font update (Colin, Jan 1, 11:45 am):** new sheet with a straighter 1 and a Q (the Q sits under the ultimate). He will write out the alphabet next; all caps (Claude's answer to his question).
+
+## 2027-01-01 12:46 — Colin's alphabet is the game's typeface
+
+- Colin drew A–Z (caps only) plus `% / - + . , : ' & [ ]` (`docs/hud-alphabet-2027-01-01.png`). With his number sheet it is now a real typeface, JamHand, used for gun names, prompts, pop-up messages, round banners, the mystery box and the game-over screen (`docs/hud-font.jpg`).
+- Claude's calls, to check: strokes thickened slightly so letters and numbers match; black edge, with a thin white rim on large text.
+- Not drawn yet: `!`, `?`, `( )`. These fall back to another font.
+- Left in other fonts on purpose: the soft italic "Lights Out" line and the signs in the town.

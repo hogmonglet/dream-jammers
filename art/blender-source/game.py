@@ -547,6 +547,16 @@ r("function ocTry(){if(S.dead","function ocTry(){if(BLZ.on||S.dead");
 r('<span class="k">click / Space</span>fire <span class="k">1 2 3</span>pistol, SMG, shotgun <span class="k">R</span>reload <span class="k">T</span>this panel. Debug: H hurt, N skip round, Z kill nearest, C colour returns, B boss sky.','<span class="k">click</span>fire <span class="k">wheel</span>swap gun <span class="k">R</span>reload <span class="k">V</span>melee <span class="k">F</span>use <span class="k">1 2 3</span>abilities <span class="k">Q</span>ultimate <span class="k">T</span>this panel. Testing: I next class, U fill color and ultimate, H hurt, N skip round, K kill nearest, L boss sky.')
 for a_,b_ in(("[E]","[F]"),("'E  ","'F  "),("HOLD E  ","HOLD F  ")):
     print('prompt',a_,s.count(a_));s=s.replace(a_,b_)
+# ---- Colin's typeface (jamfont.py), embedded, for everything the game says to the player
+import base64 as _b64
+r("const FONT=\"'Permanent Marker',","(function(){try{const f=new FontFace('JamHand',Uint8Array.from(atob('"+_b64.b64encode(open('jamhand.ttf','rb').read()).decode()+"'),c=>c.charCodeAt(0)).buffer);document.fonts.add(f);f.load().catch(()=>{})}catch(e){}})();\nconst FONT=\"'JamHand','Permanent Marker',")
+r("hx.strokeStyle=INK;hx.lineWidth=size*.2;hx.strokeText(s,0,0);hx.fillStyle=fill;hx.fillText(s,0,0);hx.strokeStyle='rgba(255,255,255,.55)';hx.lineWidth=1.4;hx.strokeText(s,-1.5,-1.5);hx.restore()}","if(size>30){hx.strokeStyle='rgba(255,255,255,.7)';hx.lineWidth=size*.17+3;hx.strokeText(s,0,0)}hx.strokeStyle=INK;hx.lineWidth=Math.max(3.5,size*.17);hx.strokeText(s,0,0);hx.fillStyle=fill;hx.fillText(s,0,0);hx.restore()}")
+r("x.font=\"700 18px 'Permanent Marker',sans-serif\"","x.font='20px '+FONT")
+r("x.font='bold 64px sans-serif';x.textAlign='center';x.fillStyle='#fff';x.strokeStyle=col;","x.font='72px '+FONT;x.textAlign='center';x.fillStyle='#fff';x.strokeStyle=col;")
+r("x.font='900 54px Arial Black,sans-serif';x.strokeText(a,256,56)","x.font='60px '+FONT;x.strokeText(a,256,56)")
+r("x.font='bold 30px sans-serif';x.strokeText(b,256,104)","x.font='34px '+FONT;x.strokeText(b,256,104)")
+r("x.font='900 46px Arial Black,sans-serif';x.textAlign='center';x.lineWidth=10;","x.font='54px '+FONT;x.textAlign='center';x.lineWidth=10;")
+r("if(rot)hx.rotate(rot);hx.font=size+'px '+FONT;if(maxW)","if(rot)hx.rotate(rot);size*=1.1;hx.font=size+'px '+FONT;if(maxW)")
 # ---- nothing may assume the ground is at height 0: INKCO stands on a 10 m hill
 import re
 s,n1=re.subn(r'\bzo\.hbY\|\|zo\.cy\|\|(1\.\d|1)(?!\d)',r'hbAt(zo,\1)',s)

@@ -102,3 +102,7 @@ Smooth finish for loose-triangle models (Dec 31, late): `softSkin` in `blsp.js` 
 Jan 1: enemies are back on the painted shading (`softMat` and `enmSoft` removed; `softSkin` stays for weapons). Keys go through `keyOf(e)`, which reads number keys by position so Shift+1 is still 1. `ocTry` does nothing while `BLZ.on`. When Colin's drawn digits arrive, put them in `hdig.json` (sets `bd` large, `sd` small), run `hudart.py`, and switch `hudAmmo` from `txt` to `huNum`. Only 9, 2 and 4 are his lettering so far. `art/tests/keyt.cjs` presses every key in a real browser (run it from the build folder).
 
 Number font (Jan 1): done, so ignore the note above about `hdig.json`. `huddig.py` cuts Colin's digits into `hud.json` (`nd` ink, `bd` heavy, `ob`/`of` outline and fill); run it after `hudart.py`. `huOut` draws them over the game. In code `keys.e` still means USE; `keyOf` maps the F key to it.
+
+### JamHand typeface (2027-01-01)
+
+`art/blender-source/jamfont.py` cuts the alphabet and number sheets in `docs/` into `jamhand.ttf`; rerun it, then `game.py`, when a sheet changes. `game.py` embeds the font and loads it with FontFace. Lowercase maps to caps. It replaces Permanent Marker, which was never embedded.
