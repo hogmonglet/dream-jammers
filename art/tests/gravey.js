@@ -1,0 +1,4 @@
+window.SIM=()=>{const E=window.__t;STEP(5);const o=[];
+o.push(E("(()=>{const r=[];for(const c of['tank','cat','psy','eng','tank','eng']){setClass(c);r.push(c+':'+HPK.X.filter(o=>o.m.visible).length)}return r.join()})()"));
+o.push(E(`(()=>{FLT.maxAlive=0;Z2.gateOpen=Z3.gateOpen=CDS.gateOpen=true;scene.updateMatrixWorld(true);const rc=new THREE.Raycaster(),D=new THREE.Vector3(0,-1,0);const g=[];Z3.G.traverse(m=>{if(m.isMesh)g.push(m)});const bad={};let n=0,nb=0;const names=g.map((m,i)=>i);const rows=[];for(let d=73;d<=119;d+=1){let s='';for(let u=-46;u<=8;u+=1){const w=z2w(u,d);rc.set(new THREE.Vector3(w.x,tH(w.x,w.z)+1.0,w.z),D);const h=rc.intersectObjects(g,false)[0];const e=h?h.point.y-tH(w.x,w.z):-9;n++;if(e>.10)nb++;s+=e<-.5?'v':e>.5?'#':e>.25?'3':e>.1?'2':e>.04?'1':'.'}rows.push(d+' '+s)}return n+' pts, over .10: '+nb+'\\n'+rows.join('\\n')})()`));
+return o}

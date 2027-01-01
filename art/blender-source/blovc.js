@@ -1,6 +1,6 @@
 
 // ================= OVERCLOCK (Z): he clamps down, then everything on him runs too fast at once. The collar snaps open like a dish, his eyes spiral, his hoses gulp, his wheels spin where he stands, and a bolt of sunlight jumps from his antenna to whatever he has built, wherever it is =================
-const OVC={a:-1,on:false,od:0,chg:0,fl:0,wind:.50,dur:9,uses:0,B:[],hum:0,kills:0};
+const OVC={a:-1,on:false,od:0,chg:0,fl:0,wind:.50,dur:9,skate:1.3,uses:0,B:[],hum:0,kills:0};
 Object.assign(SFXG,{oc_wind:2.0,oc_snap:3.2,oc_link:1.6,oc_hum:.55,oc_end:1.5,oc_ready:1.1});
 SFX.oc_wind=t=>{tn('weapons',t,.50,'sawtooth',60,520,.28);tn('weapons',t,.50,'square',120,1040,.06);for(let i=0;i<7;i++)nz('weapons',t+.48*(1-Math.pow(1-i/7,1.6)),.025,'bandpass',1400+i*260,900,6,.7)};
 SFX.oc_snap=t=>{nz('weapons',t,.10,'highpass',3200,1600,.8,.8);tn('weapons',t,.45,'sine',160,40,1.3,true);[392,587,784,1175].forEach((f,i)=>tn('weapons',t+.01*i,.75,i%2?'triangle':'sawtooth',f*.98,f*1.01,i%2?.34:.10))};

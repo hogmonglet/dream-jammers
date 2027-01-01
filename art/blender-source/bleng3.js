@@ -23,7 +23,7 @@ function oilTry(){if(!engOn()||S.dead||PERCH.on||M.vt>0||RND.phase==='fin')retur
 if(BLZ.on){const m0=moveStep;moveStep=function(dt,mx,mz,l){if(!EGH)return m0(dt,mx,mz,l);EK.inp=l>0;const on=oilOn(P.x,P.z)&&P.y<=P.gy+.08;OSL.on=on;
   if(OSL.a>=0&&OSL.a<OSL.W+OSL.D){const kc=keys.c;keys.c=false;DASHIN.req=null;const a=OSL.a;if(l>0){const wx=mx/l,wz=mz/l;let e=Math.atan2(OSL.dx*wz-OSL.dz*wx,OSL.dx*wx+OSL.dz*wz);e=clamp(e,-3.4*dt,3.4*dt);const c=Math.cos(e),s=Math.sin(e),x=OSL.dx*c-OSL.dz*s;OSL.dz=OSL.dx*s+OSL.dz*c;OSL.dx=x}
    const v=a<OSL.W?3+a/OSL.W*2:OSL.sp*(.72+.28*Math.min(1,(a-OSL.W)/.14));if(a>=OSL.W){M.vx=OSL.dx*v;M.vz=OSL.dz*v;M.fovK=Math.max(M.fovK,.62)}EK.mul=v/((keys.shift?MV.sprint:MV.walk)*CLASSES.eng.spd);const r=m0(dt,OSL.dx,OSL.dz,1);keys.c=kc;const s2=Math.hypot(M.vx,M.vz);if(s2>1&&a>OSL.W+.2){OSL.dx+=(M.vx/s2-OSL.dx)*.0;}return r}
-  EK.mul+=((on?OSL.glide:1)-EK.mul)*Math.min(1,dt*8);return m0(dt,mx,mz,l)};
+  EK.mul+=((on?OSL.glide:OVC.on?OVC.skate:1)-EK.mul)*Math.min(1,dt*8);return m0(dt,mx,mz,l)};
  const m1=meleeAttack;meleeAttack=function(){if(engOn()&&OSL.a>=0&&OSL.a<OSL.W+OSL.D*.6)return;return m1()}}
 // tucks down, throws the free arm back, and stands up out of it as they cut
 function oilPose(o){const a=OSL.a,T=OSL.W+OSL.D,w=poB(0,.05,.09,.15,a),k=poB(.09,.17,T-.08,T+.16,a),e=poB(T-.06,T+.06,T+.12,OSL.end,a),r=.012*Math.sin(S.time*57)*EK.fl;o.cr+=.12*w+.15*k+.03*e;o.x+=.10*w-.58*k+.24*e;o.hx+=-.10*w+.48*k-.16*e;o.z+=clamp((CHA.yr||0)*.05,-.3,.3)*k+r;o.y+=.10*k;if(k+w>.05){o.la=1;o.lx=-.72;o.ly=.16+.12*k+r*2;o.lz=.14+.38*k}else if(e>.05){o.la=e;o.lx=-.80;o.ly=.42;o.lz=-.18}o.sh+=.02*w}

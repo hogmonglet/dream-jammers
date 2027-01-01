@@ -65,8 +65,8 @@ function engAnim(dt,mv,busy){const o=_engo,t=S.time,ph=CHA.ph,rk=CHA.runK;for(co
  EK.fl=sm(EK.fl,bo&&OSL.a>OSL.W&&OSL.a<OSL.W+OSL.D?1:0,bo?26:12);
  const sw=ENW.a>=0||ENW.out>0||ENW.put>=0,act=OVC.a>=0||busy||sw||bo||mv>.12||S.hurtT>0||S.dead;EI.still=act?0:EI.still+dt;
  // free arm pumps across him like a speed skater's
- if(!sw&&!busy&&am>.2&&CHM[S.w]&&!CHM[S.w].bow){const q=am*Math.min(1,shwK()*1.4);if(q>.2){o.la=q;o.lx=-.52+.16*Math.max(0,-S1)-.10*Math.max(0,S1);o.ly=.02+.16*Math.abs(S1)*(.5+.5*rk);o.lz=.04+(.42*S1)*(.55+.45*rk)}}
- if(!sw&&!busy&&mv<.3&&CHM[S.w]&&!CHM[S.w].bow){o.la=.95;o.lx=-.66;o.ly=-.10+.02*Math.sin(t*1.3);o.lz=-.12}
+ if(!sw&&!busy&&am>.2&&CHM[S.w]&&!CHM[S.w].bow&&!CHM[S.w].tst){const q=am*Math.min(1,shwK()*1.4);if(q>.2){o.la=q;o.lx=-.52+.16*Math.max(0,-S1)-.10*Math.max(0,S1);o.ly=.02+.16*Math.abs(S1)*(.5+.5*rk);o.lz=.04+(.42*S1)*(.55+.45*rk)}}
+ if(!sw&&!busy&&mv<.3&&CHM[S.w]&&!CHM[S.w].bow&&!CHM[S.w].tst){o.la=.95;o.lx=-.66;o.ly=-.10+.02*Math.sin(t*1.3);o.lz=-.12}
  if(act){EI.id=-1;EI.wait=1.4+Math.random()*1.4}else{const near=EI.still>1.1&&ZS.some(z=>!z.dead&&!z.gone&&Math.hypot(z.x-P.x,z.z-P.z)<9);if(EI.id<0){EI.wait-=dt;if(EI.wait<=0&&EI.still>1.8&&!near){let k;do{k=Math.floor(Math.random()*EIDLE.length)}while(k===EI.last);if(EI.n===0)k=0;EI.n++;EI.id=EI.last=k;EI.it=0;EI.ev=-1}}if(EI.id>=0){EI.it+=dt;const D=EIDLE[EI.id],u=EI.it/D.d;if(u>=1||near){EI.id=-1;EI.wait=1.6+Math.random()*2.4}else D.f(u,o)}}
  enWrench(o,dt);if(bo)oilPose(o);if(OVC.a>=0)ocPose(o);
  const hot=ENW.a>=0||bo||OVC.a>=0&&OVC.a<1.1,K=hot?560:act?240:95,C=hot?34:act?22:14;for(const k of['cr','x','y','z','hx','hy','hz','sh','br','lu'])for(let i=0;i<2;i++){const h=Math.min(dt,.05)/2;PO.v[k]=(PO.v[k]||0)+((o[k]-PO[k])*K-(PO.v[k]||0)*C)*h;PO[k]+=PO.v[k]*h}

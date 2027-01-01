@@ -105,5 +105,5 @@ def spoon(p):
     h=np.maximum(h,np.maximum(-y-.0,y-.80));c=A(0,.925,0);q=p-c;ro=np.where(q[:,1]>0,.165,.185);e=(np.sqrt((q[:,0]/.118)**2+(q[:,1]/ro)**2+(q[:,2]/.062)**2+1e-9)-1)*.062;ei=(np.sqrt((q[:,0]/.101)**2+(q[:,1]/(ro-.018))**2+((q[:,2]+.016)/.060)**2+1e-9)-1)*.060
     bw=np.maximum(np.maximum(e,-ei),-(q[:,2]+.004)-.0*q[:,1]);return smin(h,bw,.018)
 P('spoon',spoon,SV,(-.14,-.02,-.08),(.14,1.11,.08),.0082,1500,fld=[(lambda p:9*(np.abs(p[:,2])<.003)+np.abs(np.sqrt((p[:,0]/.012)**2+((p[:,1]-.035)/.022)**2+1e-9)-1)*.012-.003,lbl(SV,1),.007)],ang=13)
-NAME='ps';HIM=(PK,LP,GN,SV);SMO={}
-exec(open('/home/claude/bl/wtail.py').read().replace('else:V,T=mesh(f,lo,hi,vx,tg)','else:print("[",g_,n,"]",flush=True);V,T=mesh(f,lo,hi,vx,tg)'))
+NAME='ps';SMOOTH={'body':(.80,1.15),'pod':(.8,1.2),'spoon':(.85,1.3)}
+exec(open('/home/claude/bl/wsmooth.py').read())
