@@ -1,8 +1,9 @@
+# glyph 10 is the Q
 # Colin's hand-drawn numbers (docs/hud-numbers-2027-01-01.png) into hud.json: nd = plain ink, bd = the same shapes heavier for the cloud, ob/of = outline and fill for numbers that sit on the game itself
 import numpy as np,base64,io,json
 from PIL import Image;from scipy import ndimage as N
 a=np.asarray(Image.open('/home/claude/dream-jammers/docs/hud-numbers-2027-01-01.png').convert('RGBA')).astype(float)
-al=a[...,3]/255*(1-np.clip((a[...,:3].max(2)-40)/170,0,1));l,n=N.label(al>.4,np.ones((3,3)));ob=[(o[1].start,o,i+1) for i,o in enumerate(N.find_objects(l)) if (l[o]==i+1).sum()>40];ob.sort(key=lambda t:t[0]);assert len(ob)==10
+al=a[...,3]/255*(1-np.clip((a[...,:3].max(2)-40)/170,0,1));l,n=N.label(al>.4,np.ones((3,3)));ob=[(o[1].start,o,i+1) for i,o in enumerate(N.find_objects(l)) if (l[o]==i+1).sum()>40];ob.sort(key=lambda t:t[0]);assert len(ob)==11
 U=3;PAD=16;D=json.load(open('hud.json'))
 def enc(m,v):
     A=Image.fromarray((np.clip(m,0,1)*255).astype(np.uint8));A=A.resize((round(A.width*.62),round(A.height*.62)),Image.LANCZOS);b=io.BytesIO();Image.merge('LA',[Image.fromarray(np.full((A.height,A.width),v,np.uint8)),A]).save(b,'PNG',optimize=True);return base64.b64encode(b.getvalue()).decode()
