@@ -470,3 +470,10 @@ Models are now sculpted in Blender from Colin's sketches and descriptions. Enemy
 
 - Colin: "I love the TV idea. Let's roll with it." Decided.
 - Color not decided. Claude's options are in `docs/mystery-box-colors.png`: A seafoam enamel with cream and brass (Claude's pick), B walnut, C gunmetal.
+
+### 13:57 — mystery box: gray that floods with color, and a beam
+
+- Colin likes the box sitting gray until it's bought, then flooding with color. Claude took that as the seafoam scheme; not confirmed in words.
+- Colin: a rainbow beam comes down from the sky to help players find the box, like COD Zombies.
+- Colin asked Claude to rough out the closed view: `docs/mystery-box-closed-rough.png` (asleep, paid, open), made from his own cloud and box. Claude's additions, not reviewed: the sleeping and startled faces, rainbow leaking under the cloud, color flooding from the top down.
+- Open: whether the box moves around the map, COD-style. It has one fixed spot now.
