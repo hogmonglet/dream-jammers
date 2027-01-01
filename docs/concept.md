@@ -506,3 +506,9 @@ Models are now sculpted in Blender from Colin's sketches and descriptions. Enemy
 
 - Colin: remodel the stadium seating to fit the new floor, leave an opening so the player can walk to the upgrade fountain, and make sure it has collision.
 - Built (`docs/circus-tent.jpg`, `docs/tent-seating.jpg`), not yet reviewed. Empty: the bulb is a limp sack and the head hangs over the side of the crown. Color climbs the skirt first, then the bulb; only then does the fire return, the windows open and the bulb fill from the bottom up while the head lifts. Stars have no outline. A fully lit tent can be seen from the cul-de-sac; the Lights Out haze mutes it. Seating: two curved banks of four rows, solid, with an aisle over 4 m wide from door to door. Claude's choices: red and pink steps, cream benches, yellow trim and rail, blue ends.
+
+### 16:03 — climbable seats, carnival pass
+
+- Colin: players should be able to run up the tent seats, and zombies need to be able to follow.
+- Colin: Claude takes a pass at the plain boxes around the carnival; he'll comment or sketch over it after.
+- Built the same day (`docs/carnival-pass.jpg`): Claude's first pass, for Colin to comment on or draw over. None of it is approved yet. Seats: the rows are real ground, so players and zombies both run up; the four ends are low walls you can vault. Carnival, in the big top's language (striped cloth, jagged yellow trim, balls with curly tails, candy-stripe poles): cup booth with prizes, barred wagon on sunburst wheels, fireworks stand with a giant rocket on the roof, Ferris wheel with little balloon cars, pennants and lamp poles, circus drums instead of crates, smaller tents and a roller coaster on the horizon instead of boxes. Everything sits gray and sagging until lit. The coaster starts running once about half the carnival is restored; its front car has a worried face. Interaction markers show what you get instead of a cube.

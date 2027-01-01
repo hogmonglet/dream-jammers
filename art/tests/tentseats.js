@@ -1,7 +1,6 @@
-(()=>{const E=window.__t;return E(`(()=>{const o={};gateLift();for(const Z of [Z2,Z3,Z4]){Z.gateOpen=true;if(Z.box)Z.box.hw=Z.box.hd=0}navBake();const c=z2w(-60,17),f=z2w(-60,18),a0=Math.atan2(f.x-c.x,f.z-c.z);
-// walk a player from outside each door to the fountain, and into the seats from the ring, in small steps
-const walk=(a,r0,r1)=>{const q={x:c.x+Math.sin(a0+a)*r0,z:c.z+Math.cos(a0+a)*r0};const tx=c.x+Math.sin(a0+a)*r1,tz=c.z+Math.cos(a0+a)*r1;for(let i=0;i<400;i++){const dx=tx-q.x,dz=tz-q.z,d=Math.hypot(dx,dz);if(d<.06)break;q.x+=dx/d*.05;q.z+=dz/d*.05;pushBoxes(q,200)}return +Math.hypot(q.x-c.x,q.z-c.z).toFixed(2)};
-o.doorIn=[0,.15,-.15].map(a=>walk(a,13,3));o.backIn=[3.14,3.0,-3.0].map(a=>walk(a,13,3));o.intoSeats=[];for(let k=-7;k<=7;k++)for(const s of[1]){const a=k*.2+1.571*1;o.intoSeats.push(walk(a,4.2,9))}o.intoSeatsL=[];for(let k=-5;k<=5;k++)o.intoSeatsL.push(walk(-1.571+k*.2,4.2,9));
-// widest clear aisle at each radius
-o.aisle=[5.7,7.5,9].map(r=>{let w=0;for(let x=-4;x<=4;x+=.05){const q={x:c.x+Math.sin(a0)*r+Math.cos(a0)*x,z:c.z+Math.cos(a0)*r-Math.sin(a0)*x},p={x:q.x,z:q.z};pushBoxes(p,200);if(Math.hypot(p.x-q.x,p.z-q.z)<1e-3)w+=.05}return w.toFixed(1)});
-let n=0,m=0;for(let k=0;k<40;k++){const a=k/40*6.283,i=navI(c.x+Math.sin(a)*4.5,c.z+Math.cos(a)*4.5);n++;m+=NAV.free[i]}o.ringNav=m+'/'+n;o.use=[3.1,3.3].map(r=>r<3.4);return o})()`)})()
+(()=>{const E=window.__t;return E(`(()=>{const o={};gateLift();for(const Z of [Z2,Z3,Z4]){Z.gateOpen=true;if(Z.box)Z.box.hw=Z.box.hd=0}navBake();const c={x:TNT.wx,z:TNT.wz},a0=TNT.fa;
+o.h=[5,5.6,6,6.5,7,7.5,8,8.6,9.2].map(r=>tH(c.x+Math.sin(a0+1.57)*r,c.z+Math.cos(a0+1.57)*r).toFixed(2)).join(' ');
+const walk=(a,r0,r1)=>{const q={x:c.x+Math.sin(a0+a)*r0,z:c.z+Math.cos(a0+a)*r0};const tx=c.x+Math.sin(a0+a)*r1,tz=c.z+Math.cos(a0+a)*r1;for(let i=0;i<400;i++){const dx=tx-q.x,dz=tz-q.z,d=Math.hypot(dx,dz);if(d<.06)break;q.x+=dx/d*.05;q.z+=dz/d*.05;pushBoxes(q,200)}return Math.hypot(q.x-c.x,q.z-c.z).toFixed(1)+'@'+tH(q.x,q.z).toFixed(1)};
+o.up=[];for(let k=-5;k<=5;k++)o.up.push(walk(1.571+k*.2,4.2,9.1));o.door=[walk(0,13,3),walk(3.14,13,3)];
+// live zombies: player on the top row, they start outside the front door
+S.god=true;P.x=c.x+Math.sin(a0+1.57)*9;P.z=c.z+Math.cos(a0+1.57)*9;P.y=tH(P.x,P.z);o.nav=NAV.free[navI(P.x,P.z)];let tri=0,dr=0;Z4.G.traverse(m=>{if(m.isMesh&&m.geometry){const g=m.geometry;tri+=(g.index?g.index.count:g.attributes.position.count)/3*(m.count||1);dr++}});o.tri=tri;o.dr=dr;let tt=0;TNT.A.W.traverse(m=>{if(m.isMesh){const g=m.geometry;tt+=(g.index?g.index.count:g.attributes.position.count)/3}});o.tentTri=tt;return o})()`)})()

@@ -586,15 +586,37 @@ r("if(d<=BOXC.near+.4&&(BX.st==='idle'||BX.st==='offer')){hx.save();hx.translate
 r("txt('MYSTERY BOX',0,-34,38,'#8ff0ff','center',0,520);txt(ok?'[F]  OPEN   '+BOXC.cost+' COLOR':'NEED  '+BOXC.cost+' COLOR',0,10,40,ok?YEL:DANGER,'center',0,520)","txt('[F]  MYSTERY BOX  '+BOXC.cost+' COLOR',0,-22,36,ok?YEL:DANGER,'center',0,620)")
 r("else if(BX.st==='cycling'&&d<=BOXC.near+3)","else if(!BLZ.on&&BX.st==='cycling'&&d<=BOXC.near+3)")
 # ---- Colin's big top
-i=s.index("  for(const[h,y,par]of[[1.1,.55,Z4.G],[2.7,2.45,top]])");j=s.index("  for(let k=0;k<26;k++){const a=(k+.5)/26*6.283",i);s=s[:i]+"  TNT.A=tentBuild(Z4.G,top,TU,-TD,b);{const w=z2w(TU,TD);TNT.wx=w.x;TNT.wz=w.z}for(let k=0;k<12;k++){const a=(k+.5)/12*6.283;col(TU+Math.sin(a)*11.5,TD+Math.cos(a)*11.5,0,.34,.34,{obs:true,h:.9})}\n"+s[j:]
+i=s.index("  for(const[h,y,par]of[[1.1,.55,Z4.G],[2.7,2.45,top]])");j=s.index("  for(let k=0;k<26;k++){const a=(k+.5)/26*6.283",i);s=s[:i]+"  TNT.A=tentBuild(Z4.G,top,TU,-TD,b);{const w=z2w(TU,TD);TNT.wx=w.x;TNT.wz=w.z;const w2=z2w(TU,TD+1);TNT.fa=Math.atan2(w2.x-w.x,w2.z-w.z)}for(let k=0;k<12;k++){const a=(k+.5)/12*6.283;col(TU+Math.sin(a)*11.5,TD+Math.cos(a)*11.5,0,.34,.34,{obs:true,h:.9})}\n"+s[j:]
 r("const u=TU+sa*R,d=TD+ca*R;col(u,d,-a,1.35,.45,{obs:true,h:9})","const u=TU+sa*9.9,d=TD+ca*9.9;col(u,d,-a,1.35,.45,{obs:true,h:9})")
 i=s.index("  const sg=sign('BIG TOP',5,'#ffe08a')");j=s.index("\n",i);s=s[:i]+s[j+1:]
 i=s.index("  const bl=cMat(0x6a6e7c);b.mats.push([bl,bl.color.clone(),new THREE.Color(0xf2d9a0)])");j=s.index("  const stg=mk(",i)
-s=s[:i]+"  // solid seating: thin slabs fanned round each bank, ends kept clear of the aisle\n  for(const sd of[1,-1])for(let k=0;k<11;k++){const st=(Math.PI-2*TNT.SA)/11,a=sd*(TNT.SA+(k+.5)*st),r=(TNT.S0+TNT.S1)/2;col(TU+Math.sin(a)*r,TD+Math.cos(a)*r,-a,1.0,(TNT.S1-TNT.S0)/2+.38,{obs:true,h:9,top:1.7})}\n"+s[j:]
+s=s[:i]+"  // seats are ground (seatH); only the four ends are walls, low enough to vault\n  for(const e of[1,-1])for(const f of[0,1]){const a=e*(f?Math.PI-TNT.SA:TNT.SA),r0=TNT.S0+1.1,r=(r0+TNT.S1)/2;col(TU+Math.sin(a)*r,TD+Math.cos(a)*r,-a,.30,(TNT.S1-r0)/2+.25,{obs:true,h:1.5})}\n"+s[j:]
 r("return Math.hypot(x-w.x,z-w.z)<R+.2}});","return Math.hypot(x-w.x,z-w.z)<10.2}});")
 r("(function buildCarnival(){",open('/home/claude/bl/bltent.js').read()+"(function buildCarnival(){")
 r("sinkUpdate(dt,t);z34Update(dt,t);","sinkUpdate(dt,t);z34Update(dt,t);tentUpdate(dt,t);")
 r("Object.assign(SFX,{bxPop(t){","Object.assign(SFX,{tentUp(t){nz('ui',t,2.2,'bandpass',180,1100,.8,.5,true);tn('ui',t,1.8,'sine',70,190,.5,true);[392,494,587,784].forEach((f,i)=>tn('ui',t+.7+i*.11,.9,'triangle',f,f,.14,true))},tentBurn(t,g=1){nz('ui',t,1.5,'lowpass',900,220,.7,.34*g,true)},bxPop(t){")
+# ---- carnival pass
+r("TERR.ext=(x,z)=>{if(z<100)return 0;","TERR.ext=(x,z)=>{if(z<100)return seatH(x,z);")
+r("function tentUpdate(",open('/home/claude/bl/blcarn.js').read()+"const ZVIS=()=>CARN.Z&&CARN.Z.G.visible;\nfunction tentUpdate(")
+r("z34Update(dt,t);tentUpdate(dt,t);","z34Update(dt,t);tentUpdate(dt,t);carnUpdate(dt,t);")
+i=s.index("(function buildCarnival(){");c0=s[i:];
+def q(a,b):
+    global c0
+    assert c0.count(a)>=1,a[:80];c0=c0.replace(a,b,1)
+q("box(pole,.16,4.6,.16,u,2.3,d);","")
+q("p(bm,7,1.05,.5,0,.52,1.7);p(bm,7,3,.3,0,1.5,-1.8);p(bm,.3,3,4,-3.4,1.5,0);p(bm,.3,3,4,3.4,1.5,0);p(rm,7.8,.3,4.8,0,3.15,.1);","")
+q("for(const s of[-2,0,2])for(let r=0;r<3;r++)for(let k=0;k<3-r;k++)p(cup,.24,.28,.24,s+(k-(2-r)/2)*.28,1.25+r*.29,-1.1);p(dkm,6.4,1.1,.6,0,.55,-1.1);","")
+q("sg.position.set(sq[0],3.75,-sq[1])","sg.position.set(sq[0],3.86,-sq[1]);sg.scale.setScalar(.72)")
+q("p(bm,6.6,2.5,2.8,0,2.1,0);p(rm,7.1,.3,3.3,0,3.5,0);p(wm,5.4,1.5,.08,0,2.2,1.43);for(let k=0;k<9;k++)p(rm,.09,1.6,.1,-2.6+k*.65,2.2,1.5);","")
+q("for(const sx of[-2.3,2.3])for(const sz of[-1.5,1.5]){const a=b.loc(sx,sz),t=new THREE.Mesh(new THREE.TorusGeometry(.62,.12,6,16),rm);t.position.set(a[0],.7,-a[1]);t.rotation.y=b.ry;Z4.G.add(t)}","")
+q("p(bm,6,1,.5,0,.5,1.6);p(bm,6,2.9,.3,0,1.45,-1.7);for(const s of[-1,1])p(bm,.25,2.9,3.6,s*2.9,1.45,0);p(rm,6.8,.3,4.8,0,3,0);","")
+q("for(let k=0;k<7;k++)p(rk,.16,.7+.3*(k%3),.16,-2.4+k*.8,1.4,1.5);","")
+q("box(dkm,1.6,.9,1,u,.45,d,.4);","")
+# carnival markers: what you get, not a cube
+q("(g,m)=>{bx(g,m,.45,.45,.45,0,0,0).rotation.set(.6,.6,0)}","(g,m)=>{const A=(ge,x,y,z,rx,rz)=>{const o=new THREE.Mesh(ge,m);o.position.set(x,y,z);o.rotation.set(rx||0,0,rz||0);g.add(o)};if(id==='game')for(const[x,y]of[[-.17,-.2],[.17,-.2],[0,.12]])A(new THREE.CylinderGeometry(.17,.13,.30,14),x,y,0);else if(id==='wag'){A(new THREE.TorusGeometry(.32,.06,8,26),0,0,0);for(let i=0;i<4;i++)A(new THREE.CylinderGeometry(.035,.035,.62,8),0,0,0,0,i*Math.PI/4);A(new THREE.SphereGeometry(.10,12,8),0,0,0)}else if(id==='fwk'){A(new THREE.CylinderGeometry(.13,.13,.5,16),0,-.04,0,0,-.5);A(new THREE.ConeGeometry(.19,.28,16),.18,.30,0,0,-.5);A(new THREE.CylinderGeometry(.02,.02,.7,6),-.16,-.28,0,0,-.5)}else{A(new THREE.SphereGeometry(.28,18,14),0,.12,0);A(new THREE.CylinderGeometry(.13,.09,.16,12),0,-.36,0);for(const s of[-1,1])A(new THREE.CylinderGeometry(.014,.014,.26,5),s*.12,-.20,0,0,s*.12)}}")
+for x in("0xc9a27e","0xb08a5a","0x8fa3c9","0x9fb07a"):q("patch:"+x,"patch:0xb98a5c")
+a=c0.index(" // skyline edge\n [[-60,-4,26,6]");b=c0.index("\n K.flush()",a);c0=c0[:a]+" CARN.Z=Z4;carnBuild(Z4,bulbs,dirt,ring);"+c0[b:]
+s=s[:i]+c0
 # ---- nothing may assume the ground is at height 0: INKCO stands on a 10 m hill
 import re
 s,n1=re.subn(r'\bzo\.hbY\|\|zo\.cy\|\|(1\.\d|1)(?!\d)',r'hbAt(zo,\1)',s)
