@@ -585,6 +585,16 @@ r("let q0='medium';try{q0=localStorage",open('/home/claude/bl/blbox.js').read()+
 r("if(d<=BOXC.near+.4&&(BX.st==='idle'||BX.st==='offer')){hx.save();hx.translate(cx,cy+f.ry*.36);","if(d<=BOXC.near&&(BX.st==='idle'||BX.st==='offer')){hx.save();hx.translate(cx,BLZ.on?VH*.80:cy+f.ry*.36);")
 r("txt('MYSTERY BOX',0,-34,38,'#8ff0ff','center',0,520);txt(ok?'[F]  OPEN   '+BOXC.cost+' COLOR':'NEED  '+BOXC.cost+' COLOR',0,10,40,ok?YEL:DANGER,'center',0,520)","txt('[F]  MYSTERY BOX  '+BOXC.cost+' COLOR',0,-22,36,ok?YEL:DANGER,'center',0,620)")
 r("else if(BX.st==='cycling'&&d<=BOXC.near+3)","else if(!BLZ.on&&BX.st==='cycling'&&d<=BOXC.near+3)")
+# ---- Colin's big top
+i=s.index("  for(const[h,y,par]of[[1.1,.55,Z4.G],[2.7,2.45,top]])");j=s.index("  for(let k=0;k<26;k++){const a=(k+.5)/26*6.283",i);s=s[:i]+"  TNT.A=tentBuild(Z4.G,top,TU,-TD,b);{const w=z2w(TU,TD);TNT.wx=w.x;TNT.wz=w.z}for(let k=0;k<12;k++){const a=(k+.5)/12*6.283;col(TU+Math.sin(a)*11.5,TD+Math.cos(a)*11.5,0,.34,.34,{obs:true,h:.9})}\n"+s[j:]
+r("const u=TU+sa*R,d=TD+ca*R;col(u,d,-a,1.35,.45,{obs:true,h:9})","const u=TU+sa*9.9,d=TD+ca*9.9;col(u,d,-a,1.35,.45,{obs:true,h:9})")
+i=s.index("  const sg=sign('BIG TOP',5,'#ffe08a')");j=s.index("\n",i);s=s[:i]+s[j+1:]
+r("const bl=cMat(0x6a6e7c);b.mats.push([bl,","const rz=cMat(0x4a4e5c);b.mats.push([rz,rz.color.clone(),new THREE.Color(0xe0506e)]);/* risers */const bl=cMat(0x6a6e7c);b.mats.push([bl,")
+r("s*Math.PI+Math.PI/2+.36,Math.PI-.72),dkm);","s*Math.PI+Math.PI/2+.36,Math.PI-.72),rz);")
+r("return Math.hypot(x-w.x,z-w.z)<R+.2}});","return Math.hypot(x-w.x,z-w.z)<10.2}});")
+r("(function buildCarnival(){",open('/home/claude/bl/bltent.js').read()+"(function buildCarnival(){")
+r("sinkUpdate(dt,t);z34Update(dt,t);","sinkUpdate(dt,t);z34Update(dt,t);tentUpdate(dt,t);")
+r("Object.assign(SFX,{bxPop(t){","Object.assign(SFX,{tentUp(t){nz('ui',t,2.2,'bandpass',180,1100,.8,.5,true);tn('ui',t,1.8,'sine',70,190,.5,true);[392,494,587,784].forEach((f,i)=>tn('ui',t+.7+i*.11,.9,'triangle',f,f,.14,true))},tentBurn(t,g=1){nz('ui',t,1.5,'lowpass',900,220,.7,.34*g,true)},bxPop(t){")
 # ---- nothing may assume the ground is at height 0: INKCO stands on a 10 m hill
 import re
 s,n1=re.subn(r'\bzo\.hbY\|\|zo\.cy\|\|(1\.\d|1)(?!\d)',r'hbAt(zo,\1)',s)

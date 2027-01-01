@@ -4,7 +4,7 @@ const MBX={spot:0,buys:0,stay:[3,6],max:95,cy:1.40,cv:0,flood:0,face:'',turn:0,r
  // every spot has his back to a wall and open ground in front, so you meet him face to face (Colin, Jan 1)
  spots:[{x:-20.21,z:-.13,ry:1.646,on:()=>true},{x:-2.47,z:24.51,ry:4.564,on:()=>true},{x:-23.79,z:4.47,ry:.076,on:()=>true},{x:-18.97,z:-18.01,ry:-.598,on:()=>true},
   {x:17.84,z:46.01,ry:6.132,on:()=>CDS.gateOpen},{x:-17.34,z:53.44,ry:6.132,on:()=>CDS.gateOpen},
-  {x:24.53,z:120.48,ry:7.702,on:()=>Z2.gateOpen},{x:40.02,z:140.36,ry:2.99,on:()=>Z2.gateOpen},{x:57.27,z:45.06,ry:4.561,on:()=>Z3.gateOpen},{x:77.60,z:43.19,ry:1.419,on:()=>Z3.gateOpen}]};
+  {x:24.53,z:120.48,ry:7.702,on:()=>Z2.gateOpen},{x:40.02,z:140.36,ry:2.99,on:()=>Z2.gateOpen},{x:54.83,z:46.05,ry:4.864,on:()=>Z3.gateOpen},{x:79.32,z:48.75,ry:1.199,on:()=>Z3.gateOpen}]};
 const MBB=(function(){if(!BLZ.on)return null;
  for(const o of MB.g.children)o.visible=false;const V=THREE.Vector3,N=new THREE.Group();MB.g.add(N);
  // ---- body: every part carries two colours, the real one and the drained one; the shader floods from one to the other
@@ -126,7 +126,7 @@ Object.assign(SFX,{bxPop(t){tn('ui',t,.20,'sine',180,760,.4,true);nz('ui',t+.02,
  bxWink(t){tn('ui',t,.10,'triangle',1180,1580,.22,true);tn('ui',t+.07,.35,'sine',2100,2120,.12,true)},
  bxGrab(t){nz('ui',t,.18,'lowpass',900,260,1,.45);tn('ui',t,.16,'sine',170,90,.4)},
  bxUp(t){nz('ui',t,1.9,'bandpass',260,1900,.9,.30,true);tn('ui',t,1.5,'sine',140,620,.16,true)},
- bxDown(t){nz('ui',t,1.5,'bandpass',1700,240,.9,.25,true);tn('ui',t,1.5,'sine',640,150,.13,true)}});Object.assign(SFXG,{bxPop:1.3,bxYawn:1.6,bxWink:1.2,bxGrab:1.5,bxUp:1.3,bxDown:1.2});
+ bxDown(t){nz('ui',t,1.5,'bandpass',1700,240,.9,.25,true);tn('ui',t,1.5,'sine',640,150,.13,true)}});Object.assign(SFXG,{tentUp:1.4,tentBurn:1.2,bxPop:1.3,bxYawn:1.6,bxWink:1.2,bxGrab:1.5,bxUp:1.3,bxDown:1.2});
 boxInteract=function(){if(S.dead||boxDist()>BOXC.near)return;
  if(BX.st==='idle'){if(CB.amt<BOXC.cost){BX.deny=.8;MBX.deny=1.3;sfx('boxDeny');return}cbSpend(BOXC.cost);
   BX.st='cycling';BX.t=0;BX.tickT=0;BX.show=-1;BX.item=POOLIDX[Math.random()*POOLIDX.length|0];MBX.buys++;{const h=MBX.spots[MBX.spot].ry,a=Math.atan2(P.x-BOXC.x,P.z-BOXC.z)-h;MBX.want=h+clamp(Math.atan2(Math.sin(a),Math.cos(a)),-.22,.22)}MBX.sqv=-5;sfx('bxPop');sfx('boxOpen')}

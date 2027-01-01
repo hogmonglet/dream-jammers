@@ -489,3 +489,8 @@ Models are now sculpted in Blender from Colin's sketches and descriptions. Enemy
 - Colin: 3 to 6 buys before he leaves "seems right to me."
 - Colin: box locations should be places where you can only really walk up to him face to face.
 - Now ten spots, each with his back to a wall and open ground in front (`docs/mystery-box-spots.jpg`): four in the cul-de-sac, two on the strip, two in the graveyard (one at THE SUBJECT headstone), two at the big top. Replaces the nine open spots. Claude's choices: the exact spots; he turns only slightly toward the buyer now; he goes up to 95 m from the player.
+
+### 15:04 — circus tent redesign
+
+- Colin's sketch: `docs/circus-tent-sketch-2027-01-01.png`. The middle inflates like a hot air balloon, and the flame gets bigger and brighter as the lamp on the ground is filled. The very top flaps around in the wind. The whole upper part should feel almost low gravity, held up by hot air.
+- Built the same day (`docs/circus-tent.jpg`), not yet reviewed. It replaces the old big top: about 40 m tall with the sketch's proportions, same spot, same two doors, upgrade fountain still inside. Claude's choices to check: empty, it slumps gray with a tiny pilot flame; color climbs from the ground up as the lamp fills; it only fully inflates, and the stars only come out, when the lamp is full; the burner coughs now and then and the whole top breathes with it; the BIG TOP sign is gone because the sketch has none; a matching back door; the bleachers turn red and cream.

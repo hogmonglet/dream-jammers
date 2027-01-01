@@ -110,3 +110,7 @@ Number font (Jan 1): done, so ignore the note above about `hdig.json`. `huddig.p
 ### Mystery box (2027-01-01)
 
 `art/blender-source/blbox.js` replaces the old box (the old meshes stay hidden in `MB.g`). Settings are in `MBX`: `stay` (fewest and most buys before he leaves), `spots`, `max` (how far he'll go from the player), `RC` (rainbow colors). `FACES` holds the face drawings, measured against the front lobe. `boxPic(i)` photographs a gun model and cuts the white outline. `navBake(x,z,r)` can now rebake a small patch. Stress test: `node probe.cjs boxt.js` in `art/tests` (wants `bad: []`).
+
+### Big top (2027-01-01)
+
+`art/blender-source/bltent.js`. `TNT.k` (0 to 1) follows the tent lamp and drives everything in `tentUpdate`; set `TNT.force` to preview a fill level. Skirt and crown are static with shader sway; the balloon skin, tail and smoke are rebuilt each frame (about 1.2 ms in the headless browser). Outer skin hides when the player is inside, inner skin is back-faces only, so the camera never gets blocked. Check the doors with `node probe.cjs tentdoors.js`.
