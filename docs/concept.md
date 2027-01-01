@@ -464,3 +464,4 @@ Models are now sculpted in Blender from Colin's sketches and descriptions. Enemy
 - The cloud is a mini representation of the subject's entire consciousness, so it can be a bit of a trickster: his mind is already playing tricks on him.
 - Rainbow in duller colors so the weapon stands out in front of it; white outline on the weapon.
 - Open: whether the metal box below is too generic (Colin asked for changes).
+- Claude's proposal, not decided: turn the box into an old console TV (the plate becomes the screen, with dials and a speaker), because Colin's first house memory is sitting around a television, and the rainbow bands read like a TV test card. `docs/mystery-box-tv-idea.png` is drawn over Colin's sketch.
