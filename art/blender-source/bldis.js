@@ -7,7 +7,7 @@ SFX.di_gulp=t=>{tn('weapons',t,.10,'sine',R_(170,210),R_(330,390),.5);tn('weapon
 SFX.di_pop=t=>{tn('weapons',t,.06,'sine',R_(520,600),1100,.5);nz('weapons',t,.02,'bandpass',2200,1500,4,.5)};
 SFX.di_get=t=>{tn('weapons',t,.05,'triangle',1180,1180,.35);tn('weapons',t+.045,.09,'triangle',1570,1560,.3)};
 SFX.di_dry=t=>{tn('weapons',t,.16,'sine',300,120,.5);tn('weapons',t+.17,.20,'sine',220,80,.45)};
-if(BLZ.on){const Q={},P_=[];for(let i=0;i<15;i++)P_.push(new THREE.Color(0x888888));for(const k of['mt','dg','gy','lv','wh','rd','pk','bk','nv','tl','am'])for(const c of ENC[k])P_.push(new THREE.Color(c));for(const n in DISD.m)Q[n]=bspGeo(DISD.m[n],DISD.q,P_);
+if(BLZ.on){const Q={},P_=[];for(let i=0;i<15;i++)P_.push(new THREE.Color(0x888888));for(const k of['mt','dg','gy','lv','wh','rd','pk','bk','nv','tl','am'])for(const c of ENC[k])P_.push(new THREE.Color(c));for(const n in DISD.m)Q[n]=psMesh(DISD.m[n],DISD.q,P_);
  const M_=new THREE.MeshLambertMaterial({vertexColors:true}),B={g:new THREE.Group(),M:M_},grp=(p,x,y,z)=>{const g=new THREE.Group();g.position.set(x,y,z);p.add(g);return g},fl=m=>{m.frustumCulled=false;m.raycast=()=>{};return m},put=(n,p)=>{const m=fl(new THREE.Mesh(Q[n],M_));m.scale.setScalar(BEN.S);p.add(m);return m};
  scene.add(B.g);B.g.visible=false;B.b=grp(B.g,0,0,0);B.box=grp(B.b,0,0,0);B.box.rotation.y=-Math.PI/4;put('dbox',B.box);
  // troughs hinge at the foot of the two faces that look at you

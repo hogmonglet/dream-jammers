@@ -54,5 +54,5 @@ def muz(p):
     o=cyl(p,-.535,-.418,.094,.090)-.012;return -smin(-o,cyl(p,-.60,-.440,.064,.050),.008)
 P('muzzle',muz,TL,(-.14,-.14,-.58),(.14,.14,-.38),.0086,1300,fld=[(lambda p:np.maximum(np.hypot(p[:,0],p[:,1])-.066,p[:,2]+.425),lbl(BK),.008),(lambda p:p[:,2]+.538,lbl(WH),.008)],ang=9)
 G('spend');P('beads',mn(E_((0,-.040,0),(.036,.034,.036)),E_((0,-.096,0),(.0235,.0235,.0235))),WH,(-.06,-.14,-.06),(.06,.02,.06),.0070,380,ang=12)
-NAME='se';HIM=(MT,GY,WH);SMO={}
-exec(open('/home/claude/bl/wtail.py').read())
+NAME='se';SMOOTH={'*':(.9,1.0)};FINE=1.0;ROUNDS=4;CREASE=.90
+exec(open('/home/claude/bl/wsmooth.py').read())

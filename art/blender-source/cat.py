@@ -131,5 +131,5 @@ P('guard',lambda p:np.maximum(slic(p),np.abs(p[:,2]+.146)-.0125)-.003,RD,(-.11,-
 G('tass')
 P('tass',mn(*[lambda p,s=s:np.maximum(np.maximum(np.abs(p[:,0]-s*(.004+.10*np.clip(-p[:,1],0,.3)))-(.008+.05*np.clip(-p[:,1],0,.3)),np.abs(p[:,2]-.004*np.sin(p[:,1]*40+s))-.0045),np.maximum(p[:,1],-p[:,1]-.150-.03*s))-.002 for s in(1,-1)]),PK,(-.06,-.21,-.03),(.06,.02,.03),.0056,420,ang=10)
 G('chest')if False else None
-NAME='ct';HIM=(YE,WH,GR);SMO={}
-exec(open('/home/claude/bl/wtail.py').read().replace('else:V,T=mesh(f,lo,hi,vx,tg)','else:print("[",g_,n,"]",flush=True);V,T=mesh(f,lo,hi,vx,tg)'))
+NAME='ct';SMOOTH={'*':(.95,.95)};FINE=1.0;ROUNDS=4
+exec(open('/home/claude/bl/wsmooth.py').read())

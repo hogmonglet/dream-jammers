@@ -129,5 +129,5 @@ def wr(p):
     jw=np.maximum(np.sqrt((a/1.06)**2+(b/.96)**2)-.108,x-.0225);slot=np.maximum(np.abs(b)-.040,a-.012);slot=np.maximum(slot,-a*0-1)
     rg=np.maximum(np.hypot(y,z-.262)-.066,x-.0205);f=smin(smin(bar,jw,.022),rg,.018);f=-smin(-f,slot,.006);f=-smin(-f,np.hypot(y,z-.262)-.030,.006);return f-.004
 P('steel',wr,WH,(-.05,-.14,-.66),(.05,.16,.36),.0070,2600,fld=[(lambda p:np.maximum(np.maximum(np.abs(p[:,1])-.0085,np.abs(p[:,2]+.215)-.150),.012-np.abs(p[:,0])),lbl(TL),.008)],ang=7)
-NAME='en';HIM=(MT,GY,WH);SMO={}
-exec(open('/home/claude/bl/wtail.py').read().replace('else:V,T=mesh(f,lo,hi,vx,tg)','else:print("[",g_,n,"]",flush=True);V,T=mesh(f,lo,hi,vx,tg)'))
+NAME='en';SMOOTH={'*':(.9,1.05)};FINE=1.0;ROUNDS=4;CREASE=.90
+exec(open('/home/claude/bl/wsmooth.py').read())

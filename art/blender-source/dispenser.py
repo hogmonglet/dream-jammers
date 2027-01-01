@@ -61,5 +61,5 @@ GRP['dlid'][-1][-1]['lab']=lambda c,l:np.where((l==MT*3+2)&(np.hypot(c[:,0]-.09,
 P('rim',lambda p:np.sqrt((rr(p)-.290)**2+(p[:,1]-.004)**2+1e-9)-.0225,WH,(-.34,-.03,-.34),(.34,.04,.34),.0092,1100,ang=11)
 P('hole',lambda p:np.sqrt((rr(p)-.074)**2+(p[:,1]-.178)**2+1e-9)-.0195,TL,(-.12,.13,-.12),(.12,.22,.12),.0078,620,ang=11)
 P('plug',lambda p:np.maximum(rr(p)-.070,np.abs(p[:,1]-.110)-.012),BK,(-.09,.08,-.09),(.09,.14,.09),.0085,160,ang=14)
-NAME='di';HIM=(MT,GY,WH);SMO={}
-exec(open('/home/claude/bl/wtail.py').read())
+NAME='di';SMOOTH={'*':(.9,.9)};FINE=1.0;ROUNDS=4;CREASE=.90
+exec(open('/home/claude/bl/wsmooth.py').read())
