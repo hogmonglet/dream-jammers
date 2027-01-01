@@ -538,13 +538,15 @@ s=_slot(s)
 # ---- Jan 1: abilities on 1 2 3, ultimate on Q; the old everyone-overcharge is gone. Keys are read by position so Shift+1 is still 1
 r("auInit();const k=e.key.toLowerCase();keys[k]=true;","auInit();const k=keyOf(e);keys[k]=true;")
 r("addEventListener('keyup',e=>{keys[e.key.toLowerCase()]=false;dashKeyUp(e.key.toLowerCase())});","addEventListener('keyup',e=>{keys[keyOf(e)]=false;dashKeyUp(keyOf(e))});")
-r("function switchW(i){","const keyOf=e=>{const d=/^Digit(\\d)$/.exec(e.code||'');return d?d[1]:(e.key||'').toLowerCase()};\nfunction switchW(i){")
-r("if(k==='1')switchW(0);if(k==='2')switchW(1);if(k==='3')switchW(2);","if((k==='f'||k===']')&&!e.repeat)cycleW(1);if(k==='['&&!e.repeat)cycleW(-1);")
+r("function switchW(i){","// 'e' is the game's name for USE; Colin put it on the F key (Jan 1)\nconst keyOf=e=>{const d=/^Digit(\\d)$/.exec(e.code||'');const k=(e.key||'').toLowerCase();return d?d[1]:k==='f'?'e':k==='e'?'':k};\nfunction switchW(i){")
+r("if(k==='1')switchW(0);if(k==='2')switchW(1);if(k==='3')switchW(2);","")
 r("if(k==='f'&&!e.repeat)EGH?","if(k==='1'&&!e.repeat)EGH?");r("if(k==='g'&&!e.repeat)EGH?","if(k==='2'&&!e.repeat)EGH?");r("if(k==='b'&&!e.repeat)EGH?","if(k==='3'&&!e.repeat)EGH?")
 r("if(k==='z'&&!e.repeat)EGH?","if(k==='q'&&!e.repeat)EGH?");r("if(k==='q'&&!e.repeat)ocTry();","")
 r("if(e.key&&e.key.toLowerCase()==='z')trGo()","if(keyOf(e)==='q')trGo()");r("if(e.key&&e.key.toLowerCase()==='b')bfGo()","if(keyOf(e)==='3')bfGo()")
-r("function ocTry(){if(S.dead","function ocTry(){if(BLZ.on||S.dead");r("'LET GO':'FGBZ'[i]","'LET GO':'123Q'[i]")
-r('<span class="k">click / Space</span>fire <span class="k">1 2 3</span>pistol, SMG, shotgun <span class="k">R</span>reload <span class="k">T</span>this panel. Debug: H hurt, N skip round, Z kill nearest, C colour returns, B boss sky.','<span class="k">click</span>fire <span class="k">F / wheel</span>swap gun <span class="k">R</span>reload <span class="k">V</span>melee <span class="k">E</span>use <span class="k">1 2 3</span>abilities <span class="k">Q</span>ultimate <span class="k">T</span>this panel. Testing: I next class, U fill color and ultimate, H hurt, N skip round, K kill nearest, L boss sky.')
+r("function ocTry(){if(S.dead","function ocTry(){if(BLZ.on||S.dead");
+r('<span class="k">click / Space</span>fire <span class="k">1 2 3</span>pistol, SMG, shotgun <span class="k">R</span>reload <span class="k">T</span>this panel. Debug: H hurt, N skip round, Z kill nearest, C colour returns, B boss sky.','<span class="k">click</span>fire <span class="k">wheel</span>swap gun <span class="k">R</span>reload <span class="k">V</span>melee <span class="k">F</span>use <span class="k">1 2 3</span>abilities <span class="k">Q</span>ultimate <span class="k">T</span>this panel. Testing: I next class, U fill color and ultimate, H hurt, N skip round, K kill nearest, L boss sky.')
+for a_,b_ in(("[E]","[F]"),("'E  ","'F  "),("HOLD E  ","HOLD F  ")):
+    print('prompt',a_,s.count(a_));s=s.replace(a_,b_)
 # ---- nothing may assume the ground is at height 0: INKCO stands on a 10 m hill
 import re
 s,n1=re.subn(r'\bzo\.hbY\|\|zo\.cy\|\|(1\.\d|1)(?!\d)',r'hbAt(zo,\1)',s)

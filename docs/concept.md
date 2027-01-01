@@ -436,3 +436,5 @@ Models are now sculpted in Blender from Colin's sketches and descriptions. Enemy
 - **Overcharge removed (Colin, Jan 1, 10:25 am):** the old power-up every class had on Q is gone. Overclocking belongs to the Engineer's ultimate only.
 - **Ammo (Colin, Jan 1, 10:25 am):** stays bottom right. He will draw a set of numbers to use as the font.
 - **Swap gun on F (Claude's call, Jan 1):** 1, 2, 3 used to pick between the three carried guns; F now steps to the next one, and the wheel still works.
+- **Use is F, guns swap on the scroll wheel (Colin, Jan 1, 11:26 am):** replaces E for use and Claude's F for swapping. Every on-screen prompt now says F. E does nothing.
+- **Number font (Colin, Jan 1, 11:26 am):** his drawn 0 to 9, `docs/hud-numbers-2027-01-01.png`. Used for the round, zombies left, ammo and the 1 2 3 under the chain. In the cloud they are thickened to match his sketched 9; over the game they get a white fill and ink edge like his LEFT lettering (both Claude's calls).

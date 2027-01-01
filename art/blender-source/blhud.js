@@ -6,9 +6,11 @@ const hudK=()=>Math.min(VH/1800,VW/2750)*HUDS.scale;
 const HUC=[[1083,1559,45],[1199,1562,45],[1315,1561,45],[1447,1545,59]];
 function HUA(i){const k=hudK(),c=HUC[i];return{x:VW/2+(c[0]-1272)*k,y:VH-(1668-c[1])*k-6*k,u:2*k}}
 if(BLZ.on)for(const n in HUDA.p){const p=HUDA.p[n],L=s=>{const i=new Image();i.src='data:image/png;base64,'+s;return i};HUA_.img[n]={b:p.b,bk:L(p.bk),ink:(p.ink||[]).map(L)}}
-if(BLZ.on)for(const d of['bd','sd'])HUA_[d]=Object.keys(HUDA[d]).sort().map(k=>{const i=new Image();i.src='data:image/png;base64,'+HUDA[d][k];return i});
+if(BLZ.on)for(const d of['bd','nd','ob','of'])HUA_[d]=Object.keys(HUDA[d]).sort().map(k=>{const i=new Image();i.src='data:image/png;base64,'+HUDA[d][k];return i});
 const huOK=i=>i&&i.complete&&i.naturalWidth>0;
 function huNum(set,n,cx,cy,h,col){const S_=String(n).split('').map(c=>HUA_[set][+c]).filter(huOK);if(!S_.length)return;const ws=S_.map(i=>i.naturalWidth/i.naturalHeight*h),gap=-h*.04,W=ws.reduce((a,b)=>a+b,0)+gap*(ws.length-1);let x=cx-W/2;S_.forEach((i,j)=>{hx.drawImage(col?huTint(i,col):i,x,cy-h/2,ws[j],h);x+=ws[j]+gap})}
+// his numbers over the game itself: filled like his LEFT lettering, ink edge, thin white rim. Anchored right (al 1), centre (.5) or left (0); returns the width
+function huOut(n,x,y,h,col,al){const c=String(n).split('').map(Number),B=c.map(d=>HUA_.ob[d]),F=c.map(d=>HUA_.of[d]);if(!B.every(huOK)||!F.every(huOK))return 0;const H=h*1.21,w=B.map(i=>i.naturalWidth/i.naturalHeight*H),ov=h*.155,W=w.reduce((a,b)=>a+b,0)-ov*(w.length-1);let X=x-W*al;const P_=w.map(v=>{const q=X;X+=v-ov;return q});B.forEach((i,j)=>hx.drawImage(i,P_[j],y-H/2,w[j],H));F.forEach((i,j)=>hx.drawImage(col==='#fff'?i:huTint(i,col),P_[j],y-H/2,w[j],H));return W}
 const _hut=new Map();function huTint(i,col){const k=i.src.length+i.src.slice(-40)+col;let c=_hut.get(k);if(!c){c=document.createElement('canvas');c.width=i.naturalWidth;c.height=i.naturalHeight;const x=c.getContext('2d');if(!x)return i;x.drawImage(i,0,0);x.globalCompositeOperation='source-in';x.fillStyle=col;x.fillRect(0,0,c.width,c.height);_hut.set(k,c)}return c}
 // paint inside one of his shapes: the shape is the stencil
 let _huc=null;function huIn(n,paint){const m=HUA_.img[n];if(!huOK(m.bk))return;const w=m.bk.naturalWidth,h=m.bk.naturalHeight;if(!_huc)_huc=document.createElement('canvas');if(_huc.width!==w||_huc.height!==h){_huc.width=w;_huc.height=h}const x=_huc.getContext('2d');if(!x)return;x.setTransform(1,0,0,1,0,0);x.globalCompositeOperation='source-over';x.globalAlpha=1;x.clearRect(0,0,w,h);const z=HUDA.z;x.save();x.scale(z,z);x.translate(-m.b[0],-m.b[1]);paint(x);x.restore();x.globalCompositeOperation='destination-in';x.drawImage(m.bk,0,0);hx.drawImage(_huc,m.b[0],m.b[1],m.b[2]-m.b[0],m.b[3]-m.b[1])}
@@ -32,7 +34,7 @@ function hudArt(t,dt){hudTick(dt);const H=HUA_,k=hudK(),S_=STATE,f=Math.floor(t*
  {const p=S_.popT<1?S_.popT:1,pu=1+.05*Math.sin(p*Math.PI);x.save();x.scale(pu,pu);huPic('tl',-1);huPic('tl',f);const n=String(S_.round).length,s=(1+.45*Math.sin(p*Math.PI))*(n>1?.86:1);huNum('bd',S_.round,238,226,150*s);x.restore()}
  // ---- the bug, and one dot for each zombie left
  x.save();x.translate(VW/k-2388,0);{const D=HUD_D(Math.max(1,S_.zTotal)),dot=(d,c,s,a)=>{x.globalAlpha=a;x.fillStyle='#fff';x.beginPath();x.arc(d[0],d[1],d[2]*s+5,0,6.283);x.fill();x.fillStyle=c;x.beginPath();x.arc(d[0],d[1],d[2]*s,0,6.283);x.fill();x.globalAlpha=1};for(let i=0;i<Math.min(S_.zLeft,D.length);i++)dot(D[i],'#000',1,1);for(const q of H.pops)if(D[q.i])dot(D[q.i],'#ff4f9a',1+q.t*1.6,1-q.t)}
- {const b=Math.sin(H.bug*9)*H.bug*7;x.save();x.translate(0,b);huPic('tr',-1);huPic('tr',f);huNum('sd',S_.zLeft,2290,440,S_.zLeft>99?72:100,'#000');x.restore()}x.restore();
+ {const b=Math.sin(H.bug*9)*H.bug*7;x.save();x.translate(0,b);huPic('tr',-1);huPic('tr',f);huNum('nd',S_.zLeft,2290,440,S_.zLeft>99?72:100,'#000');x.restore()}x.restore();
  // ---- portrait, slots, health, tube
  x.save();x.translate(0,VH/k-1668);huPic('bl',-1);
  if(MED.wind||low){x.strokeStyle=low?'rgba(255,61,90,'+(.55+.45*Math.sin(t*7))+')':'#ff9fb0';x.lineWidth=18;x.beginPath();x.arc(221,1445,196,0,6.283);x.stroke()}
@@ -44,8 +46,8 @@ function hudArt(t,dt){hudTick(dt);const H=HUA_,k=hudK(),S_=STATE,f=Math.floor(t*
  // ---- the chain: backing now, its links fill in with the ability code, his ink goes on last
  x.save();x.translate(VW/2/k-1272,VH/k-1668-6);huPic('ch',-1);huIn('cell',c=>{c.fillStyle='#171a33';c.fillRect(925,1465,600,160)});x.restore();x.restore();
  hudAmmo(k,t)}
-function hudChain(t){const k=hudK(),f=Math.floor(t*(HUDS.calm?5:8))%3;hx.save();hx.scale(k,k);hx.translate(VW/2/k-1272,VH/k-1668-6);huPic('ch',f);hx.restore();if(!S.dead)HUC.forEach((c,i)=>{const q=HUA(i);txt(i===3&&CTH&&TRE.aim?'LET GO':'FGBZ'[i],q.x,q.y+(c[2]+(i===3?36:37))*k,(i===3?38:33)*k,'#fff','center',0,200*k)})}
+function hudChain(t){const k=hudK(),f=Math.floor(t*(HUDS.calm?5:8))%3;hx.save();hx.scale(k,k);hx.translate(VW/2/k-1272,VH/k-1668-6);huPic('ch',f);hx.restore();if(!S.dead)HUC.forEach((c,i)=>{const q=HUA(i);if(i<3)huOut(i+1,q.x,q.y+(c[2]+26)*k,30*k,'#fff',.5);else txt(i===3&&CTH&&TRE.aim?'LET GO':'Q',q.x,q.y+(c[2]+(i===3?36:37))*k,(i===3?38:33)*k,'#fff','center',0,200*k)})}
 // ammo is not in the sketch: two numbers in the empty corner, only for weapons that run out. The name shows for a moment when you switch
 function hudAmmo(k,t){if(S.dead)return;const W=curW(),H=HUA_,rock=W.id==='rock',none=W.free||W.id==='rail'||W.id==='ovum'||W.id==='siphon',X=VW-46*k,Y=VH-58*k;
- if(!none){const m=rock?W.mag+W.reserve:W.mag,lo=m<=(rock?4:Math.ceil(W.magMax*.25)),rel=S.reloadT>0;if(!rock)txt(String(W.reserve),X,Y,52*k,'#c3c8dc','right',0,160*k);txt(String(m),X-(rock?0:(String(W.reserve).length*30+34)*k),Y,104*k,lo&&!rel?(m===0&&Math.floor(t*5)%2?PALE:DANGER):rel?YEL:'#fff','right',0,260*k)}
- if(H.wT>0){hx.save();hx.globalAlpha=Math.min(1,H.wT/.5);txt(W.name+(infL(S.w)?' +'+infL(S.w):''),X,Y-(none?0:112*k),58*k,infL(S.w)?'#'+INF.col[infL(S.w)].toString(16).padStart(6,'0'):'#fff','right',0,620*k);hx.restore()}}
+ if(!none){const m=rock?W.mag+W.reserve:W.mag,lo=m<=(rock?4:Math.ceil(W.magMax*.25)),rel=S.reloadT>0;let x=X+12*k;if(!rock)x-=huOut(W.reserve,x,Y-9*k,70*k,'#c9d0ea',1)+10*k;huOut(m,x,Y-22*k,98*k,lo&&!rel?(m===0&&Math.floor(t*5)%2?'#fff':'#ff4b6a'):rel?YEL:'#fff',1)}
+ if(H.wT>0){hx.save();hx.globalAlpha=Math.min(1,H.wT/.5);txt(W.name+(infL(S.w)?' +'+infL(S.w):''),X,Y-(none?0:118*k),58*k,infL(S.w)?'#'+INF.col[infL(S.w)].toString(16).padStart(6,'0'):'#fff','right',0,620*k);hx.restore()}}
