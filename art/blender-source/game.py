@@ -578,6 +578,13 @@ for q in ("'F  '+(own?","'F  AMMO  '+ammoPrice","'F  HEAL '","'F  SECOND WIND  '
 # a pop-up waits lower down while the round banner is up, so the two never print over each other
 r("txt(k.a,VW/2,VH*.32,38*u,'#efe6ff'","const ky=S.msg&&!S.dead?VH*.46:VH*.32;txt(k.a,VW/2,ky,38*u,'#efe6ff'")
 r("txt(k.b,VW/2,VH*.32+30*u,20*u","txt(k.b,VW/2,ky+30*u,20*u")
+# ---- the console TV mystery box
+r("function navBake(){const N=NAV,p={x:0,z:0};for(let j=0;j<N.h;j++)for(let i=0;i<N.w;i++){","function navBake(nx,nz,nr){const N=NAV,p={x:0,z:0},C_=v=>v|0,ja=nr?Math.max(0,C_((nz-nr-N.z0)/N.c)):0,jb=nr?Math.min(N.h,C_((nz+nr-N.z0)/N.c)+1):N.h,ia=nr?Math.max(0,C_((nx-nr-N.x0)/N.c)):0,ib=nr?Math.min(N.w,C_((nx+nr-N.x0)/N.c)+1):N.w;for(let j=ja;j<jb;j++)for(let i=ia;i<ib;i++){")
+r("let q0='medium';try{q0=localStorage",open('/home/claude/bl/blbox.js').read()+"let q0='medium';try{q0=localStorage")
+# the box prompts sit where every other prompt sits, clear of the gun
+r("if(d<=BOXC.near+.4&&(BX.st==='idle'||BX.st==='offer')){hx.save();hx.translate(cx,cy+f.ry*.36);","if(d<=BOXC.near&&(BX.st==='idle'||BX.st==='offer')){hx.save();hx.translate(cx,BLZ.on?VH*.80:cy+f.ry*.36);")
+r("txt('MYSTERY BOX',0,-34,38,'#8ff0ff','center',0,520);txt(ok?'[F]  OPEN   '+BOXC.cost+' COLOR':'NEED  '+BOXC.cost+' COLOR',0,10,40,ok?YEL:DANGER,'center',0,520)","txt('[F]  MYSTERY BOX  '+BOXC.cost+' COLOR',0,-22,36,ok?YEL:DANGER,'center',0,620)")
+r("else if(BX.st==='cycling'&&d<=BOXC.near+3)","else if(!BLZ.on&&BX.st==='cycling'&&d<=BOXC.near+3)")
 # ---- nothing may assume the ground is at height 0: INKCO stands on a 10 m hill
 import re
 s,n1=re.subn(r'\bzo\.hbY\|\|zo\.cy\|\|(1\.\d|1)(?!\d)',r'hbAt(zo,\1)',s)

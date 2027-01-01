@@ -477,3 +477,9 @@ Models are now sculpted in Blender from Colin's sketches and descriptions. Enemy
 - Colin: a rainbow beam comes down from the sky to help players find the box, like COD Zombies.
 - Colin asked Claude to rough out the closed view: `docs/mystery-box-closed-rough.png` (asleep, paid, open), made from his own cloud and box. Claude's additions, not reviewed: the sleeping and startled faces, rainbow leaking under the cloud, color flooding from the top down.
 - Open: whether the box moves around the map, COD-style. It has one fixed spot now.
+
+### 14:24 — the mystery box moves, and its faces
+
+- Colin: the box should move around the map. The cloud lets out a big yawn, winks, grabs the box and floats off into the sky.
+- Colin redrew the asleep and paid faces (`docs/mystery-box-faces-2027-01-01.png`); the open face is his original. All three are in the game as drawn.
+- Built the same day (`docs/mystery-box-in-game.jpg`). Claude's choices, not reviewed: he leaves after 3 to 6 buys and never takes your color or your gun with him; nine landing spots (four in the cul-de-sac, two on the strip, one in the graveyard, two at the carnival), only in areas that are open and within 75 m; the box turns to face whoever buys; "NO SIGNAL" on the TV when you can't afford it, "!" when your gun is ready; real gun models shown with a white outline; the yawn, wink and blink faces; a few new sounds; the prompt is now one line.

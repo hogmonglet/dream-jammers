@@ -106,3 +106,7 @@ Number font (Jan 1): done, so ignore the note above about `hdig.json`. `huddig.p
 ### JamHand typeface (2027-01-01)
 
 `art/blender-source/jamfont.py` cuts the alphabet and number sheets in `docs/` into `jamhand.ttf`; rerun it, then `game.py`, when a sheet changes. `game.py` embeds the font and loads it with FontFace. Lowercase maps to caps. It replaces Permanent Marker, which was never embedded.
+
+### Mystery box (2027-01-01)
+
+`art/blender-source/blbox.js` replaces the old box (the old meshes stay hidden in `MB.g`). Settings are in `MBX`: `stay` (fewest and most buys before he leaves), `spots`, `max` (how far he'll go from the player), `RC` (rainbow colors). `FACES` holds the face drawings, measured against the front lobe. `boxPic(i)` photographs a gun model and cuts the white outline. `navBake(x,z,r)` can now rebake a small patch. Stress test: `node probe.cjs boxt.js` in `art/tests` (wants `bad: []`).
