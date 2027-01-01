@@ -483,3 +483,9 @@ Models are now sculpted in Blender from Colin's sketches and descriptions. Enemy
 - Colin: the box should move around the map. The cloud lets out a big yawn, winks, grabs the box and floats off into the sky.
 - Colin redrew the asleep and paid faces (`docs/mystery-box-faces-2027-01-01.png`); the open face is his original. All three are in the game as drawn.
 - Built the same day (`docs/mystery-box-in-game.jpg`). Claude's choices, not reviewed: he leaves after 3 to 6 buys and never takes your color or your gun with him; nine landing spots (four in the cul-de-sac, two on the strip, one in the graveyard, two at the carnival), only in areas that are open and within 75 m; the box turns to face whoever buys; "NO SIGNAL" on the TV when you can't afford it, "!" when your gun is ready; real gun models shown with a white outline; the yawn, wink and blink faces; a few new sounds; the prompt is now one line.
+
+### 15:02 — where the box lands
+
+- Colin: 3 to 6 buys before he leaves "seems right to me."
+- Colin: box locations should be places where you can only really walk up to him face to face.
+- Now ten spots, each with his back to a wall and open ground in front (`docs/mystery-box-spots.jpg`): four in the cul-de-sac, two on the strip, two in the graveyard (one at THE SUBJECT headstone), two at the big top. Replaces the nine open spots. Claude's choices: the exact spots; he turns only slightly toward the buyer now; he goes up to 95 m from the player.

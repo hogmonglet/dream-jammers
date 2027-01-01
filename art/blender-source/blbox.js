@@ -1,8 +1,10 @@
 // ================= THE MYSTERY BOX (Colin, Jan 1 2027): an old console TV with a cloud for a lid. Sketches: docs/mystery-box-*.png =================
-const MBX={spot:0,buys:0,stay:[3,6],max:75,cy:1.40,cv:0,flood:0,face:'',turn:0,ry:-.55,y:0,deny:0,dial:0,dialT:0,fan:0,beam:0,tv:0,bl:2,arm:0,sq:1,sqv:0,pics:{},picT:2,leaves:0,
+const MBX={spot:0,buys:0,stay:[3,6],max:95,cy:1.40,cv:0,flood:0,face:'',turn:0,ry:-.55,y:0,deny:0,dial:0,dialT:0,fan:0,beam:0,tv:0,bl:2,arm:0,sq:1,sqv:0,pics:{},picT:2,leaves:0,
  rest:1.40,up:3.02,RC:[0xdccb86,0x9fc6c4,0xa5bf95,0xc79ab8,0xd08f86,0x8c93c2],
- spots:[{x:5.2,z:-2.2,ry:-.55,on:()=>true},{x:-9,z:-4.5,ry:.9,on:()=>true},{x:-3,z:33,ry:3.0,on:()=>true},{x:32,z:5,ry:-1.7,on:()=>true},
-  {u:-13,d:45,on:()=>CDS.gateOpen},{u:10,d:37.5,on:()=>CDS.gateOpen},{u:-14,d:77,on:()=>Z2.gateOpen},{u:-48,d:41,on:()=>Z3.gateOpen},{u:-82,d:32,on:()=>Z3.gateOpen}]};
+ // every spot has his back to a wall and open ground in front, so you meet him face to face (Colin, Jan 1)
+ spots:[{x:-20.21,z:-.13,ry:1.646,on:()=>true},{x:-2.47,z:24.51,ry:4.564,on:()=>true},{x:-23.79,z:4.47,ry:.076,on:()=>true},{x:-18.97,z:-18.01,ry:-.598,on:()=>true},
+  {x:17.84,z:46.01,ry:6.132,on:()=>CDS.gateOpen},{x:-17.34,z:53.44,ry:6.132,on:()=>CDS.gateOpen},
+  {x:24.53,z:120.48,ry:7.702,on:()=>Z2.gateOpen},{x:40.02,z:140.36,ry:2.99,on:()=>Z2.gateOpen},{x:57.27,z:45.06,ry:4.561,on:()=>Z3.gateOpen},{x:77.60,z:43.19,ry:1.419,on:()=>Z3.gateOpen}]};
 const MBB=(function(){if(!BLZ.on)return null;
  for(const o of MB.g.children)o.visible=false;const V=THREE.Vector3,N=new THREE.Group();MB.g.add(N);
  // ---- body: every part carries two colours, the real one and the drained one; the shader floods from one to the other
@@ -127,7 +129,7 @@ Object.assign(SFX,{bxPop(t){tn('ui',t,.20,'sine',180,760,.4,true);nz('ui',t+.02,
  bxDown(t){nz('ui',t,1.5,'bandpass',1700,240,.9,.25,true);tn('ui',t,1.5,'sine',640,150,.13,true)}});Object.assign(SFXG,{bxPop:1.3,bxYawn:1.6,bxWink:1.2,bxGrab:1.5,bxUp:1.3,bxDown:1.2});
 boxInteract=function(){if(S.dead||boxDist()>BOXC.near)return;
  if(BX.st==='idle'){if(CB.amt<BOXC.cost){BX.deny=.8;MBX.deny=1.3;sfx('boxDeny');return}cbSpend(BOXC.cost);
-  BX.st='cycling';BX.t=0;BX.tickT=0;BX.show=-1;BX.item=POOLIDX[Math.random()*POOLIDX.length|0];MBX.buys++;MBX.want=Math.atan2(P.x-BOXC.x,P.z-BOXC.z);MBX.sqv=-5;sfx('bxPop');sfx('boxOpen')}
+  BX.st='cycling';BX.t=0;BX.tickT=0;BX.show=-1;BX.item=POOLIDX[Math.random()*POOLIDX.length|0];MBX.buys++;{const h=MBX.spots[MBX.spot].ry,a=Math.atan2(P.x-BOXC.x,P.z-BOXC.z)-h;MBX.want=h+clamp(Math.atan2(Math.sin(a),Math.cos(a)),-.22,.22)}MBX.sqv=-5;sfx('bxPop');sfx('boxOpen')}
  else if(BX.st==='offer'){giveWeapon(BX.item);BX.st='closing';BX.t=0;sfx('boxTake')}};
 const _arR=arsenalReset;arsenalReset=function(){_arR();MBX.buys=0;MBX.flood=0;MBX.cy=MBX.rest;MBX.cv=0;MBX.y=0;MBX.arm=0;MBX.want=undefined;boxPut(0);boxSolid(true);MB.g.rotation.set(0,MBX.ry,0)};
 const boxGo=()=>{const a=MBX.stay[0],b=MBX.stay[1];return MBX.buys>=b||(MBX.buys>=a&&Math.random()<.4)};
@@ -154,7 +156,7 @@ boxUpdate=function(dt,t){const B=MBB,X=MBX,d=boxDist(),st0=BX.st;BX.t+=dt;let fc
  X.flood=clamp(X.flood+(open?dt*(BX.t>.18||BX.st!=='cycling'?1.25:0):-dt*1.3),0,1);B.U.uF.value=1.32-1.5*X.flood;
  // he turns the set to face whoever paid
  if(X.want!==undefined){let a=X.want-X.ry;a=Math.atan2(Math.sin(a),Math.cos(a));const s=a*Math.min(1,dt*7);X.ry+=s;if(Math.abs(a)<.02){X.want=undefined;boxSolid(true)}}
- const fly=X.y>.02,gy=tH(BOXC.x,BOXC.z);MB.g.position.set(BOXC.x+(fly?Math.sin(t*1.1)*Math.min(.5,X.y*.06):0),gy+X.y,BOXC.z);MB.g.rotation.set(fly?Math.sin(t*1.7)*.07:0,X.ry,fly?Math.sin(t*1.3)*.10:0);
+ const fly=X.y>.02,gy=tH(BOXC.x,BOXC.z);/* swing out from the wall before climbing, so he clears the eaves */const ow=fly?Math.min(2.6,X.y*1.5):0;MB.g.position.set(BOXC.x+(fly?Math.sin(t*1.1)*Math.min(.5,X.y*.06):0)+Math.sin(MBX.spots[X.spot].ry)*ow,gy+X.y,BOXC.z+Math.cos(MBX.spots[X.spot].ry)*ow);MB.g.rotation.set(fly?Math.sin(t*1.7)*.07:0,X.ry,fly?Math.sin(t*1.3)*.10:0);
  const far=Math.hypot(cam.position.x-BOXC.x,cam.position.z-BOXC.z);
  B.N.scale.set(1/Math.sqrt(X.sq),X.sq,1/Math.sqrt(X.sq));
  const slp=fc==='sleep'?1:0;X.slp=(X.slp===undefined?1:X.slp)+(slp-(X.slp===undefined?1:X.slp))*Math.min(1,dt*5);const br=Math.sin(t*1.5)*X.slp;

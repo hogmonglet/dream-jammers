@@ -1,0 +1,4 @@
+(()=>{const E=window.__t;return E(`(()=>{gateLift();for(const Z of [Z2,Z3,Z4]){Z.gateOpen=true;if(Z.box)Z.box.hw=Z.box.hd=0}navBake();const out=[];for(let k=0;k<MBX.spots.length;k++){boxPut(k);boxSolid(true);navBake();const a=MBX.ry,x=BOXC.x,z=BOXC.z;
+// walk a player in from every direction; where can they end up standing within reach, and do they see the front?
+let n=0,side=0,back=0;for(let g=0;g<72;g++){const t=g/72*6.283;for(const r of[1.7,2.1,2.6,3.2]){const q={x:x+Math.sin(t)*r,z:z+Math.cos(t)*r},p={x:q.x,z:q.z};for(let i=0;i<2;i++)pushBoxes(p,90);clampRegion(p,37.6);if(Math.hypot(p.x-q.x,p.z-q.z)>.02)continue;n++;let d=Math.abs(Math.atan2(Math.sin(t-a),Math.cos(t-a)));if(d>1.9)back++;else if(d>1.25)side++}}
+const f={x:x+Math.sin(a)*2.4,z:z+Math.cos(a)*2.4},i=navI(f.x,f.z);out.push([k,n,'side',side,'back',back,'nav',NAV.free[i],tH(f.x,f.z).toFixed(2)].join(' '))}arsenalReset();return[out,P.x,P.z]})()`)})()
