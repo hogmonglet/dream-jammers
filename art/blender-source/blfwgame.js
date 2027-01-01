@@ -30,7 +30,7 @@ function fwBurst(x,y,z,o,dz,dh){const R=FWK.rad*(o.big?FWK.fin:1)*(o.mini?.6:1),
  if(!mini)fwJump(x,y,z,o.big,dz?.3:1);if(o.big)for(let i=0;i<5;i++){const a=i*1.2566+o.r;FWK.Q.push({t:.22+i*.11,x:x+Math.cos(a)*2.3,y:y+.9+Math.random()*1.3,z:z+Math.sin(a)*2.3,o:Object.assign({},o,{big:false,mini:true,k:i%3,r:a,d:new THREE.Vector3(0,1,0)})})}}
 // rocket jump: the blast shoves you away from itself (only a nudge when it went off on a zombie). No health cost; the rocket is the cost
 function fwJump(x,y,z,big,sc){if(S.dead)return;const dx=P.x-x,dy=(P.y||0)+.9-y,dz=P.z-z,d=Math.hypot(dx,dy,dz),R=FWK.jr*(big?1.2:1);if(d>R)return;const k=Math.min(1,(1-d/R)*2.9)*sc,h=Math.hypot(dx,dz)||1,hk=Math.min(1,h/1.1);if(k<.12)return;const up=FWK.jump*k*(big?1.15:1)*(.80+.20*Math.max(0,dy/(d||1)));P.vy=Math.min(FWK.cap*(big?1.12:1),Math.max(P.vy,0)+up);P.y+=.03;M.sliding=false;M.dash=0;M.vx+=dx/h*FWK.push*k*hk;M.vz+=dz/h*FWK.push*k*hk;const s=Math.hypot(M.vx,M.vz),mx=MV.chainMax*1.1;if(s>mx){M.vx*=mx/s;M.vz*=mx/s}FWK.jumps++;FWK.air=.8;sfx('fw_jump')}
-function fwUpdate(dt){if(!BLZ.on)return;
+function fwkUpdate(dt){if(!BLZ.on)return;
  if(S.w===18&&!S.dead&&CHM[18].fire&&CHM[18].fire.sp.visible&&Math.random()<dt*34){const H=CHM[18].fire;H.r.localToWorld(_w1.copy(H.F.end));flk(_w1.x,_w1.y,_w1.z,(Math.random()-.5)*1.6,.4+Math.random()*1.2,(Math.random()-.5)*1.6,Math.random()<.5?0xffd23e:0xff9a2e,.012+Math.random()*.01,.28,0)}
  for(let i=FWK.Q.length-1;i>=0;i--){const q=FWK.Q[i];q.t-=dt;if(q.t<=0){FWK.Q.splice(i,1);fwBurst(q.x,q.y,q.z,q.o,null,null)}}
  for(let i=FWK.R.length-1;i>=0;i--){const o=FWK.R[i];let end=o.t>2.6;o.t+=dt;o.sp=Math.min(46,o.sp+70*dt);const len=o.sp*dt,nx=o.p.x+o.d.x*len,ny=o.p.y+o.d.y*len,nz_=o.p.z+o.d.z*len;rc.set(o.p,o.d);let best=null,bz=null;

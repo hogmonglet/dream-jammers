@@ -63,21 +63,24 @@ function engAnim(dt,mv,busy){const o=_engo,t=S.time,ph=CHA.ph,rk=CHA.runK;for(co
  // letting go: sits back on it
  o.x+=.16*EK.br;o.cr+=.07*EK.br;o.hx-=.10*EK.br;
  EK.fl=sm(EK.fl,bo&&OSL.a>OSL.W&&OSL.a<OSL.W+OSL.D?1:0,bo?26:12);
- const sw=ENW.a>=0||ENW.out>0||ENW.put>=0,act=busy||sw||bo||mv>.12||S.hurtT>0||S.dead;EI.still=act?0:EI.still+dt;
+ const sw=ENW.a>=0||ENW.out>0||ENW.put>=0,act=OVC.a>=0||busy||sw||bo||mv>.12||S.hurtT>0||S.dead;EI.still=act?0:EI.still+dt;
  // free arm pumps across him like a speed skater's
  if(!sw&&!busy&&am>.2&&CHM[S.w]&&!CHM[S.w].bow){const q=am*Math.min(1,shwK()*1.4);if(q>.2){o.la=q;o.lx=-.52+.16*Math.max(0,-S1)-.10*Math.max(0,S1);o.ly=.02+.16*Math.abs(S1)*(.5+.5*rk);o.lz=.04+(.42*S1)*(.55+.45*rk)}}
  if(!sw&&!busy&&mv<.3&&CHM[S.w]&&!CHM[S.w].bow){o.la=.95;o.lx=-.66;o.ly=-.10+.02*Math.sin(t*1.3);o.lz=-.12}
  if(act){EI.id=-1;EI.wait=1.4+Math.random()*1.4}else{const near=EI.still>1.1&&ZS.some(z=>!z.dead&&!z.gone&&Math.hypot(z.x-P.x,z.z-P.z)<9);if(EI.id<0){EI.wait-=dt;if(EI.wait<=0&&EI.still>1.8&&!near){let k;do{k=Math.floor(Math.random()*EIDLE.length)}while(k===EI.last);if(EI.n===0)k=0;EI.n++;EI.id=EI.last=k;EI.it=0;EI.ev=-1}}if(EI.id>=0){EI.it+=dt;const D=EIDLE[EI.id],u=EI.it/D.d;if(u>=1||near){EI.id=-1;EI.wait=1.6+Math.random()*2.4}else D.f(u,o)}}
- enWrench(o,dt);if(bo)oilPose(o);
- const hot=ENW.a>=0||bo,K=hot?560:act?240:95,C=hot?34:act?22:14;for(const k of['cr','x','y','z','hx','hy','hz','sh','br','lu'])for(let i=0;i<2;i++){const h=Math.min(dt,.05)/2;PO.v[k]=(PO.v[k]||0)+((o[k]-PO[k])*K-(PO.v[k]||0)*C)*h;PO[k]+=PO.v[k]*h}
- const q=sw||bo;PO.la+=(o.la-PO.la)*Math.min(1,dt*(q?26:8));PO.eo+=(o.eo-PO.eo)*Math.min(1,dt*12);PO.rx+=(0-PO.rx)*Math.min(1,dt*8);if(o.la>0){const e=Math.min(1,dt*(ENW.a>=0?60:q?22:12));PO.lx+=(o.lx-PO.lx)*e;PO.ly+=(o.ly-PO.ly)*e;PO.lz+=(o.lz-PO.lz)*e}else if(PO.la<.02){PO.lx=-.5;PO.ly=.05;PO.lz=-.10}
+ enWrench(o,dt);if(bo)oilPose(o);if(OVC.a>=0)ocPose(o);
+ const hot=ENW.a>=0||bo||OVC.a>=0&&OVC.a<1.1,K=hot?560:act?240:95,C=hot?34:act?22:14;for(const k of['cr','x','y','z','hx','hy','hz','sh','br','lu'])for(let i=0;i<2;i++){const h=Math.min(dt,.05)/2;PO.v[k]=(PO.v[k]||0)+((o[k]-PO[k])*K-(PO.v[k]||0)*C)*h;PO[k]+=PO.v[k]*h}
+ const q=sw||bo||OVC.a>=0&&OVC.a<1.1;PO.la+=(o.la-PO.la)*Math.min(1,dt*(q?26:8));PO.eo+=(o.eo-PO.eo)*Math.min(1,dt*12);PO.rx+=(0-PO.rx)*Math.min(1,dt*8);if(o.la>0){const e=Math.min(1,dt*(ENW.a>=0?60:q?22:12));PO.lx+=(o.lx-PO.lx)*e;PO.ly+=(o.ly-PO.ly)*e;PO.lz+=(o.lz-PO.lz)*e}else if(PO.la<.02){PO.lx=-.5;PO.ly=.05;PO.lz=-.10}
  // goggles: find the nearest thing worth worrying about
  EK.lt-=dt;if(EK.lt<=0){EK.lt=.35+Math.random()*.5;let b=null,bd=15;for(const z of ZS){if(z.dead||z.gone)continue;const d=Math.hypot(z.x-P.x,z.z-P.z);if(d<bd){bd=d;b=z}}EK.tg=b;if(!b&&Math.random()<.6)EK.lk=[(Math.random()-.5)*1.7,(Math.random()-.5)*1.1]}if(EK.tg&&!EK.tg.dead){const dx=EK.tg.x-P.x,dz=EK.tg.z-P.z,f=-dx*sy-dz*cy,r=dx*cy-dz*sy;EK.lk=[clamp(Math.atan2(r,f)*.9,-1,1),-.25]}
- for(const i of[0,1])EK.sp[i]=EK.F[i].y>.05?EK.sp[i]*.98:sp*EK.dir*(i===0?1-EK.br*.9:1)}
+ for(const i of[0,1])EK.sp[i]=EK.F[i].y>.05?EK.sp[i]*.98:sp*EK.dir*(i===0?1-EK.br*.9:1)+OVC.od*15}
+// a hand is never allowed inside his chest: slide its target out to the nearest face first. Arms may stretch to keep up
+function enOut(v,m){const c=CH.chest;c.updateWorldMatrix(true,false);_en1.copy(v);c.worldToLocal(_en1);let hit=false;for(let i=0;i<5;i++){const d=EGH.tor(_en1.x,_en1.y,_en1.z);if(d>=m-.001)break;hit=true;_en1.addScaledVector(EGH.tn,m-d)}if(hit)v.copy(c.localToWorld(_en1));return v}
+const enLen=(v,r)=>clamp(v.distanceTo(r)/(BTK.A1+BTK.A2-.02),1,1.55);
 const _enI=new THREE.Quaternion(),_enD=new THREE.Vector3(0,-1,0);
 function enHand(hd,A,dt){const sl=S.w===11&&SLG.w>0&&ENW.w<=0&&PO.la<.5,f=EK.free&&!sl?1:0;EK.hw=(EK.hw||0)+(f-(EK.hw||0))*Math.min(1,dt*12);EK.sw=(EK.sw||0)+((sl?1:0)-(EK.sw||0))*Math.min(1,dt*16);
  if(EK.sw>.01){hd.updateWorldMatrix(true,false);CH.grip.localToWorld(_en1.copy(SLG.p));_en1.sub(hd.getWorldPosition(_en2));if(_en1.lengthSq()>1e-5){hd.parent.getWorldQuaternion(_enq).invert();_en1.normalize().applyQuaternion(_enq);hd.quaternion.slerp(_enq2.setFromUnitVectors(_enD,_en1),EK.sw)}}
  if(EK.hw>.01){_ae.set(.18+.10*Math.sin(S.time*1.6),0,.10,'XYZ');hd.quaternion.slerp(_enI.setFromEuler(_ae),EK.hw)}}
 function enTick(dt,mv,runK,grounded){EK.free=!(EGH.wH.visible)&&curW().id!=='akimbo'&&(PO.la>.4||shwK()>.5);EGH.look=EK.lk;EGH.open+=(EK.open-EGH.open)*Math.min(1,dt*6);EGH.tick(dt,{yr:CHA.yr||0,vy:grounded?0:P.vy,run:mv*runK,fl:EK.fl,sp:EK.sp,free:EK.free})}
 const enNo=()=>{sfx('boxDeny',0,0,.3);return false};
-function enReset(){oilReset();senReset();disReset();const w=ENW;w.a=-1;w.k=0;w.q=false;w.cool=0;w.out=0;w.put=-1;w.w=0;w.tr=false;EI.id=-1;EI.still=0;EK.mul=1;EK.fl=EK.br=EK.am=0;EK.h=0;EK.dir=1;EK.tg=null;EK.sy=0;if(EGH)EGH.wrench(false)}
+function enReset(){oilReset();senReset();disReset();ocReset();const w=ENW;w.a=-1;w.k=0;w.q=false;w.cool=0;w.out=0;w.put=-1;w.w=0;w.tr=false;EI.id=-1;EI.still=0;EK.mul=1;EK.fl=EK.br=EK.am=0;EK.h=0;EK.dir=1;EK.tg=null;EK.sy=0;if(EGH)EGH.wrench(false)}
