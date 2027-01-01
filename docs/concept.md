@@ -452,3 +452,9 @@ Models are now sculpted in Blender from Colin's sketches and descriptions. Enemy
 - Colin added `!` and `?` to the alphabet sheet; both are in JamHand. Claude lowered the dots slightly so the thickened strokes don't close the gap.
 - Colin: the signs around the town could use their own art pass later, probably in other fonts. Don't put JamHand on them.
 - Still open: whether the italic "Lights Out" line should use JamHand.
+
+## 2027-01-01 13:32 — less text, and a new mystery box sketch
+
+- Colin: keep the Lights Out line as the soft italic.
+- Colin: "Less is more. Just make sure the text that is there makes the interaction clear." Prompts are now `[F]  ACTION  PRICE`, with a second line only when the name doesn't say what you get.
+- Colin is designing a new mystery box (`docs/mystery-box-sketch-2027-01-01.png`): a riveted metal box with a dreamy cloud covering the top. When bought, the cloud lifts off and reveals a rainbow, which is the backdrop for the weapon preview while it cycles. Still in design; he asked for critique first. Don't build it yet.

@@ -3079,7 +3079,7 @@ function updatePainter(zo,dt,t){const m=zo.m,pr=m.parts,R=zo.R,dx=P.x-zo.x,dz=P.
 const _pv=new THREE.Vector3();function smooth01(x){x=clamp(x,0,1);return x*x*(3-2*x)}
 // ---------- HUD: announcement + the paint splatter on the player's screen ----------
 function drawPainterHUD(f,t){const cx=f.cx,cy=f.cy;
- if(PNT.annT>0&&!S.dead){hx.save();hx.translate(cx,cy-f.ry*.5);hx.scale(f.u*.9,f.u*.9);hx.globalAlpha=Math.min(1,PNT.annT*1.5);txt(escName(),0,0,escI()===3?60:76,'#5a73ff','center',-.02,560);txt(escSub()||'knock the can off his hand',0,52,28,PALE,'center',0,560);txt("INKCO's hired hand  -  his blue is stolen color",0,88,20,'#9fb4ff','center',0,760);hx.restore()}
+ if(PNT.annT>0&&!S.dead){hx.save();hx.translate(cx,cy-f.ry*.5);hx.scale(f.u*.9,f.u*.9);hx.globalAlpha=Math.min(1,PNT.annT*1.5);txt(escName(),0,0,escI()===3?60:76,'#5a73ff','center',-.02,560);txt(escSub()||'knock the can off his hand',0,52,28,PALE,'center',0,560);hx.restore()}
  if(PNT.splat>0){const a=PNT.splat>1.6?1:PNT.splat/1.6,sc=VH/720;hx.save();
   for(const b of PNT.blobs){const x=VW/2+b.x*VW*.5,y=VH/2+b.y*VH*.5,r=(28+b.s*46)*sc;
    hx.globalAlpha=a*.88;hx.fillStyle='#2338ff';hx.beginPath();hx.arc(x,y,r,0,6.283);hx.fill();hx.beginPath();hx.arc(x+r*.5,y+r*.3,r*.55,0,6.283);hx.fill();
@@ -3602,7 +3602,7 @@ function drawZoneHUD(){if(STATE.dead)return;const x=hx,u=VH/720,w=300*u,h=14*u,x
  if(ZN.nearLamp&&!BX_NEAR()){const l=ZN.nearLamp,hh=l.house,done=hh.hr>=.9999&&hh.rd<=0;
   if(!done){txt(CB.amt>1?(ZN.pouring?'POURING...':'HOLD [F]  POUR COLOR'):'NO COLOR TO POUR',VW/2,VH*.74,32*u,ZN.pouring?YEL:PALE,'center',0,420*u);
    txt((hh.nm||'HOUSE '+(hh.i+1))+'  '+Math.round(hh.s*100)+'%'+(hh.rd>0?'  ·  PAINTED OVER':''),VW/2,VH*.74+30*u,20*u,'#c3c8dc','center',0,420*u);
-   if(l.egg&&l.egg.st==='ready')txt('RESTORE IT TO CLEAR THE EGG',VW/2,VH*.74+54*u,16*u,'#c3c8dc','center',0,560*u)}
+   }
   else if(!l.egg)txt((hh.nm||'HOUSE '+(hh.i+1))+' RESTORED',VW/2,VH*.74,24*u,YEL,'center',0,420*u)}}
 const BX_NEAR=()=>boxDist()<=BOXC.near+.4;
 
@@ -3760,12 +3760,12 @@ function drawReflexHUD(){if(STATE.dead)return;const x=hx,u=VH/720,hex=c=>'#'+c.t
   if(RFX.has(E.id)){a='BORROWED  ·  '+d.name}
   else if(E.st==='cracked'){a='EGG CRACKED BY THE PAINTER';b='REGROWS IN '+Math.max(1,E.rg)+' ROUND'+(E.rg>1?'S':'')}
   else if(E.st==='hatch'||E.st==='grow'){a=d.name}
-  else if((E.it.sd||0)<.999){a='THE EGG IS CLOUDY';b='RESTORE THIS HOUSE TO CLEAR IT';col='#c3c8dc'}
+  else if((E.it.sd||0)<.999){a='RESTORE THIS HOUSE TO OPEN THE EGG';col='#c3c8dc'}
   else if(RFX.held.length>=RFX.max){a='REFLEX SLOTS FULL ('+RFX.max+')';col='#c3c8dc'}
-  else{a=d.name+'  ·  '+d.cost+' COLOR';b=CB.amt>1?(E.pour?'CRACKING...':'HOLD [F]  CRACK WITH COLOR'):'NO COLOR TO CRACK IT WITH';bar=true}
-  txt(a,cx,cy,30*u,col,'center',0,560*u);if(b)txt(b,cx,cy+28*u,22*u,E.pour?YEL:PALE,'center',0,560*u);if(!RFX.has(E.id)&&d.blurb&&E.st==='ready'&&(E.it.sd||0)>=.999)txt(d.blurb,cx,cy+52*u,17*u,'#c3c8dc','center',0,560*u);
-  if(bar){const w=240*u,h=9*u,x0=cx-w/2,y0=cy+62*u;x.fillStyle='rgba(10,12,20,.75)';x.fillRect(x0,y0,w,h);x.fillStyle=col;x.fillRect(x0,y0,w*E.c,h);x.lineWidth=2*u;x.strokeStyle=INK;x.strokeRect(x0,y0,w,h)}}
- if(RFX.toastT>0){const a=Math.min(1,RFX.toastT/.6,(3.2-RFX.toastT)/.2+.3);x.globalAlpha=a;txt('REFLEX BORROWED',VW/2,VH*.56,20*u,'#e9ebf2','center',0,500*u);txt(RFX.toast,VW/2,VH*.56+40*u,46*u,hex(RFX.toastCol),'center',0,700*u);txt(RFX.toastSub||'',VW/2,VH*.56+68*u,20*u,'#e9ebf2','center',0,700*u);x.globalAlpha=1}
+  else{a=CB.amt>1?(E.pour?'OPENING  ':'HOLD [F]  ')+d.name+'  '+d.cost+' COLOR':'NO COLOR FOR '+d.name;b=d.blurb;bar=true}
+  txt(a,cx,cy,30*u,col,'center',0,560*u);if(b)txt(b,cx,cy+30*u,22*u,PALE,'center',0,560*u);
+  if(bar){const w=240*u,h=9*u,x0=cx-w/2,y0=cy+44*u;x.fillStyle='rgba(10,12,20,.75)';x.fillRect(x0,y0,w,h);x.fillStyle=col;x.fillRect(x0,y0,w*E.c,h);x.lineWidth=2*u;x.strokeStyle=INK;x.strokeRect(x0,y0,w,h)}}
+ if(RFX.toastT>0){const a=Math.min(1,RFX.toastT/.6,(3.2-RFX.toastT)/.2+.3);x.globalAlpha=a;txt(RFX.toast,VW/2,VH*.56+40*u,46*u,hex(RFX.toastCol),'center',0,700*u);txt(RFX.toastSub||'',VW/2,VH*.56+68*u,20*u,'#e9ebf2','center',0,700*u);x.globalAlpha=1}
  if(RFX.flash>0){const g=x.createRadialGradient(VW/2,VH/2,VH*.25,VW/2,VH/2,VH*.85);const c=new THREE.Color(RFX.flashCol);const rgb=(c.r*255|0)+','+(c.g*255|0)+','+(c.b*255|0);g.addColorStop(0,'rgba('+rgb+',0)');g.addColorStop(1,'rgba('+rgb+','+(.55*RFX.flash)+')');x.fillStyle=g;x.fillRect(0,0,VW,VH)}
  x.restore()}
 
@@ -3969,7 +3969,7 @@ function drawEvtHUD(){if(STATE.dead)return;const x=hx,u=VH/720;
   txt(EVT.kind==='tilt'?'GRAVITY TILT':'COLOR STORM',VW/2,y0+27*u,17*u,PALE,'center',0,260*u)}
  if(EVT.kind==='tilt'&&EVT.phase==='on'){const cx=VW/2,cy=VH*.2;x.save();x.translate(cx+120*u,cy);x.fillStyle='rgba(201,182,255,.9)';x.beginPath();x.moveTo(-18*u,-9*u);x.lineTo(6*u,-9*u);x.lineTo(6*u,-18*u);x.lineTo(24*u,0);x.lineTo(6*u,18*u);x.lineTo(6*u,9*u);x.lineTo(-18*u,9*u);x.closePath();x.fill();x.restore()}
  if(EVT.kind==='storm'&&EVT.phase==='on')txt(EVT.sheltered?'SHELTERED — NO COLOR':'IN THE RAIN  +'+EVT.rate+'/s',VW/2,VH*.2,22*u,EVT.sheltered?'#c3c8dc':YEL,'center',0,420*u);
- if(EVT.toast){const k=EVT.toast,a=Math.min(1,k.t/.6,(3.6-k.t)/.25+.2);x.save();x.globalAlpha=a;txt(k.a,VW/2,VH*.32,38*u,'#efe6ff','center',.02,760*u);if(k.b)txt(k.b,VW/2,VH*.32+30*u,20*u,'#c9b6ff','center',0,760*u);x.restore()}}
+ if(EVT.toast){const k=EVT.toast,a=Math.min(1,k.t/.6,(3.6-k.t)/.25+.2);x.save();x.globalAlpha=a;const ky=S.msg&&!S.dead?VH*.46:VH*.32;txt(k.a,VW/2,ky,38*u,'#efe6ff','center',.02,760*u);if(k.b)txt(k.b,VW/2,ky+30*u,20*u,'#c9b6ff','center',0,760*u);x.restore()}}
 
 // ================= PHASE 6 WEAPONS: basics, ownership, wall-buys, box timing =================
 WEAPONS.push(
@@ -4010,7 +4010,7 @@ function wallNear(){for(const B of WALLS)if(Math.hypot(P.x-B.x,P.z-B.z)<2.4)retu
 function wallInteract(){const B=wallNear();if(!B||S.dead)return false;const own=S.ownL.includes(B.w),cost=own?B.ammo:B.price;
  if(CB.amt<cost){sfx('boxDeny');return true}cbSpend(cost);sfx('boxTake');FLOATS.push({p:new THREE.Vector3(B.x,2.4,B.z),s:'-'+cost+' color',t:0});
  if(own){const W=WS[B.w];W.mag=W.magMax;W.reserve=W.reserveMax}else giveWeapon(B.w);return true}
-function drawWallHUD(){const B=wallNear();if(!B||S.dead)return;const own=S.ownL.includes(B.w);txt('F  '+(own?'AMMO ':'BUY ')+WNAMES[B.w]+'  '+(own?B.ammo:B.price)+' color',VW/2,VH*.72,28,CB.amt>=(own?B.ammo:B.price)?'#ffd95e':DANGER,'center',0,300)}
+function drawWallHUD(){const B=wallNear();if(!B||S.dead)return;const own=S.ownL.includes(B.w);txt('[F]  '+(own?'AMMO ':'BUY ')+WNAMES[B.w]+'  '+(own?B.ammo:B.price)+' color',VW/2,VH*.72,28,CB.amt>=(own?B.ammo:B.price)?'#ffd95e':DANGER,'center',0,300)}
 
 // ================= CUL-DE-SAC COMPLETION (Phase 6) =================
 const CDS={gateOpen:false,lt:0,bonus:false,ext:0,ban:'',bt:0,fwQ:0,fwT:0,fw:[]},GATE={a:2.99,r:36.8};
@@ -4281,12 +4281,12 @@ function sigInteract(){if(PERCH.on){perchToggle();return true}const s=Z2.near;if
  if(s.id==='rootbow'){if(s.st==='ready')bowClaim(s);else{const W=WS[WI.bow];if(CB.amt<250||S.ownL.includes(WI.bow)&&W.reserve>=W.reserveMax){sfx('boxDeny');return true}cbSpend(250);giveWeapon(WI.bow)}return true}
  if(s.id==='rfx'){const k=rfxStock();if(!k||RFX.held.length>=RFX.max||CB.amt<rfxP(k)){sfx('boxDeny');return true}cbSpend(rfxP(k));s.st='claimed';eggGrant({id:k,def:RFD[k]});return true}
  if(s.st==='ready'){s.st='claimed';sfx('boxTake');FLOATS.push({p:new THREE.Vector3(s.x,2.4,s.z),s:s.name+' CLAIMED',t:0})}return true}
-function drawSigHUD(){const s=Z2.near;if(!s||S.dead)return;const u=VH/720;let a,c=YEL;if(PERCH.on)return;if(s.st==='locked'&&s.id!=='stock'){a=s.id==='med'?'RESTORE THE HOSPITAL TO STOCK THIS':s.id==='rfx'?'RESTORE THE HOSPITAL OR APARTMENTS TO STOCK THIS':'RESTORE THE '+s.b.nm+' TO UNLOCK';c='#c3c8dc'}else if(s.id==='stock'){const W=curW();a=(S.w>=4&&S.w<=6)?'DREAM WEAPONS RUN ON COLOR':'F  AMMO  '+ammoPrice(s)+' color';if(CB.amt<ammoPrice(s))c=DANGER}else if(s.id==='hosp'||s.id==='med'){const dg=s.id==='med',hc=dg?MED.healDrug:MED.healC;if(S.hp<S.hpMax-1){a='F  HEAL '+MED.heal+' HP  '+hc+' color';if(CB.amt<hc)c=DANGER}else if(dg)a='HEALTH IS FULL';else if(MED.wind)a='SECOND WIND READY';else{a='F  SECOND WIND  '+MED.windP()+' color';if(CB.amt<MED.windP())c=DANGER}}
- else if(s.id==='rootbow'){a=s.st==='ready'?'F  TAKE THE ROOT BOW':'F  ROOT BOW + ARROWS  250 color';if(s.st!=='ready'&&CB.amt<250)c=DANGER}
- else if(s.id==='rfx'){const k=rfxStock();a=k?'F  '+RFD[k].name+'  '+rfxP(k)+' color':'REFLEXES SOLD OUT';if(k&&CB.amt<rfxP(k))c=DANGER}
- else if(s.id==='apt'){a=PERCH.cdT>0?'FIRE ESCAPE  back in '+Math.ceil(PERCH.cdT)+'s':'F  CLIMB THE FIRE ESCAPE';if(PERCH.cdT>0)c='#c3c8dc'}
- else a=s.st==='ready'?'F  CLAIM '+s.name:s.name+' CLAIMED';
- txt(a,VW/2,VH*.72,28*u,c,'center',0,620*u);txt(s.id==='stock'&&s.st==='locked'?'RESTORE THE DRUG STORE FOR CHEAPER AMMO AND SIGNATURE STOCK':s.id==='stock'?'STOCKED: '+(Z2.sigs.filter(q=>['creep','hosp','apt'].includes(q.id)&&q.st==='claimed').length)+'/3 SIGNATURES':s.sub,VW/2,VH*.72+26*u,17*u,'#c3c8dc','center',0,560*u)}
+function drawSigHUD(){const s=Z2.near;if(!s||S.dead)return;const u=VH/720;let a,c=YEL;if(PERCH.on)return;if(s.st==='locked'&&s.id!=='stock'){a=s.id==='med'?'RESTORE THE HOSPITAL TO STOCK THIS':s.id==='rfx'?'RESTORE THE HOSPITAL OR APARTMENTS TO STOCK THIS':'RESTORE THE '+s.b.nm+' TO UNLOCK';c='#c3c8dc'}else if(s.id==='stock'){const W=curW();a=(S.w>=4&&S.w<=6)?'DREAM WEAPONS RUN ON COLOR':'[F]  AMMO  '+ammoPrice(s)+' color';if(CB.amt<ammoPrice(s))c=DANGER}else if(s.id==='hosp'||s.id==='med'){const dg=s.id==='med',hc=dg?MED.healDrug:MED.healC;if(S.hp<S.hpMax-1){a='[F]  HEAL '+MED.heal+' HP  '+hc+' color';if(CB.amt<hc)c=DANGER}else if(dg)a='HEALTH IS FULL';else if(MED.wind)a='SECOND WIND READY';else{a='[F]  SECOND WIND  '+MED.windP()+' color';if(CB.amt<MED.windP())c=DANGER}}
+ else if(s.id==='rootbow'){a=s.st==='ready'?'[F]  TAKE THE ROOT BOW':'[F]  ROOT BOW + ARROWS  250 color';if(s.st!=='ready'&&CB.amt<250)c=DANGER}
+ else if(s.id==='rfx'){const k=rfxStock();a=k?'[F]  '+RFD[k].name+'  '+rfxP(k)+' color':'REFLEXES SOLD OUT';if(k&&CB.amt<rfxP(k))c=DANGER}
+ else if(s.id==='apt'){a=PERCH.cdT>0?'FIRE ESCAPE  back in '+Math.ceil(PERCH.cdT)+'s':'[F]  CLIMB THE FIRE ESCAPE';if(PERCH.cdT>0)c='#c3c8dc'}
+ else a=s.st==='ready'?'[F]  CLAIM '+s.name:s.name+' CLAIMED';
+ txt(a,VW/2,VH*.72,28*u,c,'center',0,620*u);{const b=s.st==='locked'?'':s.id==='hosp'||s.id==='med'?(a.includes('SECOND WIND  ')?'GET BACK UP ONCE WHEN YOU GO DOWN':''):s.id==='rfx'&&rfxStock()?RFD[rfxStock()].blurb:'';if(b)txt(b,VW/2,VH*.72+28*u,22*u,PALE,'center',0,560*u)}}
 
 // ================= NAVIGATION GRID: zombies walk around houses, cars and walls instead of into them =================
 const NAV={c:.8,x0:-43,z0:BLZ.on?-137.6:-104,w:204,h:BLZ.on?372:330,free:null,dist:null,q:null,t:0,gx:-1,gz:-1,ms:0};NAV.free=new Uint8Array(NAV.w*NAV.h);NAV.dist=new Uint16Array(NAV.w*NAV.h);NAV.q=new Int32Array(NAV.w*NAV.h);
@@ -4386,9 +4386,9 @@ function sinkReset(){INF.lvl={};INF.prog={};OC.t=OC.cdT=OC.uses=0;MED.wind=0;MED
 function drawSinkHUD(){if(S.dead)return;const x=hx,u=VH/720,cx=VW/2+58*u,cy=VH-58*u,r=18*u,on=OC.t>0,ok=!on&&OC.cdT<=0&&CB.amt>=OC.price(),f=on?OC.t/OC.dur:OC.cdT>0?1-OC.cdT/OC.cd:1;
  if(!BLZ.on){x.save();x.lineWidth=5*u;x.strokeStyle='rgba(0,0,0,.55)';x.beginPath();x.arc(cx,cy,r,0,6.283);x.stroke();x.strokeStyle=on?'#ffb52e':ok?'#ffd95e':'#7d8298';x.beginPath();x.arc(cx,cy,r,-1.5708,-1.5708+6.283*f);x.stroke();x.fillStyle='#fff';x.font='700 '+13*u+'px sans-serif';x.textAlign='center';x.fillText('Q',cx,cy+5*u);x.fillStyle=ok?'#ffd95e':'#aeb4cc';x.font='700 '+11*u+'px sans-serif';x.fillText(on?'OVERCHARGE':OC.price(),cx,-999);x.restore()}
  if(MED.wind)txt('SECOND WIND',96*u,VH-232*u,15*u,'#ff8f9c','center',0,170*u);
- if(PERCH.on)txt((PERCH.ride?'FERRIS WHEEL  ':'FIRE ESCAPE  ')+Math.ceil(PERCH.t)+'s   E to '+(PERCH.ride?'hop off':'climb down'),VW/2,VH*.8,20*u,PALE,'center',0,460*u);
+ if(PERCH.on)txt((PERCH.ride?'FERRIS WHEEL  ':'FIRE ESCAPE  ')+Math.ceil(PERCH.t)+'s   [F]  '+(PERCH.ride?'HOP OFF':'CLIMB DOWN'),VW/2,VH*.8,20*u,PALE,'center',0,460*u);
  if(PERCH.lore){txt(PERCH.lore[0],VW/2,VH*.66,24*u,YEL,'center',0,560*u);txt(PERCH.lore[1],VW/2,VH*.66+26*u,17*u,'#c3c8dc','center',0,640*u)}
- if(INF.near){const L=infL(S.w),W=curW();if(!INF.open())txt('RESTORE THE TENT TO USE THIS',VW/2,VH*.72,24*u,'#c3c8dc','center',0,620*u);else if(L>=INF.max&&L<3)txt('TIER '+(L+1)+' NEEDS THE BIG TOP STAGE',VW/2,VH*.72,26*u,YEL,'center',0,620*u);else if(L>=3)txt(W.name+' IS FULLY INFUSED',VW/2,VH*.72,28*u,YEL,'center',0,620*u);else{const p=(INF.prog[S.w]||0)/INF.cost[L];txt((INF.pour?'INFUSING  ':'HOLD F  INFUSE  ')+W.name+'  +'+(L+1),VW/2,VH*.72,28*u,YEL,'center',0,680*u);txt(Math.round(INF.prog[S.w]||0)+' / '+INF.cost[L]+' color     x'+INF.mul[L+1]+' damage'+(L?'':'  +  '+VERB[W.id]),VW/2,VH*.72+26*u,17*u,'#c3c8dc','center',0,560*u);const w=260*u;x.fillStyle='rgba(10,12,20,.75)';x.fillRect(VW/2-w/2,VH*.72+38*u,w,9*u);x.fillStyle='#48e8ff';x.fillRect(VW/2-w/2,VH*.72+38*u,w*p,9*u)}}}
+ if(INF.near){const L=infL(S.w),W=curW();if(!INF.open())txt('RESTORE THE TENT TO USE THIS',VW/2,VH*.72,24*u,'#c3c8dc','center',0,620*u);else if(L>=INF.max&&L<3)txt('TIER '+(L+1)+' NEEDS THE BIG TOP STAGE',VW/2,VH*.72,26*u,YEL,'center',0,620*u);else if(L>=3)txt(W.name+' IS FULLY INFUSED',VW/2,VH*.72,28*u,YEL,'center',0,620*u);else{const p=(INF.prog[S.w]||0)/INF.cost[L];txt((INF.pour?'INFUSING  ':'HOLD [F]  INFUSE  ')+W.name+'  '+Math.max(0,Math.ceil(INF.cost[L]-(INF.prog[S.w]||0)))+' COLOR',VW/2,VH*.72,28*u,YEL,'center',0,680*u);txt('X'+INF.mul[L+1]+' DAMAGE'+(L?'':'  +  '+VERB[W.id]),VW/2,VH*.72+28*u,22*u,PALE,'center',0,560*u);const w=260*u;x.fillStyle='rgba(10,12,20,.75)';x.fillRect(VW/2-w/2,VH*.72+42*u,w,9*u);x.fillStyle='#48e8ff';x.fillRect(VW/2-w/2,VH*.72+42*u,w*p,9*u)}}}
 // eggs that moved from cul-de-sac lamps to Zone 2 (Colin Dec 26)
 for(const[k,id]of[[2,'skin'],[3,'eyes']]){const E=eggBuild(Z2.lamps[k],id);E.pool.position.y=.15;Z2.lamps[k].pool.position.y=.14}
 
@@ -4553,7 +4553,7 @@ const crateNear=()=>CRATES.find(B=>B.g.visible&&Math.hypot(P.x-B.x,P.z-B.z)<2.4)
 const _wI=wallInteract;wallInteract=function(){const B=crateNear();if(!B||S.dead)return _wI();const W=curW();
  if(W.free||(S.w>=4&&S.w<=6)||(W.mag>=W.magMax&&W.reserve>=W.reserveMax)||CB.amt<B.ammo){sfx('boxDeny');return true}
  cbSpend(B.ammo);W.mag=W.magMax;W.reserve=W.reserveMax;S.reloadT=0;sfx('boxTake');FLOATS.push({p:new THREE.Vector3(B.x,2,B.z),s:'-'+B.ammo+' color',t:0});return true};
-const _wH=drawWallHUD;drawWallHUD=function(){const B=crateNear();if(!B||S.dead)return _wH();const W=curW();txt(W.free?'SLINGSHOT NEEDS NO AMMO':(S.w>=4&&S.w<=6)?'DREAM WEAPONS RUN ON COLOR':'F  AMMO  '+B.ammo+' color',VW/2,VH*.72,28,W.free||CB.amt>=B.ammo?'#ffd95e':DANGER,'center',0,420)};
+const _wH=drawWallHUD;drawWallHUD=function(){const B=crateNear();if(!B||S.dead)return _wH();const W=curW();txt(W.free?'SLINGSHOT NEEDS NO AMMO':(S.w>=4&&S.w<=6)?'DREAM WEAPONS RUN ON COLOR':'[F]  AMMO  '+B.ammo+' color',VW/2,VH*.72,28,W.free||CB.amt>=B.ammo?'#ffd95e':DANGER,'center',0,420)};
 
 // ================= ASK 4: PAINTER BOSS RAID ESCALATION =================
 // Same rhythm as before (every 3rd round from 5, one at a time). What changes is what he brings on each visit.
@@ -7145,12 +7145,12 @@ function creepClaim(s){giveWeapon(WI.creep);if(!POOLIDX.includes(WI.creep))POOLI
 {const r0=wpnReset;wpnReset=function(){r0();const k=POOLIDX.indexOf(WI.creep);if(k>=0)POOLIDX.splice(k,1)}}
 
 // ================= THE SIX OPEN SIGNATURE SPOTS (first proposals, one per building) =================
-const SGX={church:{nm:'TOLL THE BELL',sub:'pins every enemy on the ground for 5 s and rings the paint off them',cost:350,cd:60},
- fount:{nm:'MAKE A WISH',sub:'toss color in. healing, ammo, triple back, or nothing',cost:200,cd:5},
- game:{nm:'CUP STACKS',sub:'shoot the stacks: 3 = full ammo, 5 = a free gun',cost:100,cd:25},
- wag:{nm:'WAGON SWAP',sub:'trade the gun in your hands for a random one',cost:475,cd:4},
- fwk:{nm:'ROCKET BARRAGE',sub:'10 rockets on the nearest enemies',cost:500,cd:45},
- fer:{nm:'RIDE THE WHEEL',sub:'one slow turn, out of reach, guns free',cost:0,cd:60}};
+const SGX={church:{nm:'TOLL THE BELL',sub:'PINS EVERY ENEMY FOR 5 SECONDS',cost:350,cd:60},
+ fount:{nm:'MAKE A WISH',sub:'HEALING, AMMO, TRIPLE BACK OR NOTHING',cost:200,cd:5},
+ game:{nm:'CUP STACKS',sub:'HIT 3 FOR AMMO, 5 FOR A GUN',cost:100,cd:25},
+ wag:{nm:'WAGON SWAP',sub:'TRADES YOUR GUN FOR A RANDOM ONE',cost:475,cd:4},
+ fwk:{nm:'ROCKET BARRAGE',sub:'10 ROCKETS AT THE NEAREST ENEMIES',cost:500,cd:45},
+ fer:{nm:'RIDE THE WHEEL',sub:'SHOOT FROM OUT OF REACH',cost:0,cd:60}};
 for(const k in SGX)SGX[k].t=0;
 const CUP={t:0,hit:0,l:[],m:new THREE.MeshBasicMaterial({color:0xf4f0e6}),r:new THREE.MeshBasicMaterial({color:0xff5a73})},BRG={n:0,t:0,l:[]},RIDE={t:0,T:24};
 (function(){const b=Z4.game,g0=new THREE.CylinderGeometry(.13,.1,.26,8);for(let i=0;i<5;i++){const g=new THREE.Group();for(const[x,y]of[[-.29,.13],[0,.13],[.29,.13],[-.145,.4],[.145,.4],[0,.67]]){const c=new THREE.Mesh(g0,i%2?CUP.m:CUP.r);c.position.set(x,y,0);g.add(c)}const q=b.loc((i-2)*1.25,b.dp/2+.5),w=z2w(...q);g.position.set(w.x,1.35,w.z);g.rotation.y=-GATE.a+b.ry;g.visible=false;scene.add(g);const o={g,p:new THREE.Vector3(w.x,1.7,w.z),r:.55,x:w.x,z:w.z,i,up:false,on(){return CUP.t>0&&o.up},hit(){o.up=false;g.visible=false;CUP.hit++;sfx('thud');for(let k=0;k<10;k++)ppEmit(o.p.x,o.p.y,o.p.z,(Math.random()-.5)*5,2+Math.random()*3,(Math.random()-.5)*5,1,.95,.85,.6);if(CUP.hit===5)cupEnd()}};CUP.l.push(o);TG.l.push(o)}})();
@@ -7172,8 +7172,8 @@ function rideOff(){PERCH.on=false;PERCH.ride=false;const s=Z2.sig('fer'),k=navFr
 {const t0=perchToggle;perchToggle=function(){if(PERCH.on&&PERCH.ride)return rideOff();t0()};const c0=perchClamp;perchClamp=function(){if(!PERCH.ride)return c0();const a=(1-PERCH.t/RIDE.T)*6.2832,w=z2w(-95+1.9,38+Math.sin(a)*7);P.x=w.x;P.z=w.z;PERCH.y=9-Math.cos(a)*7-.9;P.y=PERCH.y;P.vy=0};
  const s0=sigInteract;sigInteract=function(){const s=Z2.near;if(!PERCH.on&&s&&!S.dead&&s.st!=='locked'){if(SGX[s.id])return sgxUse(s);if(s.id==='creep'){if(s.st==='ready')creepClaim(s);else{const W=WS[WI.creep];if(CB.amt<250||S.ownL.includes(WI.creep)&&W.reserve>=W.reserveMax){sfx('boxDeny');return true}cbSpend(250);giveWeapon(WI.creep)}return true}}return s0()};
  const d0=drawSigHUD;drawSigHUD=function(){const s=Z2.near;if(CUP.t>0)txt('CUPS '+CUP.hit+'/5   '+Math.ceil(CUP.t)+'s',VW/2,VH*.24,26*VH/720,YEL,'center',0,360);if(!s||S.dead||PERCH.on||s.st==='locked'||!(SGX[s.id]||s.id==='creep'))return d0();const u=VH/720,X=SGX[s.id];let a,c=YEL,b;
-  if(!X){a=s.st==='ready'?'F  TAKE THE CREEP DISH':'F  CREEP DISH + PIZZAS  250 color';b='whole pizzas that saw through a line';if(s.st!=='ready'&&CB.amt<250)c=DANGER}else{a=X.t>0?X.nm+'  back in '+Math.ceil(X.t)+'s':'F  '+X.nm+(X.cost?'  '+X.cost+' color':'');b=X.sub;c=X.t>0?'#c3c8dc':CB.amt<X.cost?DANGER:YEL}
-  txt(a,VW/2,VH*.72,28*u,c,'center',0,620*u);txt(b,VW/2,VH*.72+26*u,17*u,'#c3c8dc','center',0,560*u)}}
+  if(!X){a=s.st==='ready'?'[F]  TAKE THE CREEP DISH':'[F]  CREEP DISH + PIZZAS  250 color';b='PIZZAS THAT SAW THROUGH A LINE';if(s.st!=='ready'&&CB.amt<250)c=DANGER}else{a=X.t>0?X.nm+'  back in '+Math.ceil(X.t)+'s':'[F]  '+X.nm+(X.cost?'  '+X.cost+' color':'');b=X.sub;c=X.t>0?'#c3c8dc':CB.amt<X.cost?DANGER:YEL}
+  txt(a,VW/2,VH*.72,28*u,c,'center',0,620*u);if(X?X.t<=0:b)txt(b,VW/2,VH*.72+28*u,22*u,PALE,'center',0,560*u)}}
 function sgxReset(){for(const k in SGX)if(SGX[k].cd)SGX[k].t=0;CUP.t=0;BRG.n=0;BRG.l.length=0;PERCH.ride=false;for(const o of CUP.l){o.up=false;o.g.visible=false}}
 {const r0=z2Reset;z2Reset=function(){sgxReset();return r0()}}
 function sgxUpdate(dt,t){raidTelUpdate(dt,t);for(const k in SGX)if(SGX[k].t>0)SGX[k].t-=dt;
@@ -7470,9 +7470,9 @@ function finUpdate(dt,t){FIN.t+=dt;const st=FIN.st;
 function finCam(){if(finIn()){const x=cam.position.x-AR.x,z=cam.position.z-AR.z,q=Math.hypot(x,z);if(q>14.9){const k=14.9/q;cam.position.x=AR.x+x*k;cam.position.z=AR.z+z*k;cam.updateMatrixWorld()}}if(FIN.din)dropCam();if(!FIN.cine)return;const k=_smf(clamp((FIN.t-1.6)/2,0,1))*(1-_smf(clamp((FIN.t-8.2)/1,0,1)));if(k<=0)return;const q=cam.quaternion.clone();cam.lookAt(cam.position.x,cam.position.y+92,cam.position.z-74);cam.quaternion.slerpQuaternions(q,cam.quaternion.clone(),k);cam.position.y+=.2*k;cam.updateMatrixWorld()}
 function drawFinHUD(){const u=VH/720,st=FIN.st,x=hx;if(st==='off'&&!FIN.fade)return;x.save();
  if(st==='zenith'){if(FIN.t>.8&&FIN.t<8.8)x.clearRect(0,0,VW,VH);x.fillStyle='#000';const b=clamp(FIN.t,0,1)*(1-clamp((FIN.t-8.4),0,1))*VH*.1;x.fillRect(0,0,VW,b);x.fillRect(0,VH-b,VW,b);if(FIN.t>.4&&FIN.t<2.6)txt('...',VW/2,VH*.52,60*u,PALE,'center',0,300)}
- if(st==='tunnel'){const v=new THREE.Vector3(FIN.tun.x,2.4,FIN.tun.z),d=Math.hypot(P.x-v.x,P.z-v.z);v.project(cam);let a=(v.x*.5+.5)*VW,b=(-v.y*.5+.5)*VH;if(v.z>1){a=VW-a;b=VH*.8}a=clamp(a,VW*.14,VW*.86);b=clamp(b,VH*.2,VH*.72);if(!FIN.near)txt('TUNNEL  '+Math.round(d)+'m',a,b,20*u,'#ffe9a8','center',0,220*u);else{txt('F  BREAK THE BARRICADE  '+FIN.cost+' color',VW/2,VH*.72,28*u,CB.amt>=FIN.cost?YEL:DANGER,'center',0,620*u);txt('no way back until it is over',VW/2,VH*.72+26*u,17*u,'#c3c8dc','center',0,560*u)}}
+ if(st==='tunnel'){const v=new THREE.Vector3(FIN.tun.x,2.4,FIN.tun.z),d=Math.hypot(P.x-v.x,P.z-v.z);v.project(cam);let a=(v.x*.5+.5)*VW,b=(-v.y*.5+.5)*VH;if(v.z>1){a=VW-a;b=VH*.8}a=clamp(a,VW*.14,VW*.86);b=clamp(b,VH*.2,VH*.72);if(!FIN.near)txt('TUNNEL  '+Math.round(d)+'m',a,b,20*u,'#ffe9a8','center',0,220*u);else{txt('[F]  BREAK THE BARRICADE  '+FIN.cost+' color',VW/2,VH*.72,28*u,CB.amt>=FIN.cost?YEL:DANGER,'center',0,620*u);txt('NO WAY BACK UNTIL IT IS OVER',VW/2,VH*.72+28*u,22*u,PALE,'center',0,560*u)}}
  if(st==='fight'&&FIN.din&&FIN.din<DROP.T)x.clearRect(0,0,VW,VH);if(st==='fight'&&!(FIN.din&&FIN.din<DROP.T)){const w=460*u,h=16*u,x0=VW/2-w/2,y0=20*u,n=BOS.eyes.filter(e=>!e.dead).length,k=BOS.phase===1?n/11:clamp(BOS.hp/AR.mouthHP,0,1);x.fillStyle='rgba(10,12,20,.8)';x.fillRect(x0,y0,w,h);x.fillStyle='#ffe23a';x.fillRect(x0,y0,w*k,h);x.lineWidth=3*u;x.strokeStyle=INK;x.strokeRect(x0,y0,w,h);txt(BOS.phase===1?'EYES  '+n+'/11':'THE HEAD',VW/2,y0+h+22*u,21*u,YEL,'center',0,300*u);const B=BOS.br;if((B.w||B.k)&&!S.dead)txt(B.mode?'IT BREATHES IN: RUN FROM THE MOUTH':'IT BLOWS: STAY OFF THE EDGE',VW/2,VH*.25,26*u,B.k?DANGER:YEL,'center',0,620*u);if(psyBusy()&&!S.dead&&!B.w&&!B.k)txt(PSY.st===3?'MOVE':'THE EYE IS ON YOU: KEEP MOVING',VW/2,VH*.25,26*u,PSY.st===3?DANGER:YEL,'center',0,620*u);if((S.dead||FIN.whyT>0)&&FIN.why)txt(FIN.why,VW/2,VH*.44,34*u,DANGER,'center',0,620*u)}
- if(st==='credits'){const k=clamp(FIN.t/1.5,0,1);x.fillStyle='rgba(8,8,16,'+.62*k+')';x.fillRect(0,0,VW,VH);x.globalAlpha=k;txt('DREAM JAMMERS',VW/2,VH*.3,76*u,YEL,'center',-.02,820*u);if(FIN.t>1.5)txt('CHAPTER ONE',VW/2,VH*.39,30*u,PALE,'center',0,500*u);if(FIN.t>2.6)txt('dream depth '+S.round+'    kills '+S.kills+'    '+Math.floor((FIN.time||0)/60)+' min',VW/2,VH*.5,24*u,'#c9d3ff','center',0,700*u);if(FIN.t>3.8)txt('TO BE CONTINUED',VW/2,VH*.62,34*u,'#ff8fc0','center',0,500*u);if(FIN.t>5)txt('F  back to the cul-de-sac',VW/2,VH*.76,24*u,PALE,'center',0,500*u);x.globalAlpha=1}
+ if(st==='credits'){const k=clamp(FIN.t/1.5,0,1);x.fillStyle='rgba(8,8,16,'+.62*k+')';x.fillRect(0,0,VW,VH);x.globalAlpha=k;txt('DREAM JAMMERS',VW/2,VH*.3,76*u,YEL,'center',-.02,820*u);if(FIN.t>1.5)txt('CHAPTER ONE',VW/2,VH*.39,30*u,PALE,'center',0,500*u);if(FIN.t>2.6)txt('dream depth '+S.round+'    kills '+S.kills+'    '+Math.floor((FIN.time||0)/60)+' min',VW/2,VH*.5,24*u,'#c9d3ff','center',0,700*u);if(FIN.t>3.8)txt('TO BE CONTINUED',VW/2,VH*.62,34*u,'#ff8fc0','center',0,500*u);if(FIN.t>5)txt('[F]  back to the cul-de-sac',VW/2,VH*.76,24*u,PALE,'center',0,500*u);x.globalAlpha=1}
  if(FIN.wh>0){x.fillStyle='rgba(255,240,250,'+FIN.wh+')';x.fillRect(0,0,VW,VH)}
  if(FIN.fade>0){x.fillStyle='rgba(255,250,235,'+Math.min(1,FIN.fade)+')';x.fillRect(0,0,VW,VH)}x.restore()}
 {const z0=drawZoneHUD;drawZoneHUD=function(){if(FIN.st==='zenith'||ZN.cur===Z6)return;z0()}}
