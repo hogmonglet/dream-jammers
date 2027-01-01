@@ -2,8 +2,8 @@
 const BLP={d:null,g:{}};
 {const C=[0xc7789f,0x9a5279, 0xfbecc4,0xdcc493, 0xb89552,0x8c6d38, 0xb4b6be,0x868a96, 0x47474c,0x323238, 0x3d2df0,0x2a1bb8, 0xfbe28d,0xe6c05a, 0xb8a695,0x8f7f70, 0x7dbfa8,0x578f7d, 0x7b4f33,0x553421, 0x3f342f,0x241d1b, 0x74305a,0x74305a, 0x9a4470,0x9a4470];BLP.pal=C.map(c=>new THREE.Color(c))}
 function blpGeo(n,pick){const k=n+(pick||'');if(BLP.g[k])return BLP.g[k];const d=BLP.d,m=d.m[n],b=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),q=new Int16Array(b(m[0]).buffer),l=b(m[1]),P=[],C=[];
- const NN=[],F=enmSoft(d,n,[d.tc.map((c,i)=>['tc'+i,c]).concat([['tcs0'],['tcs1']]),d.hc.map((c,i)=>['hc'+i,c])],22,enmPair);for(let i=0;i<l.length;i++){const inn=l[i]===22;if(pick==='in'?!inn:pick==='out'?inn:false)continue;const[e0,e1]=(enmPair)(l[i]),c0=(x=>[x.r*2,x.g*2,x.b*2])(BLP.pal[e0]),c1=(x=>[x.r*2,x.g*2,x.b*2])(BLP.pal[e1]||BLP.pal[e0]);for(let j=0;j<3;j++){const u=enmTone(F.S[i*3+j]);P.push(q[i*9+j*3]/d.q,q[i*9+j*3+1]/d.q,q[i*9+j*3+2]/d.q);NN.push(F.N[i*9+j*3],F.N[i*9+j*3+1],F.N[i*9+j*3+2]);for(let w=0;w<3;w++)C.push(c1[w]+(c0[w]-c1[w])*u)}}
- const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('color',new THREE.Float32BufferAttribute(C,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(NN,3));g.computeBoundingSphere();return BLP.g[k]=g}
+ for(let i=0;i<l.length;i++){const inn=l[i]===22;if(pick==='in'?!inn:pick==='out'?inn:false)continue;const c=BLP.pal[l[i]];for(let j=0;j<3;j++){P.push(q[i*9+j*3]/d.q,q[i*9+j*3+1]/d.q,q[i*9+j*3+2]/d.q);C.push(c.r*2,c.g*2,c.b*2)}}
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('color',new THREE.Float32BufferAttribute(C,3));g.computeVertexNormals();g.computeBoundingSphere();return BLP.g[k]=g}
 PALETTE.half=0x808080;
 function buildPainterBL(c){const{parts,chunksT,chunksH,M,tag,torso,head,shorts,upperArmL,upperArmR,forearmHandL,forearmHandR,legL,legR,group,refs}=c;
  const strip=g=>{for(const o of g.children.slice())if(o.isMesh)g.remove(o)};

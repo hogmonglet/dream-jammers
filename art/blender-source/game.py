@@ -489,7 +489,6 @@ r("function prjFire(W){","function prjFire(W){if(W.id==='slingshot'&&typeof SLG!
 r("const h=SHW.fire[CLS];rhx","const h=S.w===11&&SLF[CLS]||SHW.fire[CLS];rhx")
 r("if(BLZ.on)chIK(ARl.up,ARl.lo,BTK.A1,BTK.A2,_tw,_cv.c);","{const q=EGH?EK.sw||0:0;let e=1;if(EGH){enOut(_tw,.17);e=enLen(_tw,_cv.d)}if(q>.01){_cv.c.lerp(_b3.set(_cv.d.x+fx*1.6-rx*.25,_cv.d.y-.5,_cv.d.z+fz*1.6-rz*.25),q)}if(EGH){ARl.lo.position.y=-BTK.A1*e;ARl.hd.position.y=-BTK.A2*e}if(BLZ.on)chIK(ARl.up,ARl.lo,BTK.A1*e,BTK.A2*e,_tw,_cv.c);else chIK(ARl.up,ARl.lo,.3,.28,_tw,_cv.c)}if(0);")
 r("if(BLZ.on)chIK(ARc.up,ARc.lo,BTK.A1,BTK.A2,_tw,_cv.c);","if(EGH){enOut(_tw,.17);const e=enLen(_tw,_tw2);ARc.lo.position.y=-BTK.A1*e;ARc.hd.position.y=-BTK.A2*e;chIK(ARc.up,ARc.lo,BTK.A1*e,BTK.A2*e,_tw,_cv.c)}else if(BLZ.on)chIK(ARc.up,ARc.lo,BTK.A1,BTK.A2,_tw,_cv.c);")
-r(": new THREE.MeshBasicMaterial({ color: c, side: THREE.DoubleSide }));",": (m=>BLZ.on?softMat(m):m)(new THREE.MeshBasicMaterial({ color: c, side: THREE.DoubleSide })));")
 # ---- Dec 31 playtest: a toaster in each hand; one prompt at a time; the graveyard's ground is where it looks; nothing walls off the gate
 r("_tw.lerp(_tw2,wA*(1-puA))}","_tw.lerp(_tw2,wA*(1-puA))}if(ttLH(gm))chWorld(-rhx,rhy,rhz,_tw);")
 r("chOrient(ARl.hd,_aq);if(TKH&&CHA.tk>0){","chOrient(ARl.hd,_aq);if(ttLH(gm))ttAim(ARl.hd,_aq2);if(TKH&&CHA.tk>0&&!ttLH(gm)){")
@@ -536,6 +535,16 @@ def _slot(s):
     t=''.join(out)+s[p:]
     t,b=_re.subn(r",cx,cy\+(33|36|39)\*u\)",',cx,-999)',t);print('chain links',n,b);return t
 s=_slot(s)
+# ---- Jan 1: abilities on 1 2 3, ultimate on Q; the old everyone-overcharge is gone. Keys are read by position so Shift+1 is still 1
+r("auInit();const k=e.key.toLowerCase();keys[k]=true;","auInit();const k=keyOf(e);keys[k]=true;")
+r("addEventListener('keyup',e=>{keys[e.key.toLowerCase()]=false;dashKeyUp(e.key.toLowerCase())});","addEventListener('keyup',e=>{keys[keyOf(e)]=false;dashKeyUp(keyOf(e))});")
+r("function switchW(i){","const keyOf=e=>{const d=/^Digit(\\d)$/.exec(e.code||'');return d?d[1]:(e.key||'').toLowerCase()};\nfunction switchW(i){")
+r("if(k==='1')switchW(0);if(k==='2')switchW(1);if(k==='3')switchW(2);","if((k==='f'||k===']')&&!e.repeat)cycleW(1);if(k==='['&&!e.repeat)cycleW(-1);")
+r("if(k==='f'&&!e.repeat)EGH?","if(k==='1'&&!e.repeat)EGH?");r("if(k==='g'&&!e.repeat)EGH?","if(k==='2'&&!e.repeat)EGH?");r("if(k==='b'&&!e.repeat)EGH?","if(k==='3'&&!e.repeat)EGH?")
+r("if(k==='z'&&!e.repeat)EGH?","if(k==='q'&&!e.repeat)EGH?");r("if(k==='q'&&!e.repeat)ocTry();","")
+r("if(e.key&&e.key.toLowerCase()==='z')trGo()","if(keyOf(e)==='q')trGo()");r("if(e.key&&e.key.toLowerCase()==='b')bfGo()","if(keyOf(e)==='3')bfGo()")
+r("function ocTry(){if(S.dead","function ocTry(){if(BLZ.on||S.dead");r("'LET GO':'FGBZ'[i]","'LET GO':'123Q'[i]")
+r('<span class="k">click / Space</span>fire <span class="k">1 2 3</span>pistol, SMG, shotgun <span class="k">R</span>reload <span class="k">T</span>this panel. Debug: H hurt, N skip round, Z kill nearest, C colour returns, B boss sky.','<span class="k">click</span>fire <span class="k">F / wheel</span>swap gun <span class="k">R</span>reload <span class="k">V</span>melee <span class="k">E</span>use <span class="k">1 2 3</span>abilities <span class="k">Q</span>ultimate <span class="k">T</span>this panel. Testing: I next class, U fill color and ultimate, H hurt, N skip round, K kill nearest, L boss sky.')
 # ---- nothing may assume the ground is at height 0: INKCO stands on a 10 m hill
 import re
 s,n1=re.subn(r'\bzo\.hbY\|\|zo\.cy\|\|(1\.\d|1)(?!\d)',r'hbAt(zo,\1)',s)
