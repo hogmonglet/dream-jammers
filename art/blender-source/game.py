@@ -489,11 +489,12 @@ r("function prjFire(W){","function prjFire(W){if(W.id==='slingshot'&&typeof SLG!
 r("const h=SHW.fire[CLS];rhx","const h=S.w===11&&SLF[CLS]||SHW.fire[CLS];rhx")
 r("if(BLZ.on)chIK(ARl.up,ARl.lo,BTK.A1,BTK.A2,_tw,_cv.c);","{const q=EGH?EK.sw||0:0;let e=1;if(EGH){enOut(_tw,.17);e=enLen(_tw,_cv.d)}if(q>.01){_cv.c.lerp(_b3.set(_cv.d.x+fx*1.6-rx*.25,_cv.d.y-.5,_cv.d.z+fz*1.6-rz*.25),q)}if(EGH){ARl.lo.position.y=-BTK.A1*e;ARl.hd.position.y=-BTK.A2*e}if(BLZ.on)chIK(ARl.up,ARl.lo,BTK.A1*e,BTK.A2*e,_tw,_cv.c);else chIK(ARl.up,ARl.lo,.3,.28,_tw,_cv.c)}if(0);")
 r("if(BLZ.on)chIK(ARc.up,ARc.lo,BTK.A1,BTK.A2,_tw,_cv.c);","if(EGH){enOut(_tw,.17);const e=enLen(_tw,_tw2);ARc.lo.position.y=-BTK.A1*e;ARc.hd.position.y=-BTK.A2*e;chIK(ARc.up,ARc.lo,BTK.A1*e,BTK.A2*e,_tw,_cv.c)}else if(BLZ.on)chIK(ARc.up,ARc.lo,BTK.A1,BTK.A2,_tw,_cv.c);")
+r(": new THREE.MeshBasicMaterial({ color: c, side: THREE.DoubleSide }));",": (m=>BLZ.on?softMat(m):m)(new THREE.MeshBasicMaterial({ color: c, side: THREE.DoubleSide })));")
 # ---- Dec 31 playtest: a toaster in each hand; one prompt at a time; the graveyard's ground is where it looks; nothing walls off the gate
 r("_tw.lerp(_tw2,wA*(1-puA))}","_tw.lerp(_tw2,wA*(1-puA))}if(ttLH(gm))chWorld(-rhx,rhy,rhz,_tw);")
 r("chOrient(ARl.hd,_aq);if(TKH&&CHA.tk>0){","chOrient(ARl.hd,_aq);if(ttLH(gm))ttAim(ARl.hd,_aq2);if(TKH&&CHA.tk>0&&!ttLH(gm)){")
 r("if(CTH)CTH.tick(dt,CHA.yr||0,","if(ttLH(gm))ttHold(gm,ARl.hd,puA>.02||PO.pr>.02||PO.ra>.02||(CTH&&SWD.w>0&&CTH.sH.g.visible)||(EGH&&EGH.wH.visible));if(CTH)CTH.tick(dt,CHA.yr||0,")
-r("const h=S.w===11&&SLR[CLS]||SHW.hand[CLS]","const h=S.w===11&&SLR[CLS]||S.w===6&&OVR[CLS]||SHW.hand[CLS]")
+r("const h=S.w===11&&SLR[CLS]||SHW.hand[CLS]","const h=S.w===11&&SLR[CLS]||S.w===6&&OVR[CLS]||S.w===7&&ARR[CLS]||SHW.hand[CLS]")
 r("box(bk[0],13,4,2,-13,2,75.5)","")
 r("if(z<100||x>62)return 0;","if(z<100)return 0;");r("return d<72?0:GRV.h(a*_z2c+b*_z2s,d)};","return d<72?0:GRV.g(a*_z2c+b*_z2s,d)};\n"
 "// mounds are part of the ground; anything lying on the ground is draped over it\n"
@@ -509,6 +510,32 @@ r("drawHUD(t,dt);drawFloats();drawMusicToast();if(!HUDS.min){drawDashHUD();drawC
 r("const E=RFX.near;if(E&&!BX_NEAR()&&RFX.toastT<=0)","const E=RFX.near;if(E&&!BX_NEAR()&&RFX.toastT<=0&&!(ZN.nearLamp&&!(ZN.nearLamp.house.hr>=.9999&&ZN.nearLamp.house.rd<=0)))")
 r("txt('THE EGG STAYS CLOUDY UNTIL THIS HOUSE IS RESTORED',VW/2,VH*.74+54*u,16*u,'#c3c8dc','center',0,560*u)","txt('RESTORE IT TO CLEAR THE EGG',VW/2,VH*.74+54*u,16*u,'#c3c8dc','center',0,560*u)")
 r("function drawFloats(){hx.save();","function drawFloats(){const U_=[];hx.save();");r("const x=(v.x*.5+.5)*VW,y=(-v.y*.5+.5)*VH;hx.strokeText(f.s,x,y)","const x=(v.x*.5+.5)*VW,w=hx.measureText(f.s).width/2;let y=(-v.y*.5+.5)*VH;for(let k=0;k<4;k++)for(const q of U_)if(Math.abs(q[0]-x)<q[2]+w&&Math.abs(q[1]-y)<26)y=q[1]-27;U_.push([x,y,w]);hx.strokeText(f.s,x,y)")
+# ---- the HUD from Colin's sketch
+r("function drawHUD(t,dt){hx.setTransform",open('blhud.js').read().replace('const HUA_=','const HUDA='+open('hud.json').read()+';const HUA_=',1)+"function drawHUD(t,dt){hx.setTransform")
+r(" place(f.mx,f.my,HUDS.min?"," if(BLZ.on)hudArt(t,dt);else{place(f.mx,f.my,HUDS.min?")
+r("place(VW-f.mx-340*f.u,VH-f.my-200*f.u,()=>drawWeapon(t));","place(VW-f.mx-340*f.u,VH-f.my-200*f.u,()=>drawWeapon(t))}")
+r("if(!HUDS.min){drawDashHUD();drawColorTank();say(1,drawZoneHUD);say(2,drawReflexHUD)}","say(1,drawZoneHUD);say(2,drawReflexHUD);")
+r("TXO.o=0;drawHBHUD();","TXO.o=0;if(BLZ.on)hudChain(t);drawHBHUD();")
+r("x.save();const fl=RAID.active&&Math.floor(RAID.flash*5)%2;","if(HUA_.zk>.02){x.save();x.globalAlpha=HUA_.zk;const fl=RAID.active&&Math.floor(RAID.flash*5)%2;")
+r("Math.floor(RAID.flash*4)%2?'#9fb4ff':'#fff','center',0,520*u);\n x.restore();","Math.floor(RAID.flash*4)%2?'#9fb4ff':'#fff','center',0,520*u);\n x.restore()}")
+r(" else if(ZN.cur!==ZN&&!ZN.cur.gateOpen){const Zc=ZN.cur;txt("," else if(HUA_.zk<.02){}else if(ZN.cur!==ZN&&!ZN.cur.gateOpen){const Zc=ZN.cur;txt(")
+r(" for(let i=0;i<4;i++){const id=RFX.held[i],d=id&&RFD[id],cx=(150+i*46)*u"," if(!BLZ.on)for(let i=0;i<4;i++){const id=RFX.held[i],d=id&&RFD[id],cx=(150+i*46)*u")
+i0=s.index("function drawSinkHUD(){");i1=s.index("x.restore();",i0);i2=s.index("x.save();",i0);s=s[:i2]+"if(!BLZ.on){"+s[i2:i1]+"x.restore()}"+s[i1+len("x.restore();"):]
+import re as _re
+def _slot(s):
+    out=[];p=0;n=0
+    for m in _re.finditer(r"cx=VW/2([-+])(\d+)\*u,cy=VH-(58|61)\*u",s):
+        if m.group(1)=='+':
+            if m.group(2)!='116':continue
+            k=3
+        else:
+            q=_re.search(r"\?'([FGB])':",s[m.end():m.end()+3000]);k='FGB'.index(q.group(1))
+        out.append(s[p:m.start()]+"cx=HUA(%d).x,cy=HUA(%d).y"%(k,k));p=m.end();n+=1
+        h=len(out)-1;w=out[h];j=w.rfind("u=VH/720");l=w.rfind("drawSinkHUD=function")
+        if j>l>=0:out[h]=w[:j]+"u=2*hudK()"+w[j+8:]
+    t=''.join(out)+s[p:]
+    t,b=_re.subn(r",cx,cy\+(33|36|39)\*u\)",',cx,-999)',t);print('chain links',n,b);return t
+s=_slot(s)
 # ---- nothing may assume the ground is at height 0: INKCO stands on a 10 m hill
 import re
 s,n1=re.subn(r'\bzo\.hbY\|\|zo\.cy\|\|(1\.\d|1)(?!\d)',r'hbAt(zo,\1)',s)

@@ -2,8 +2,8 @@
 const BLT={d:null,g:{}};
 {const C=[0x8d74cc,0x43337f, 0xb7a2ee,0x8d74cc, 0x6d5fd6,0x40359a, 0xb9b0ff,0x8478e0, 0x7667dc,0x463a9c, 0xd9a3b6,0x7d5484, 0xc06a86,0x8c4668, 0x2c2348,0x1a142e, 0x4a2140,0x33162e, 0xffffff,0xd9d4ee, 0x6d3f7c,0x6d3f7c, 0xa05a94,0xa05a94];BLT.pal=C.map(c=>new THREE.Color(c));BLT.yel=[0xfbff5c,0xa38a45,0xffffa8].map(c=>new THREE.Color(c))}
 function bltGeo(n,pick){const k=n+(pick||'');if(BLT.g[k])return BLT.g[k];const d=BLT.d,m=d.m[n],b=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),q=new Int16Array(b(m[0]).buffer),l=b(m[1]),P=[],C=[],yel=pick==='yel';
- for(let i=0;i<l.length;i++){const inn=l[i]===20;if(pick==='in'?!inn:pick==='out'?inn:false)continue;const c=yel?BLT.yel[l[i]]:BLT.pal[l[i]],f=yel?1:2;for(let j=0;j<3;j++){P.push(q[i*9+j*3]/d.q,q[i*9+j*3+1]/d.q,q[i*9+j*3+2]/d.q);C.push(c.r*f,c.g*f,c.b*f)}}
- const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('color',new THREE.Float32BufferAttribute(C,3));g.computeVertexNormals();g.computeBoundingSphere();return BLT.g[k]=g}
+ const NN=[],F=enmSoft(d,n,[d.tc.map((c,i)=>['tc'+i,c]).concat([['tcs0'],['tcs1']]),d.hc.map((c,i)=>['hc'+i,c]).concat([['face']])],20,(yel?enmTwo:enmPair));for(let i=0;i<l.length;i++){const inn=l[i]===20;if(pick==='in'?!inn:pick==='out'?inn:false)continue;const[e0,e1]=((yel?enmTwo:enmPair))(l[i]),PL=yel?BLT.yel:BLT.pal,fk=yel?1:2,c0=(x=>[x.r*fk,x.g*fk,x.b*fk])(PL[e0]),c1=(x=>[x.r*fk,x.g*fk,x.b*fk])(PL[e1]||PL[e0]);for(let j=0;j<3;j++){const u=enmTone(F.S[i*3+j]);P.push(q[i*9+j*3]/d.q,q[i*9+j*3+1]/d.q,q[i*9+j*3+2]/d.q);NN.push(F.N[i*9+j*3],F.N[i*9+j*3+1],F.N[i*9+j*3+2]);for(let w=0;w<3;w++)C.push(c1[w]+(c0[w]-c1[w])*u)}}
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('color',new THREE.Float32BufferAttribute(C,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(NN,3));g.computeBoundingSphere();return BLT.g[k]=g}
 PALETTE.gemW=0xffffff;PALETTE.half=0x808080;
 function buildTendrilBL(c){const{chunksT,chunksH,M,tag,torso,head,shorts,upperArmL,upperArmR,forearmHandL,forearmHandR,legL,legR,group}=c;
  const strip=g=>{for(const o of g.children.slice())if(o.isMesh)g.remove(o)};
@@ -29,7 +29,7 @@ function rigTube(par,mat,part,R,S,rad,pal,ridge,tw0=0,tw1=0){const F=(R-1)*S*2+S
  for(let k=0;k<S;k++)put((R-1)*S,(R-1)*S+k,(R-1)*S+(k+1)%S,pal(k/S,1,k,R-1));
  const g=new THREE.BufferGeometry(),pos=new THREE.BufferAttribute(new Float32Array(F*9),3);pos.setUsage(THREE.DynamicDrawUsage);g.setAttribute('position',pos);g.setAttribute('normal',new THREE.BufferAttribute(new Float32Array(F*9),3));g.setAttribute('color',new THREE.BufferAttribute(C,3));g.boundingSphere=new THREE.Sphere(new THREE.Vector3(),1);
  const m=new THREE.Mesh(g,mat);m.userData.part=part;m.userData.key='bl';m.userData.tube=true;par.add(m);
- const ring=new Float32Array(R*S*3),cs=[];for(let k=0;k<S;k++)cs.push([Math.cos(k/S*6.2832),Math.sin(k/S*6.2832)]);
+ const ring=new Float32Array(R*S*3),rn=new Float32Array(R*S*3),nat=g.attributes.normal,cs=[];for(let k=0;k<S;k++)cs.push([Math.cos(k/S*6.2832),Math.sin(k/S*6.2832)]);
  // P: world points [x,y,z...] (n of them), ref: world vector the strips are lined up to, bulge(u): muscle wave
  const v=new THREE.Vector3(),inv=new THREE.Matrix4(),rf=new THREE.Vector3(),L=new Float32Array(R*3);
  function write(P,n,ref,bulge,i0=0){par.updateWorldMatrix(true,false);inv.copy(par.matrixWorld).invert();rf.copy(ref).transformDirection(inv);let cx=0,cy=0,cz=0;
@@ -38,9 +38,9 @@ function rigTube(par,mat,part,R,S,rad,pal,ridge,tw0=0,tw1=0){const F=(R-1)*S*2+S
   for(let i=0;i<R;i++){const p=Math.max(0,i-1)*3,q=Math.min(R-1,i+1)*3;let tx=L[q]-L[p],ty=L[q+1]-L[p+1],tz=L[q+2]-L[p+2],l=Math.hypot(tx,ty,tz)||1;tx/=l;ty/=l;tz/=l;
    let d=rf.x*tx+rf.y*ty+rf.z*tz,bx=rf.x-tx*d,by=rf.y-ty*d,bz=rf.z-tz*d;l=Math.hypot(bx,by,bz);if(l<.05){bx=1-tx*tx;by=-tx*ty;bz=-tx*tz;l=Math.hypot(bx,by,bz)||1}bx/=l;by/=l;bz/=l;
    const nx=ty*bz-tz*by,ny=tz*bx-tx*bz,nz=tx*by-ty*bx,u=i/(R-1),r=rad(u)*(bulge?bulge(u):1),tw=tw0+(tw1-tw0)*u,ca=Math.cos(tw),sa=Math.sin(tw);
-   for(let k=0;k<S;k++){const e=ridge?(ridge.call?ridge(k,S,u):1+ridge*Math.sin(k*2.4+u*9)):1,X=(cs[k][0]*ca-cs[k][1]*sa)*r*e,Y=(cs[k][0]*sa+cs[k][1]*ca)*r*e,o=(i*S+k)*3;ring[o]=L[i*3]+bx*X+nx*Y;ring[o+1]=L[i*3+1]+by*X+ny*Y;ring[o+2]=L[i*3+2]+bz*X+nz*Y}
+   for(let k=0;k<S;k++){const e=ridge?(ridge.call?ridge(k,S,u):1+ridge*Math.sin(k*2.4+u*9)):1,X=(cs[k][0]*ca-cs[k][1]*sa)*r*e,Y=(cs[k][0]*sa+cs[k][1]*ca)*r*e,o=(i*S+k)*3;ring[o]=L[i*3]+bx*X+nx*Y;ring[o+1]=L[i*3+1]+by*X+ny*Y;ring[o+2]=L[i*3+2]+bz*X+nz*Y;const qx=cs[k][0]*ca-cs[k][1]*sa,qy=cs[k][0]*sa+cs[k][1]*ca;rn[o]=bx*qx+nx*qy;rn[o+1]=by*qx+ny*qy;rn[o+2]=bz*qx+nz*qy}
    br=Math.max(br,Math.hypot(L[i*3]-cx,L[i*3+1]-cy,L[i*3+2]-cz)+r*1.2)}
-  const A=pos.array;for(let i=0;i<id.length;i++){const o=id[i]*3;A[i*3]=ring[o];A[i*3+1]=ring[o+1];A[i*3+2]=ring[o+2]}pos.needsUpdate=true;g.boundingBox=null;g.boundingSphere.center.set(cx,cy,cz);g.boundingSphere.radius=br}
+  const A=pos.array,NA=nat.array;for(let i=0;i<id.length;i++){const o=id[i]*3;A[i*3]=ring[o];A[i*3+1]=ring[o+1];A[i*3+2]=ring[o+2];NA[i*3]=rn[o];NA[i*3+1]=rn[o+1];NA[i*3+2]=rn[o+2]}pos.needsUpdate=nat.needsUpdate=true;g.boundingBox=null;g.boundingSphere.center.set(cx,cy,cz);g.boundingSphere.radius=br}
  return{m,write,par}}
 // verlet rope in world space. pins are given every step; everything between them only knows gravity
 function rigRope(n,len){const p=new Float32Array(n*3),q=new Float32Array(n*3);let init=false;

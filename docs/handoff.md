@@ -5,7 +5,7 @@ Written Dec 29, 2026, so a new chat or project can pick this up cold. Read this,
 ## What exists
 - **The game:** `prototype/dream-jammers.html`. One self-contained three.js file. Cul-de-sac, INKCO, graveyard, carnival, octopus boss, credits.
 - **Model viewer:** `prototype/viewer/index.html`, old shapes next to new models.
-- **HUD test:** `prototype/hud-test/index.html`. Top corners and bottom left are done from Colin's sketches. It is not in the game yet, and bottom right is still to be drawn.
+- **HUD test:** `prototype/hud-test/index.html`. Top corners and bottom left are done from Colin's sketches. Superseded Dec 31: the HUD is in the game (see the end of this file).
 - **Blender file:** `art/dream-jammers-models.blend`, every remodeled enemy and weapon plus the Tank.
 - **Playable class:** the Tank replaces the gray mannequin. His look, his melee (the Bubble Slap, `blslgame.js`), health pack toss (`blhpgame.js`), bait toss (`blbtgame.js`), bubble dome (`bldmgame.js`), defibrillator ultimate (`blultgame.js`) and body animation and idles (`blanim.js`) are in. His kit is complete except the Bubble Slap upgrade.
 - **Second class:** the Warrior cat (`cat.py`, `blct.js`, `ct.json`); `blclass.js` swaps classes with `setClass('tank'|'cat')`, key I. His body, speed, health, training sword and idles (`blcatgame.js`) and dash-slash (`blcatdash.js`, key F) are in. Roaring Meow (`blcatmeow.js`, key G) is in. Seed spit (key B) and Catpple Tree (key Z, hold and release) are in `blcattree.js`; the tree is sculpted by `tree.py` into `tr.json`, and `tview.cjs` renders it alone. `blshow.js` holds the weapon-in-view poses and aim camera; `HPS` in `game.py` holds zombie health scaling.
@@ -36,7 +36,7 @@ Colin works from his phone and does not playtest, so everything is checked headl
 ## Open threads
 - Root Bow: "looking better", may want more touch-up. "Root Canal" is a placeholder upgrade name.
 - Tank: second pass after Colin's notes on the zipper, bullet holes and proportions. His back is invented; the sheet only shows the front.
-- HUD bottom right, then moving the new HUD into the game.
+- HUD: Colin's review of the in-game pass; ammo corner and the larger digits are stand-ins until he draws them.
 - Tank kit: Bubble Slap upgrade.
 
 Low gravity round: `bllowg.js` (`LG`), test `art/tests/lgt.js`. `LG.first` and `LG.every` set which rounds.
@@ -96,3 +96,5 @@ Function names: everything shares one scope, so a second `function x()` silently
 Smooth shells (Dec 31): `psy.py` ends with `wsmooth.py` instead of `wtail.py`. It writes an indexed mesh with normals taken from the sculpt and light/shade as a soft per-vertex blend, read by `psMesh` in `blpsy1.js`. Use it for any character that should lose the cut shadow shapes. Toasters: `ttLH/ttAim/ttHold` in `blshow.js` put the left one in the left hand after the arms are solved. Prompts: text centred on screen goes through `say(owner, fn)` and `TXO`; the first owner to draw in a spot keeps it that frame. Graveyard height is `GRV.g` (terrain plus mounds in `GRV.b`); use `GRV.skin` to lay anything flat on it. Healing plus signs update in `hpxUpdate` for every class.
 
 All four classes plus the sentry and dispenser now build through `wsmooth.py` (`tank.py`, `cat.py`, `eng.py`, `sen.py`, `dispenser.py`, `psy.py`). `CREASE` keeps hard edges on machines. `thin` removes triangles on plain surface only and never moves a colour edge; keep `FINE=1.0;ROUNDS=4`, because anything coarser breaks thin drawn lines. Hoses and beads drawn in code use `enTone`. Triangles on the player: Tank 127k, cat 103k, Psychic 67k, Engineer 174k (seven solar panels).
+
+Smooth finish for loose-triangle models (Dec 31, late): `softSkin` in `blsp.js` blends normals and turns the cut light/shade into a gradient at load, so weapon and enemy files did not change (about 0.4 s more load time). `enmSoft` smooths break-off pieces as one skin. Enemy materials are unlit; `softMat` adds their light and must be used for any new enemy material (it survives `clone`). HUD: `hudart.py` cuts Colin's sketch into `hud.json` (ink in three wobbled copies, white backing, stencils); `blhud.js` draws it. `HUA(i)` gives the place of chain link i; ability icons still live in each ability's file. Weapon rest poses by weapon: `OVR` (Ovum) and `ARR` (AR) in `blshow.js`.
