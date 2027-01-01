@@ -8042,7 +8042,7 @@ function boxPic(i){if(MBX.pics[i])return MBX.pics[i];const M_=CHM[i];if(!M_)retu
  for(const o of on)o.layers.disable(7);for(const [o,b] of vis)o.visible=b;MBX.pics[i]=t;return t}
 function boxAt(k){const s=MBX.spots[k];if(s.u!==undefined){const w=z2w(s.u,s.d);return{x:w.x,z:w.z,ry:s.ry}}return s}
 const BXO=BOX.find(b=>b.x===BOXC.x&&b.z===BOXC.z&&b.low);
-function boxSolid(on){const o=BXO;o.x=BOXC.x;o.z=BOXC.z;o.c=Math.cos(MBX.ry);o.s=-Math.sin(MBX.ry);o.by=tH(o.x,o.z);o.hw=on?1.40:0;o.hd=on?1.08:0;navBake(o.x,o.z,4)}
+function boxSolid(on){const o=BXO;o.x=BOXC.x;o.z=BOXC.z;o.c=Math.cos(MBX.ry);o.s=-Math.sin(MBX.ry);o.by=tH(o.x,o.z);o.hw=on?1.40:0;o.hd=on?1.08:0;navBake(o.x,o.z,10)}
 function boxPut(k){const q=boxAt(k);MBX.spot=k;BOXC.x=q.x;BOXC.z=q.z;MBX.ry=q.ry===undefined?Math.atan2(P.x-q.x,P.z-q.z):q.ry}
 function boxNext(){const L=[];MBX.spots.forEach((s,i)=>{if(i===MBX.spot||!s.on())return;const q=boxAt(i),d=Math.hypot(q.x-P.x,q.z-P.z);if(d>6&&d<MBX.max)L.push(i)});return L.length?L[Math.random()*L.length|0]:-1}
 function boxTV(t){const B=MBB,x=B.tx,w=192,h=108;const busy=BX.st==='cycling'&&BX.t>.8;const g=x.createRadialGradient(w/2,h/2,6,w/2,h/2,120);g.addColorStop(0,busy?'#f4fbff':'#dfeefb');g.addColorStop(1,busy?'#9cc4de':'#7ea6c6');x.fillStyle=g;x.fillRect(0,0,w,h);
