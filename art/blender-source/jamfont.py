@@ -12,6 +12,10 @@ for c in AC:
     y=(c[1]+c[3])/2;rows[0 if y<330 else 1 if y<700 else 2 if y<1100 else 3 if y<1550 else 4].append(c)
 for r in rows:r.sort()
 G={}
+q=rows[2];assert len(q)==10,len(q);G['?']=('A',q[6:8]);G['!']=('A',q[8:10]);del q[6:]
+for g_ in '?!':   # thickening eats the gap above the dot, so the dot is lowered by as much as the pen grows
+    b_,d_=sorted(G[g_][1],key=lambda c:c[1]);DY=17;x0,y0,x1,y1,n=d_;s_=AL[y0:y1,x0:x1]==n;v=np.where(s_,A[y0:y1,x0:x1],0);A[y0-2:y1+2,x0-2:x1+2]=0;AL[y0-2:y1+2,x0-2:x1+2]=0
+    A[y0+DY:y1+DY,x0:x1]=v;AL[y0+DY:y1+DY,x0:x1]=np.where(s_,n,0);G[g_]=('A',[b_,(x0,y0+DY,x1,y1+DY,n)])
 for r,t in zip(rows[:4],('ABCDEF','GHIJKL','MNOPQR','STUVW')):
     assert len(r)==len(t),(t,len(r))
     for c,ch in zip(r,t):G[ch]=('A',[c])
@@ -28,12 +32,12 @@ def outline(ch):
     sh,cs=G[ch];M,L=(A,AL) if sh=='A' else (D,DL);x0=min(c[0] for c in cs);y0=min(c[1] for c in cs);x1=max(c[2] for c in cs);y1=max(c[3] for c in cs);P=18
     sel=np.isin(L[y0-P:y1+P,x0-P:x1+P],[c[4] for c in cs]);m=np.where(N.binary_dilation(sel,iterations=2),M[y0-P:y1+P,x0-P:x1+P],0)
     alnum=ch.isalnum() or ch=='&';h=y1-y0;ref=h if alnum else 268.
-    if not alnum and ch in '%/[]':ref=h
+    if not alnum and ch in '%/[]?!':ref=h
     grow=max(0,(WT*ref/CAP-PW[sh])/2)
-    k=(CAP-0.)/(ref+2*grow) if (alnum or ch in '%/[]') else CAP/ref
+    k=(CAP-0.)/(ref+2*grow) if (alnum or ch in '%/[]?!') else CAP/ref
     big=np.asarray(Image.fromarray((m*255).astype(np.uint8)).resize((m.shape[1]*U,m.shape[0]*U),Image.BICUBIC)).astype(float)/255;big=N.gaussian_filter(big,U*.55)
     ins=N.distance_transform_edt(big>.5);out=N.distance_transform_edt(big<=.5);sd=np.where(big>.5,-(ins-.5),out-.5)/U;f=N.gaussian_filter(grow-sd,U*.35)
-    base={'.':y1+grow,',':r[10][1]+31+grow,':':r[12][3]+grow}.get(ch,y1+grow if (alnum or ch in '%/[]') else 1980.)
+    base={'.':y1+grow,',':r[10][1]+31+grow,':':r[12][3]+grow}.get(ch,y1+grow if (alnum or ch in '%/[]?!') else 1980.)
     C=[]
     for c in measure.find_contours(f,0):
         if len(c)<20:continue

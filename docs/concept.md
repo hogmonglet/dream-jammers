@@ -446,3 +446,9 @@ Models are now sculpted in Blender from Colin's sketches and descriptions. Enemy
 - Claude's calls, to check: strokes thickened slightly so letters and numbers match; black edge, with a thin white rim on large text.
 - Not drawn yet: `!`, `?`, `( )`. These fall back to another font.
 - Left in other fonts on purpose: the soft italic "Lights Out" line and the signs in the town.
+
+## 2027-01-01 13:12 — `!` and `?`; town signs later
+
+- Colin added `!` and `?` to the alphabet sheet; both are in JamHand. Claude lowered the dots slightly so the thickened strokes don't close the gap.
+- Colin: the signs around the town could use their own art pass later, probably in other fonts. Don't put JamHand on them.
+- Still open: whether the italic "Lights Out" line should use JamHand.
