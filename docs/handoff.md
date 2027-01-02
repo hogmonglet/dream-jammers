@@ -127,4 +127,5 @@ Number font (Jan 1): done, so ignore the note above about `hdig.json`. `huddig.p
 - The booth's collision stops feet but lets shots pass over the counter (top is set to ground + 1.25 in `boothUpdate`).
 - Bears: `blcarn.js` solves the rope as tight loops against the bodies and post, then dents the plush under it. Carnival meshes paint stripes wherever `q.x` is above 5, so the bears use negative `q.x` values.
 - Ferris wheel gallery and bear: `blgal.js` (`GAL`, `BEAR`), test `art/tests/gal.js`. The rider's car and the bear mesh are built in `blcarn.js` (`CARN.car`, `CARN.bearGeo`). During the ride `z34Update` shows every zone and pushes the fog out. `S.dead` is a property with a setter, which is how the bear catches every kind of death.
-- Open: the dark filler buildings never light up, which is noticeable from the top of the wheel.
+- Town filler blocks: `blfill.js` (`FILL`), one merged mesh whose windows are drawn in the shader; `fillUpdate` follows `Z2.eff`.
+- Open: the town landmarks (drug store, pizzeria, hospital, apartments) are still the old plain boxes.

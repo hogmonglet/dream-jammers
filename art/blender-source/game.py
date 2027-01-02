@@ -597,7 +597,7 @@ r("sinkUpdate(dt,t);z34Update(dt,t);","sinkUpdate(dt,t);z34Update(dt,t);tentUpda
 r("Object.assign(SFX,{bxPop(t){","Object.assign(SFX,{tentUp(t){nz('ui',t,2.2,'bandpass',180,1100,.8,.5,true);tn('ui',t,1.8,'sine',70,190,.5,true);[392,494,587,784].forEach((f,i)=>tn('ui',t+.7+i*.11,.9,'triangle',f,f,.14,true))},tentBurn(t,g=1){nz('ui',t,1.5,'lowpass',900,220,.7,.34*g,true)},bxPop(t){")
 # ---- carnival pass
 r("TERR.ext=(x,z)=>{if(z<100)return 0;","TERR.ext=(x,z)=>{if(z<100)return seatH(x,z);")
-r("function tentUpdate(","const KNOCKSIGN="+open('/home/claude/bl/knocksign.json').read()+";\n"+open('/home/claude/bl/blcarn.js').read()+"const ZVIS=()=>CARN.Z&&CARN.Z.G.visible;\nfunction tentUpdate(")
+r("function tentUpdate(","const KNOCKSIGN="+open('/home/claude/bl/knocksign.json').read()+";\n"+open('/home/claude/bl/blfill.js').read()+open('/home/claude/bl/blcarn.js').read()+"const ZVIS=()=>CARN.Z&&CARN.Z.G.visible;\nfunction tentUpdate(")
 r("z34Update(dt,t);tentUpdate(dt,t);","z34Update(dt,t);tentUpdate(dt,t);carnUpdate(dt,t);")
 i=s.index("(function buildCarnival(){");c0=s[i:];
 def q(a,b):
@@ -616,8 +616,9 @@ q("box(dkm,1.6,.9,1,u,.45,d,.4);","")
 # carnival markers: what you get, not a cube
 q("(g,m)=>{bx(g,m,.45,.45,.45,0,0,0).rotation.set(.6,.6,0)}","(g,m)=>{const A=(ge,x,y,z,rx,rz)=>{const o=new THREE.Mesh(ge,m);o.position.set(x,y,z);o.rotation.set(rx||0,0,rz||0);g.add(o)};if(id==='game')for(const[x,y]of[[-.17,-.2],[.17,-.2],[0,.12]])A(new THREE.CylinderGeometry(.17,.13,.30,14),x,y,0);else if(id==='wag'){A(new THREE.TorusGeometry(.32,.06,8,26),0,0,0);for(let i=0;i<4;i++)A(new THREE.CylinderGeometry(.035,.035,.62,8),0,0,0,0,i*Math.PI/4);A(new THREE.SphereGeometry(.10,12,8),0,0,0)}else if(id==='fwk'){A(new THREE.CylinderGeometry(.13,.13,.5,16),0,-.04,0,0,-.5);A(new THREE.ConeGeometry(.19,.28,16),.18,.30,0,0,-.5);A(new THREE.CylinderGeometry(.02,.02,.7,6),-.16,-.28,0,0,-.5)}else{A(new THREE.SphereGeometry(.28,18,14),0,.12,0);A(new THREE.CylinderGeometry(.13,.09,.16,12),0,-.36,0);for(const s of[-1,1])A(new THREE.CylinderGeometry(.014,.014,.26,5),s*.12,-.20,0,0,s*.12)}}")
 for x in("0xc9a27e","0xb08a5a","0x8fa3c9","0x9fb07a"):q("patch:"+x,"patch:0xb98a5c")
-a=c0.index(" // skyline edge\n [[-60,-4,26,6]");b=c0.index("\n K.flush()",a);c0=c0[:a]+" CARN.Z=Z4;carnBuild(Z4,bulbs,dirt,ring);"+c0[b:]
+a=c0.index(" // skyline edge\n [[-60,-4,26,6]");b=c0.index("\n K.flush()",a);c0=c0[:a]+" CARN.Z=Z4;carnBuild(Z4,bulbs,dirt,ring);fillBuild();"+c0[b:]
 s=s[:i]+c0
+r("box(bk[i%3],w,h,10,u,h/2,d);if(d<62)","if(d<62)")
 # ---- nothing may assume the ground is at height 0: INKCO stands on a 10 m hill
 import re
 s,n1=re.subn(r'\bzo\.hbY\|\|zo\.cy\|\|(1\.\d|1)(?!\d)',r'hbAt(zo,\1)',s)

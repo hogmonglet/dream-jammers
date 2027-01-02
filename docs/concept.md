@@ -531,3 +531,11 @@ Models are now sculpted in Blender from Colin's sketches and descriptions. Enemy
 - Decided: shooting gallery from the wheel. Each target sits on a building and hitting it sets off what that building does, free. A perfect run wins a teddy bear that rides on your back and takes one lethal hit. The ride costs a little color.
 - Built the same evening (`docs/ferris-wheel-gallery.jpg`, `docs/bear-on-your-back.jpg`), not yet reviewed. Claude's choices: the ride costs 150 color, lasts 30 seconds, 60 second cooldown. Six targets use the star roundel from his ball crate: fireworks stand (10 rockets), fountain (full ammo), pizzeria (pizza drop on up to 6 enemies), church (bell pins everyone 5 seconds), hospital (full health), circus tent (hot air blows enemies back about 7 m). Each target stays up 7.5 seconds. Targets only appear on restored buildings. Any gun can hit them at any range.
 - The bear: won by hitting all six, one per round, one at a time. It smiles now and is strapped to your back with a scrap of the rope, facing out behind you. On a killing hit it flies off shedding stuffing and you stay up at 40% health, with 2 seconds of safety and nearby enemies knocked back.
+
+### 20:25 — wheel price, filler buildings
+
+- Ferris wheel ride stays at 150 color ("I suppose so").
+- Colin approved giving the dark filler buildings lit windows and color once the town is restored ("Sure!").
+- On the bears: "The plushies on their backs are so cute."
+- Built (`docs/town-blocks.jpg`), not yet reviewed: the 13 gray boxes are now painted blocks with cornices, shopfronts, striped awnings, water tanks and chimneys. They stay gray with dark windows while drained. Blocks come on a few at a time as the drug store, pizzeria, hospital and apartments are restored; all are lit once the four are done. Some rooms stay dark, and now and then one switches. Same footprints and collision as before. Colors and details are Claude's.
+- Noted for later: the four landmark buildings in town now look plainer than the blocks around them.
