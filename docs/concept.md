@@ -539,3 +539,8 @@ Models are now sculpted in Blender from Colin's sketches and descriptions. Enemy
 - On the bears: "The plushies on their backs are so cute."
 - Built (`docs/town-blocks.jpg`), not yet reviewed: the 13 gray boxes are now painted blocks with cornices, shopfronts, striped awnings, water tanks and chimneys. They stay gray with dark windows while drained. Blocks come on a few at a time as the drug store, pizzeria, hospital and apartments are restored; all are lit once the four are done. Some rooms stay dark, and now and then one switches. Same footprints and collision as before. Colors and details are Claude's.
 - Noted for later: the four landmark buildings in town now look plainer than the blocks around them.
+
+### 20:37 — town landmarks
+
+- Colin: the four town landmarks "need special attention for sure, more than the others. Pizzeria could be first." He asked for its layout, or a diagram of a remodel he can sketch over.
+- Sent four sheets (`docs/pizzeria/`): current layout, remodel floor plan, front and side, street view. All of the remodel is Claude's proposal for Colin to sketch over; nothing is decided and nothing is built. Ideas in it: the front door is a brick oven mouth with crust fangs, puffy crust roof edge with melted cheese, oven dome and crooked chimney, a slice sign, a blank board for Colin's lettering, the Creep Dish sitting in a big central oven, counter pulled off the wall so you can run around it, and a take-out window to vault through. Open questions: booths or tables, a memory inside, someone behind the counter.
