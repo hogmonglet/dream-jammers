@@ -544,3 +544,13 @@ Models are now sculpted in Blender from Colin's sketches and descriptions. Enemy
 
 - Colin: the four town landmarks "need special attention for sure, more than the others. Pizzeria could be first." He asked for its layout, or a diagram of a remodel he can sketch over.
 - Sent four sheets (`docs/pizzeria/`): current layout, remodel floor plan, front and side, street view. All of the remodel is Claude's proposal for Colin to sketch over; nothing is decided and nothing is built. Ideas in it: the front door is a brick oven mouth with crust fangs, puffy crust roof edge with melted cheese, oven dome and crooked chimney, a slice sign, a blank board for Colin's lettering, the Creep Dish sitting in a big central oven, counter pulled off the wall so you can run around it, and a take-out window to vault through. Open questions: booths or tables, a memory inside, someone behind the counter.
+
+## 2027-01-02
+
+### 10:52 — pizzeria sketch-over: MONSTER PIES
+
+- Colin drew over the street view (`docs/pizzeria/monster-pies-sketch-2027-01-02.png`). Name on the board in his lettering: MONSTER PIES. Cheese droopier and stringier. Crust more connected, "rather than being a lot of sphere primitives". Slice sign turned sideways like a flag, crust against the pole. Cheese runs down the keystone.
+- He added half pepperonis on the front crust as evil eyes, and left the final judgement on them to Claude. Claude's call: keep them, they make the building a face with the fanged door as its mouth.
+- The free left wall: "could be a cool place for animated graffiti of some kind I'm thinking". Not a memory for now ("Not sure").
+- Behind the counter: "Maybe the ghost of somebody. Uninteractable probably."
+- Built (`docs/pizzeria/monster-pies.jpg`), not yet reviewed. Colors are Claude's: tomato-red sauce walls with brick patches, golden crust, yellow cheese, basil and cream awnings, checkered floor. The eyes glow and squint now and then. The ghost is a see-through cook with a hat and mustache who tosses dough behind the counter; he can't be used, and thins out if you crowd him. The graffiti is a placeholder (a horned monster eating slices) until Colin draws his; it only moves once the building is restored. Floor plan follows sheet 2, including the take-out window and laps around the counter.

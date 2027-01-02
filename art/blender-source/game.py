@@ -597,7 +597,7 @@ r("sinkUpdate(dt,t);z34Update(dt,t);","sinkUpdate(dt,t);z34Update(dt,t);tentUpda
 r("Object.assign(SFX,{bxPop(t){","Object.assign(SFX,{tentUp(t){nz('ui',t,2.2,'bandpass',180,1100,.8,.5,true);tn('ui',t,1.8,'sine',70,190,.5,true);[392,494,587,784].forEach((f,i)=>tn('ui',t+.7+i*.11,.9,'triangle',f,f,.14,true))},tentBurn(t,g=1){nz('ui',t,1.5,'lowpass',900,220,.7,.34*g,true)},bxPop(t){")
 # ---- carnival pass
 r("TERR.ext=(x,z)=>{if(z<100)return 0;","TERR.ext=(x,z)=>{if(z<100)return seatH(x,z);")
-r("function tentUpdate(","const KNOCKSIGN="+open('/home/claude/bl/knocksign.json').read()+";\n"+open('/home/claude/bl/blfill.js').read()+open('/home/claude/bl/blcarn.js').read()+"const ZVIS=()=>CARN.Z&&CARN.Z.G.visible;\nfunction tentUpdate(")
+r("function tentUpdate(","const KNOCKSIGN="+open('/home/claude/bl/knocksign.json').read()+";\n"+open('/home/claude/bl/blfill.js').read()+"const PIESIGN="+open('/home/claude/bl/piesign.json').read()+";\n"+open('/home/claude/bl/blpieup.js').read()+open('/home/claude/bl/blcarn.js').read().replace('  CARN.booth=I}\n','  CARN.booth=I}\n'+open('/home/claude/bl/blpie.js').read(),1)+"const ZVIS=()=>CARN.Z&&CARN.Z.G.visible;\nfunction tentUpdate(")
 r("z34Update(dt,t);tentUpdate(dt,t);","z34Update(dt,t);tentUpdate(dt,t);carnUpdate(dt,t);")
 i=s.index("(function buildCarnival(){");c0=s[i:];
 def q(a,b):
@@ -619,6 +619,17 @@ for x in("0xc9a27e","0xb08a5a","0x8fa3c9","0x9fb07a"):q("patch:"+x,"patch:0xb98a
 a=c0.index(" // skyline edge\n [[-60,-4,26,6]");b=c0.index("\n K.flush()",a);c0=c0[:a]+" CARN.Z=Z4;carnBuild(Z4,bulbs,dirt,ring);fillBuild();"+c0[b:]
 s=s[:i]+c0
 r("box(bk[i%3],w,h,10,u,h/2,d);if(d<62)","if(d<62)")
+# ---- MONSTER PIES: same footprint, new shell and floor plan. Only collision is made here; the building is drawn in blpie.js
+i=s.index("room(b,3.5,2.6,-3.4);const sg=sign('PIZZERIA'");j=s.index("  const s=b.loc(0,b.dp/2+1.7),w=z2w(...s);spawn({k:'door',x:w.x,z:w.z,h:b},0xF8E088)",i)
+s=s[:i]+"""const top=new THREE.Group();CU.G.add(top);Z2.rooms.push({b,top});b.top=top;
+  const C_=(lx,lz,hw,hd,o)=>{const q=b.loc(lx,lz);return col(q[0],q[1],b.ry,hw,hd,o)},WL=(x0,z0,x1,z1)=>C_((x0+x1)/2,(z0+z1)/2,Math.abs(x1-x0)/2+.15+.32*(x0===x1?1:0)+(x0===x1?0:.17),Math.abs(z1-z0)/2+.15+.32*(z0===z1?1:0)+(z0===z1?0:.17),{obs:true,h:9,wall:true}),LW=(lx,lz,hw,hd,h)=>C_(lx,lz,hw+.28,hd+.28,{low:true,obs:true,h});
+  WL(-5.35,5.35,-1.97,5.35);WL(1.97,5.35,5.35,5.35);WL(-5.35,-5.35,-5.17,-5.35);WL(-1.63,-5.35,5.35,-5.35);WL(-5.35,-5.35,-5.35,5.35);WL(5.35,-5.35,5.35,-.12);WL(5.35,3.12,5.35,5.35);LW(5.35,1.5,.10,1.3,1.05);
+  for(const s of[-1,1])C_(s*2.0,6.05,.62,.70,{obs:true,h:9,top:4});C_(-6.15,6.0,.26,.26,{obs:true,h:9,top:6});
+  LW(.7,.10,.78,.36,1.09);LW(-.88,-.14,.50,.38,1.09);LW(2.28,-.14,.50,.38,1.09);C_(.6,-4.0,1.42,1.45,{obs:true,h:9,top:2.4});LW(4.35,-4.42,.70,.66,1.0);C_(4.72,-2.9,.60,.60,{obs:true,h:9,top:2});
+  LW(-4.45,3.12,.66,1.72,.95);LW(3.3,3.75,.52,.52,.85);LW(-1.55,-4.85,.30,.26,.6);
+"""+s[j:]
+r("H:3.7,h:b,z2:true,zn:CU.Z,mark","H:4.5,h:b,z2:true,zn:CU.Z,mark")
+r("spot('creep',Z2.pizza,-1.2,-3.4,","spot('creep',Z2.pizza,.6,-2.55,")
 # ---- nothing may assume the ground is at height 0: INKCO stands on a 10 m hill
 import re
 s,n1=re.subn(r'\bzo\.hbY\|\|zo\.cy\|\|(1\.\d|1)(?!\d)',r'hbAt(zo,\1)',s)

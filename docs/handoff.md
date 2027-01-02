@@ -128,4 +128,12 @@ Number font (Jan 1): done, so ignore the note above about `hdig.json`. `huddig.p
 - Bears: `blcarn.js` solves the rope as tight loops against the bodies and post, then dents the plush under it. Carnival meshes paint stripes wherever `q.x` is above 5, so the bears use negative `q.x` values.
 - Ferris wheel gallery and bear: `blgal.js` (`GAL`, `BEAR`), test `art/tests/gal.js`. The rider's car and the bear mesh are built in `blcarn.js` (`CARN.car`, `CARN.bearGeo`). During the ride `z34Update` shows every zone and pushes the fog out. `S.dead` is a property with a setter, which is how the bear catches every kind of death.
 - Town filler blocks: `blfill.js` (`FILL`), one merged mesh whose windows are drawn in the shader; `fillUpdate` follows `Z2.eff`.
-- Open: the town landmarks (drug store, pizzeria, hospital, apartments) are still the old plain boxes.
+- Open: the drug store, hospital and apartments are still the old plain boxes.
+
+## MONSTER PIES (Jan 2)
+
+- The pizzeria is drawn in `blpie.js` (inside `carnBuild`, so it can use that file's shape helpers) and animated by `pieUpdate` in `blpieup.js`. Collision is a block in `game.py`. `piesign.py` cuts the lettering out of the sketch.
+- Inside walls are one-sided and always visible; the outside top half (`b.top`) hides while the player is in the room.
+- The graffiti is a 4 x 3 sheet of 12 frames drawn on a canvas in `blpie.js`; swap that canvas for Colin's art when he sends it.
+- Test: `art/tests/pie.js`. Tests that force the town open must call `gateLift()`, or the path map is never baked and zombies stop at walls.
+- Still to do: drug store, hospital, apartments.
