@@ -125,4 +125,5 @@ Number font (Jan 1): done, so ignore the note above about `hdig.json`. `huddig.p
 - Built in `blcarn.js` (block "KNOCK DOWN!!"); `boothUpdate` runs the cup game visuals, scattering cups and the swinging sign.
 - `signcut.py` cuts the lettering out of the sketch and writes `knocksign.json` (texture and outline), which `game.py` embeds.
 - The booth's collision stops feet but lets shots pass over the counter (top is set to ground + 1.25 in `boothUpdate`).
-- Open: whether the Ferris wheel becomes a mini game.
+- Bears: `blcarn.js` solves the rope as tight loops against the bodies and post, then dents the plush under it. Carnival meshes paint stripes wherever `q.x` is above 5, so the bears use negative `q.x` values.
+- Open: Ferris wheel shooting gallery. Colin likes the idea; the prize is undecided, so it is not built.

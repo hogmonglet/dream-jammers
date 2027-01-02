@@ -518,3 +518,9 @@ Models are now sculpted in Blender from Colin's sketches and descriptions. Enemy
 - Colin had already drawn the knock down booth (`docs/knock-down-booth-sketch-2027-01-01.png`, left side; the right side is his reference and must not be copied). Stretch it to the current longer proportions; he likes it longer.
 - Ferris wheel: "Maybe it could be its own little mini game somehow. Otherwise I'm not sure what the utility of it would be." Undecided.
 - Built from his sketch at 7 m wide. His own "KNOCK DOWN!!" lettering is cut out of the drawing and used as the sign. Claude's choices, not yet confirmed by Colin: five cup stacks instead of three; the cup game now uses the stacks on the shelf (they slide side to side, cups scatter when hit); the sign hangs crooked while drained and swings level when lit; arch bulbs chase; bears sit a little higher up the post than the counter so they don't cover the first stack.
+
+### 18:52 — bears and rope, Ferris wheel game
+
+- Colin: "The stand looks nice." He asked for another look at the teddy bears: the rope should look properly tied around them, with visible tension from how tight it is.
+- Rebuilt from his sketch (`docs/tied-up-bears.jpg`), not yet reviewed: bears sit round the post, three strands go under the front bear's arms and round the post, pinched together by a lashing and knot; a high strand crosses down over the right bear. The plush dents under the rope and bulges beside it.
+- Ferris wheel: he leans toward the shooting gallery ("I kind of like option 1"), as "a neat way to revisit the map that has at this point been totally unlocked". Open question from him: what the prizes are, since color is probably the obvious one but is already spent to play. (The ride is free in the current build.)
