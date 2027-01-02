@@ -119,3 +119,10 @@ Number font (Jan 1): done, so ignore the note above about `hdig.json`. `huddig.p
 ### Carnival pass (2027-01-01)
 
 `art/blender-source/blcarn.js`. Each stand is an `item()` with its own fill uniforms, driven by that stand's lamp in `carnUpdate`; grounds, horizon and coaster follow the whole carnival (`Z4.eff`). `CARN.force` previews a level. Shared shader and mesh helpers come from the tent (`TNT.K`). Seats are ground height through `seatH` in `bltent.js`, called from `TERR.ext`. Zone is about 184k triangles plus 62k for the tent. Chase test: `seatz.js`.
+
+## Knock down booth (Jan 1, 18:36)
+
+- Built in `blcarn.js` (block "KNOCK DOWN!!"); `boothUpdate` runs the cup game visuals, scattering cups and the swinging sign.
+- `signcut.py` cuts the lettering out of the sketch and writes `knocksign.json` (texture and outline), which `game.py` embeds.
+- The booth's collision stops feet but lets shots pass over the counter (top is set to ground + 1.25 in `boothUpdate`).
+- Open: whether the Ferris wheel becomes a mini game.

@@ -597,7 +597,7 @@ r("sinkUpdate(dt,t);z34Update(dt,t);","sinkUpdate(dt,t);z34Update(dt,t);tentUpda
 r("Object.assign(SFX,{bxPop(t){","Object.assign(SFX,{tentUp(t){nz('ui',t,2.2,'bandpass',180,1100,.8,.5,true);tn('ui',t,1.8,'sine',70,190,.5,true);[392,494,587,784].forEach((f,i)=>tn('ui',t+.7+i*.11,.9,'triangle',f,f,.14,true))},tentBurn(t,g=1){nz('ui',t,1.5,'lowpass',900,220,.7,.34*g,true)},bxPop(t){")
 # ---- carnival pass
 r("TERR.ext=(x,z)=>{if(z<100)return 0;","TERR.ext=(x,z)=>{if(z<100)return seatH(x,z);")
-r("function tentUpdate(",open('/home/claude/bl/blcarn.js').read()+"const ZVIS=()=>CARN.Z&&CARN.Z.G.visible;\nfunction tentUpdate(")
+r("function tentUpdate(","const KNOCKSIGN="+open('/home/claude/bl/knocksign.json').read()+";\n"+open('/home/claude/bl/blcarn.js').read()+"const ZVIS=()=>CARN.Z&&CARN.Z.G.visible;\nfunction tentUpdate(")
 r("z34Update(dt,t);tentUpdate(dt,t);","z34Update(dt,t);tentUpdate(dt,t);carnUpdate(dt,t);")
 i=s.index("(function buildCarnival(){");c0=s[i:];
 def q(a,b):
@@ -606,7 +606,8 @@ def q(a,b):
 q("box(pole,.16,4.6,.16,u,2.3,d);","")
 q("p(bm,7,1.05,.5,0,.52,1.7);p(bm,7,3,.3,0,1.5,-1.8);p(bm,.3,3,4,-3.4,1.5,0);p(bm,.3,3,4,3.4,1.5,0);p(rm,7.8,.3,4.8,0,3.15,.1);","")
 q("for(const s of[-2,0,2])for(let r=0;r<3;r++)for(let k=0;k<3-r;k++)p(cup,.24,.28,.24,s+(k-(2-r)/2)*.28,1.25+r*.29,-1.1);p(dkm,6.4,1.1,.6,0,.55,-1.1);","")
-q("sg.position.set(sq[0],3.75,-sq[1])","sg.position.set(sq[0],3.86,-sq[1]);sg.scale.setScalar(.72)")
+q("const sg=sign('KNOCK EM DOWN',5,'#ffe08a');const sq=q(0,2.55);sg.position.set(sq[0],3.75,-sq[1]);sg.rotation.y=b.ry;Z4.G.add(sg);b.mats.push([sg.material,sg.material.color.clone(),new THREE.Color(0xffffff)]);","")
+q("col(a[0],a[1],b.ry,3.9,2.4,{top:3});","{const B1=col(a[0],a[1],b.ry,3.72,1.98,{top:3});b.cb=B1;const k=q(0,-1.78);col(k[0],k[1],b.ry,3.5,.14,{top:3.2})}")
 q("p(bm,6.6,2.5,2.8,0,2.1,0);p(rm,7.1,.3,3.3,0,3.5,0);p(wm,5.4,1.5,.08,0,2.2,1.43);for(let k=0;k<9;k++)p(rm,.09,1.6,.1,-2.6+k*.65,2.2,1.5);","")
 q("for(const sx of[-2.3,2.3])for(const sz of[-1.5,1.5]){const a=b.loc(sx,sz),t=new THREE.Mesh(new THREE.TorusGeometry(.62,.12,6,16),rm);t.position.set(a[0],.7,-a[1]);t.rotation.y=b.ry;Z4.G.add(t)}","")
 q("p(bm,6,1,.5,0,.5,1.6);p(bm,6,2.9,.3,0,1.45,-1.7);for(const s of[-1,1])p(bm,.25,2.9,3.6,s*2.9,1.45,0);p(rm,6.8,.3,4.8,0,3,0);","")
