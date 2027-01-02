@@ -126,4 +126,5 @@ Number font (Jan 1): done, so ignore the note above about `hdig.json`. `huddig.p
 - `signcut.py` cuts the lettering out of the sketch and writes `knocksign.json` (texture and outline), which `game.py` embeds.
 - The booth's collision stops feet but lets shots pass over the counter (top is set to ground + 1.25 in `boothUpdate`).
 - Bears: `blcarn.js` solves the rope as tight loops against the bodies and post, then dents the plush under it. Carnival meshes paint stripes wherever `q.x` is above 5, so the bears use negative `q.x` values.
-- Open: Ferris wheel shooting gallery. Colin likes the idea; the prize is undecided, so it is not built.
+- Ferris wheel gallery and bear: `blgal.js` (`GAL`, `BEAR`), test `art/tests/gal.js`. The rider's car and the bear mesh are built in `blcarn.js` (`CARN.car`, `CARN.bearGeo`). During the ride `z34Update` shows every zone and pushes the fog out. `S.dead` is a property with a setter, which is how the bear catches every kind of death.
+- Open: the dark filler buildings never light up, which is noticeable from the top of the wheel.

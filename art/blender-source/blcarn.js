@@ -65,14 +65,14 @@ function carnBuild(Z4,poles,dirt,ringM){const K=TNT.K,{mat,geo,fin,mix,ss}=K,V=T
    const im=new Image(),tx=new THREE.Texture(im);tx.minFilter=THREE.LinearFilter;tx.generateMipmaps=false;im.onload=()=>{tx.needsUpdate=true};im.src='data:image/webp;base64,'+S.t;const m=mat({U:I.U,s:'vW.y*'+(.97/6.2).toFixed(5),f:'if(vq.x>-1.)c=texture2D(tS,vq).rgb;',g:'if(vq.x>-1.)k=mix(k,c,.35*fk);',m:{side:THREE.DoubleSide}});m.uniforms.tS={value:tx};m.fragmentShader='uniform sampler2D tS;\n'+m.fragmentShader;
    const hook=new THREE.Group(),M=new THREE.Mesh(g,m);hook.position.set(-.95,4.98,2.10);M.position.set(1.50,-.36,0);hook.add(M);I.g.add(hook);I.hook=hook;I.sv=0}
   // three sad bears lashed to the post. The rope is solved, not drawn: loops are pulled tight round the bodies and the timber, then the plush is pressed in under them
-  {const t0_=performance.now(),br=geo(),PK=0xe878a8,LT=0xffa3c5,DK=0x6b4a58,INKC=0x14121f,RC=0xdcae68,RR=.027,SINK=.020,PX=-3.27,PZ=B+.14,parts=[];
-   const bear=(X,Yy,Z,r,tx,s,hd,arms,legs)=>{xf(X,Yy,Z,r,0,tx,s);const q=M4.clone();un();
+  {let br=geo();const t0_=performance.now(),PK=0xe878a8,LT=0xffa3c5,DK=0x6b4a58,INKC=0x14121f,RC=0xdcae68,RR=.027,SINK=.020,PX=-3.27,PZ=B+.14,parts=[];
+   const bear=(X,Yy,Z,r,tx,s,hd,arms,legs,glad)=>{xf(X,Yy,Z,r,0,tx,s);const q=M4.clone();un();
     const el=(base,x,y,z,a_,b_,c_,c,o)=>{o=o||{};const M=base.clone().multiply(new THREE.Matrix4().compose(new V(x,y,z),new THREE.Quaternion().setFromEuler(new THREE.Euler(o.rx||0,o.ry||0,o.rz||0,'ZXY')),new V(a_,b_,c_))),X0=new V(),Y0=new V(),Z0=new V();M.extractBasis(X0,Y0,Z0);const e=Object.assign({M,c,o:new V().setFromMatrixPosition(M),R:[X0.length(),Y0.length(),Z0.length()],A:[X0.normalize(),Y0.normalize(),Z0.normalize()],k:0,n:14,m:10,tp:0},o);parts.push(e);return e};
     const body=el(q,0,.08,0,.235,.275,.20,PK,{k:1,n:48,m:36,hard:1,soft:1});
     const H=q.clone().multiply(new THREE.Matrix4().compose(new V(0,.36,.01),new THREE.Quaternion().setFromEuler(new THREE.Euler(hd[0],hd[1],hd[2])),new V(1,1,1)));
     const head=el(H,0,.20,.01,.262,.235,.225,PK,{k:2,n:22,m:14,hard:1});el(H,0,.125,.135,.158,.125,.125,LT,{n:16,m:9});el(H,0,.185,.255,.042,.024,.024,DK,{tp:-.45});
     for(const k of[-1,1]){el(H,k*.20,.395,-.01,.098,.105,.050,PK,{rz:-k*.35,n:12,m:8});el(H,k*.198,.388,.036,.058,.066,.022,LT,{rz:-k*.35,n:10,m:7});el(H,k*.118,.245,.198,.025,.031,.018,INKC,{n:10,m:8})}
-    M4=H;tube(br,[[0,.166,.254],[0,.118,.258]],.006,5,2,INKC);tube(br,[[-.052,.070,.237],[-.024,.103,.253],[0,.118,.258],[.024,.103,.253],[.052,.070,.237]],.0075,5,8,INKC);un();
+    M4=H;tube(br,[[0,.166,.254],[0,glad?.080:.118,glad?.255:.258]],.006,5,2,INKC);tube(br,glad?[[-.066,.118,.243],[-.038,.090,.251],[0,.078,.255],[.038,.090,.251],[.066,.118,.243]]:[[-.052,.070,.237],[-.024,.103,.253],[0,.118,.258],[.024,.103,.253],[.052,.070,.237]],.0075,5,8,INKC);un();
     for(const a_ of arms)el(q,a_[0],a_[1],a_[2],.078,.195,.082,PK,Object.assign({k:3,n:12,m:10,tp:.22,rz:a_[3],rx:a_[4]||0},a_[5]||{}));for(const l of legs)el(q,l[0],-.245,l[1],.092,.18,.095,PK,{k:3,n:12,m:9,tp:.14,rz:l[2],rx:l[3]});return{body,head}};
    const F_=bear(-3.31,1.82,-1.115,-.10,.06,1.20,[.10,-.10,.13],[[-.325,.315,.05,-2.62],[.250,.10,.165,.24,-.10]],[[-.118,.05,-.14,-.22],[.118,.06,.10,-.30]]);
    const R_=bear(-2.87,1.94,-1.37,1.32,.05,1.12,[.06,.10,-.10],[[-.262,.15,.205,-.16,-.22],[.25,.12,.06,.16]],[[-.118,.05,-.12,-.26],[.118,.05,.12,-.18]]);
@@ -88,7 +88,7 @@ function carnBuild(Z4,poles,dirt,ringM){const K=TNT.K,{mat,geo,fin,mix,ss}=K,V=T
     done.push(p);return p};
    const C0=[-3.29,-1.42],HU=[[-3.31,-1.115,.25],[-2.87,-1.37,.24],[-3.69,-1.60,.24],[PX,PZ,.30]],all=[F_.body,F_.head,R_.body,R_.head,L_.body,L_.head];
    const Y=(l,lf,f,fr,r,rb,b)=>[[-180,b],[-150,b],[-112,l],[-64,lf],[-4,f],[42,fr],[84,r],[120,rb],[165,b],[180,b]];
-   const loops=[loop(C0,HU,all,Y(2.20,2.13,2.045,2.115,2.150,2.20,2.20),150),loop(C0,HU,all,Y(2.12,2.075,1.945,2.060,2.085,2.13,2.14),150),loop(C0,HU,all,Y(2.05,2.02,1.875,2.005,2.020,2.06,2.08),150)];
+   let loops=[loop(C0,HU,all,Y(2.20,2.13,2.045,2.115,2.150,2.20,2.20),150),loop(C0,HU,all,Y(2.12,2.075,1.945,2.060,2.085,2.13,2.14),150),loop(C0,HU,all,Y(2.05,2.02,1.875,2.005,2.020,2.06,2.08),150)];
    // the high strand: round the post over the front bear's shoulders and down across the right bear's chest
    loops.push(loop([-3.10,-1.50],[[-2.87,-1.37,.22],[PX,PZ,.27]],[R_.body,R_.head],[[-180,2.42],[-120,2.56],[-60,2.60],[0,2.44],[45,2.32],[92,2.06],[135,2.02],[160,2.26],[180,2.42]],96,1));
    const KI=Math.round((37/180+1)/2*150)%150,near=loops.map(l=>l);
@@ -104,13 +104,17 @@ function carnBuild(Z4,poles,dirt,ringM){const K=TNT.K,{mat,geo,fin,mix,ss}=K,V=T
     const e0=[at(.01,-.01,.10),at(.055,.035,.125),at(.10,.02,.15),at(.125,-.05,.155)];rope(e0,false,RR*.95,12,6);fray(e0[3],new V(.25,-1,.2).normalize(),4);
     const tl=[at(0,-.02,.10),at(-.005,-.10,.115),new V(c.x-.01,1.66,c.z+.13),new V(-2.97,1.32,-.86),new V(-3.05,1.185,-.79),new V(-3.17,1.168,-.66),new V(-3.36,1.168,-.60),new V(-3.58,1.168,-.40),new V(-3.690,1.150,-.33),new V(-3.722,1.06,-.31),new V(-3.722,.78,-.29),new V(-3.716,.50,-.30)];rope(tl,false,RR,70,6);fray(tl[11],new V(0,-1,0),5)}
    // now the plush: dented under every strand it touches, swollen either side, puckered along it
-   const w=new V(),n_=new V(),pc=new V(),dk=new V();for(const e of parts){const soft=e.soft,C=new THREE.Color(e.c),nrp=soft?loops.flat().filter(p=>sdE(e,p)<.05):[];
+   const press=()=>{const w=new V(),n_=new V();for(const e of parts){const soft=e.soft,C=new THREE.Color(e.c),nrp=soft?loops.flat().filter(p=>sdE(e,p)<.05):[];
     gr(br,e.n,e.m,(u,v)=>{const g=(u-.5)*2*PI,f=v*PI,tp=1-e.tp*Math.cos(Math.PI*v)*-1*-1,sx=Math.sin(f);w.set(Math.sin(g)*sx*(e.tp?1-e.tp*-Math.cos(f):1),-Math.cos(f),Math.cos(g)*sx*(e.tp?1-e.tp*-Math.cos(f):1)).applyMatrix4(e.M);let ao=1;
      if(soft){sdE(e,w);n_.copy(nv);let best=9,bo=0,bi=0;for(let i=0;i<nrp.length;i++){dv.subVectors(nrp[i],w);const no=dv.dot(n_);if(no<-.10||no>.05)continue;const la=Math.sqrt(Math.max(0,dv.lengthSq()-no*no));if(la<best){best=la;bo=no;bi=i}}
       if(best<.25){const tch=1-clamp((bo+.005)/.05,0,1),dn=Math.exp(-best*best/(2*.030*.030)),bu=Math.exp(-Math.pow((best-.088)/.040,2)),pk=Math.sin(bi*1.9)*Math.exp(-Math.pow((best-.055)/.035,2));w.addScaledVector(n_,tch*(-.046*dn+.026*bu+.0075*pk));ao=1-tch*(.50*dn+.10*Math.max(0,-pk))}}
-     return[w.x,w.y,w.z,ao===1?e.c:C.clone().multiplyScalar(ao).getHex(),e.k?-(e.k*10+u):0,v]})}
+     return[w.x,w.y,w.z,ao===1?e.c:C.clone().multiplyScalar(ao).getHex(),e.k?-(e.k*10+u):0,v]})}};press();
    CARN.bearStat=[br.i.length/3,performance.now()-t0_];const bm_=I.mesh(br,{v:'float bw=smoothstep(1.02,.55,p.y);p.x-=.03*bw*(.6+.5*sin(uT*1.1));p.z+=.05*bw*sin(uT*.9);',
-    f:'float vx=-vq.x;if(vx>49.){float tw=fract(vq.y*17.+(vx-50.)*1.5);c*=.66+.42*smoothstep(0.,.28,tw)*smoothstep(1.,.72,tw);}else if(vx>9.){float kd=floor(vx*.1+.001),a_=(vx-kd*10.-.5)*6.28318,sf=sin(vq.y*3.14159),yy=-cos(vq.y*3.14159),xx=sin(a_)*sf;vec3 sh_=c*.42;float ft=step(0.,cos(a_)),ln=0.;if(kd<1.5){float e=length(vec2(xx/.64,(yy+.02)/.74));if(ft>.5){float s0=c.r/.91;c=mix(c,vec3(1.,.64,.77)*s0,smoothstep(1.01,.985,e));ln=smoothstep(.035,.018,abs(e-1.));ln=max(ln,smoothstep(.020,.010,abs(xx)));}}else if(kd<2.5){if(ft>.5)ln=smoothstep(.022,.011,abs(xx))*step(.0,yy);}else{if(ft>.5)ln=smoothstep(.042,.021,abs(xx))*smoothstep(.97,.9,abs(yy));}c=mix(c,sh_,ln*.85);}'});bm_.frustumCulled=true}
+    f:CARN.plush='float vx=-vq.x;if(vx>49.){float tw=fract(vq.y*17.+(vx-50.)*1.5);c*=.66+.42*smoothstep(0.,.28,tw)*smoothstep(1.,.72,tw);}else if(vx>9.){float kd=floor(vx*.1+.001),a_=(vx-kd*10.-.5)*6.28318,sf=sin(vq.y*3.14159),yy=-cos(vq.y*3.14159),xx=sin(a_)*sf;vec3 sh_=c*.42;float ft=step(0.,cos(a_)),ln=0.;if(kd<1.5){float e=length(vec2(xx/.64,(yy+.02)/.74));if(ft>.5){float s0=c.r/.91;c=mix(c,vec3(1.,.64,.77)*s0,smoothstep(1.01,.985,e));ln=smoothstep(.035,.018,abs(e-1.));ln=max(ln,smoothstep(.020,.010,abs(xx)));}}else if(kd<2.5){if(ft>.5)ln=smoothstep(.022,.011,abs(xx))*step(.0,yy);}else{if(ft>.5)ln=smoothstep(.042,.021,abs(xx))*smoothstep(.97,.9,abs(yy));}c=mix(c,sh_,ln*.85);}'});bm_.frustumCulled=true;
+   // the one you can win: same plush, cheered up, still wearing a scrap of the rope, which now straps it to your back
+   br=geo();parts.length=0;done.length=0;const W_=bear(0,0,0,0,0,1,[.10,.0,.10],[[-.285,.10,.09,-.50,-.25],[.285,.12,.09,.62,-.30]],[[-.125,.10,-.24,-.75],[.125,.10,.24,-.70]],1);
+   loops=[0,1].map(i=>loop([0,-.12],[[0,0,.24],[0,-.42,.20]],[W_.body,W_.head],[[-180,.20-i*.12],[0,.17-i*.115],[180,.20-i*.12]],72));loops.forEach(l=>rope(l,true,RR,64,6));press();
+   CARN.bearGeo=fin(br);CARN.bearMat=mat({U:{uT:SU.uT,uL:SU.uL,uF:{value:9},uG:{value:0},uR:{value:0},uJ:{value:0},uH:{value:.3},uW:{value:0}},s:'0.',f:CARN.plush})}
   // five stacks on the shelf: scenery, and the targets when the game is on
   {const st=geo();for(let r=0;r<4;r++)for(let k=0;k<4-r;k++)lathe(st,(k-(3-r)/2)*.205,r*.20,(r%2)*.0,[[.096,0,0xffffff],[.103,.012,0xffffff],[.096,.03,0xffffff],[.090,.034],[.060,.195],[.052,.203],[0,.203]],12,0xe4161a);const sg=fin(st),sm=mat({U:I.U,s:'.22',m:{side:THREE.DoubleSide}});I.st=[];for(let i=0;i<5;i++){const m=new THREE.Mesh(sg,sm);m.position.set((i-2)*1.15+.42,1.555,-1.16);I.g.add(m);I.st.push(m)}
    const cg=geo();lathe(cg,0,-.1,0,[[.096,0,0xffffff],[.103,.012,0xffffff],[.096,.03,0xffffff],[.090,.034],[.060,.195],[.052,.203],[0,.203]],9,0xe4161a);I.fm=[];const cf_=fin(cg);for(let i=0;i<20;i++){const m=new THREE.Mesh(cf_,sm);m.visible=false;I.g.add(m);I.fm.push({m,t:9,v:new V(),w:new V()})}I.fi=0}
@@ -133,6 +137,13 @@ function carnBuild(Z4,poles,dirt,ringM){const K=TNT.K,{mat,geo,fin,mix,ss}=K,V=T
   I.mesh(a);const r=geo();gr(r,13*9,14,(u,v)=>{const f=v*PI;return[-3.55+7.1*u,2.98+.85*Math.sin(f),-Math.cos(f)*2.35,CRM,u*13,v]});const sg=sag(2.98,.9,.1);I.mesh(r,{v:sg,f:str(RED,0xf4efe6)});
   const c=geo();trim(c,3.58,2.38,3.0,20,.34);I.mesh(c,{v:sg});const k=geo();for(const s of[-.8,.8]){tube(k,[[s*.9-.3,3.7,.55],[s*.9-.3,4.1,0],[s*.9-.3,3.7,-.55]],.09,8,10,Y)}xf(-1.75,3.95,0,0,-1.02,0);rocket(k,3.3,.52,RED,0xf4efe6,BLU);for(let i=0;i<4;i++){const g=i*PI/2+PI/4;gr(k,1,4,(u,v)=>{const R=.48+(u?.72*(1-v*.9):0),h=u?-.5+1.2*v:.05+1.05*v;return[Math.cos(g)*R,h,Math.sin(g)*R,Y]})}tube(k,[[0,-.1,0],[.1,-.5,.05],[-.15,-.8,.1],[.05,-1.15,0],[-.05,-1.45,0]],.05,7,16,0x9a7a52);un();I.mesh(k,{v:'p.y-=uR*.45;'})}
  // ---------------- ferris wheel: balloons for cars
+ // the rider's own car: an open basket on a long arm, held out in front of the wheel so the view is clear
+ {const I=item(Z4.fer,18,0,0,0),G=new THREE.Group(),a=geo();scene.add(G);G.visible=false;CARN.car=G;CARN.carU=I.U;
+  lathe(a,0,0,0,[[0,-.02],[.55,0],[.80,.12],[.93,.38],[.98,.70],[1.0,.86]],32,(u,v)=>Math.floor(u*12)%2?TEA:CRM);lathe(a,0,0,0,[[.97,.86],[.95,.55],[.86,.22],[.60,.06],[0,.05]],32,0x8a5a34);
+  const rg=(R,y,r,c)=>gr(a,40,8,(u,v)=>{const g=u*2*PI,q=v*2*PI,k=R+r*Math.cos(q);return[Math.sin(g)*k,y+r*Math.sin(q),Math.cos(g)*k,c]},true);rg(1.0,.88,.065,Y);rg(.95,.42,.035,Y);
+  for(let i=0;i<12;i++){const g=(i+.5)/12*2*PI;ball(a,Math.sin(g)*1.01,.70,Math.cos(g)*1.01,.055,0xfff3cf)}
+  // arm back to the wheel (car's -z), with a striped sleeve
+  tube(a,[[0,-.05,-.3],[0,-.28,-1.2],[0,-.30,-3.0],[0,-.10,-4.7]],.11,10,16,RED);tube(a,[[0,.02,-.86],[0,-.9,-1.7],[0,-.38,-2.8]],.05,8,12,Y);ball(a,0,-.06,-.34,.20,Y);ball(a,0,-.10,-4.7,.26,Y);I.mesh(a,{},G)}
  {const b=Z4.fer,I=item(b,18,0,0,0),sp=Z4.wheel,W=sp.parent,w=geo(),ring=(a,R,z,r,c,n)=>{const f=cf(c);gr(a,n||72,8,(u,v)=>{const g=u*2*PI,q=v*2*PI,k=R+r*Math.cos(q);return[Math.cos(g)*k,Math.sin(g)*k,z+r*Math.sin(q),f(u,v)]},true)};
   while(sp.children.length)sp.remove(sp.children[0]);for(let i=W.children.length-1;i>=0;i--)if(W.children[i]!==sp)W.remove(W.children[i]);Z4.gond.length=0;
   for(const s of[-1,1]){ring(w,7,s*.95,.19,Y);ring(w,6.35,s*.95,.10,RED);ring(w,2.6,s*.95,.10,BLU);for(let k=0;k<16;k++){const g=k/16*2*PI,c=Math.cos(g),n=Math.sin(g),h=g+.20;tube(w,[[Math.cos(h)*.6,Math.sin(h)*.6,s*.95],[Math.cos(g+.10)*3.4,Math.sin(g+.10)*3.4,s*.95],[c*6.9,n*6.9,s*.95]],v=>.14-.05*v,7,10,k%2?PNK:PER)}}
